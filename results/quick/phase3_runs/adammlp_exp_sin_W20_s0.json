@@ -1,0 +1,43 @@
+{
+ "kind": "adam_mlp",
+ "function": "exp_sin",
+ "width": 20,
+ "depth": 3,
+ "seed": 0,
+ "steps": 200,
+ "lr": 0.001,
+ "n_train": 1000,
+ "n_test": 1000,
+ "domain": [
+  -1,
+  1
+ ],
+ "metric": "RMSE: *_rmse = sqrt(mean sq. err.), *_rmse_median = sqrt(median sq. err.)",
+ "optimizer": "Adam lr=0.001, full batch",
+ "n_params": 501,
+ "steps_done": 200,
+ "seconds": 0.4684480999712832,
+ "diverged": false,
+ "train_rmse": 1.0810848129818695,
+ "test_rmse": 1.062037197624674,
+ "test_rmse_median": 0.6330744402354866,
+ "edge_band_share_of_points": 0.176,
+ "edge_band_share_of_sq_error": 0.4421716882202635,
+ "top10_errors_in_edge_band": 9,
+ "curve": [
+  {
+   "step": 100,
+   "seconds": 0.2432881999120582,
+   "train_rmse": 1.142841939093871,
+   "test_rmse": 1.1464754893975249
+  },
+  {
+   "step": 200,
+   "seconds": 0.4684480999712832,
+   "train_rmse": 1.0810848129818695,
+   "test_rmse": 1.062037197624674
+  }
+ ],
+ "wall_seconds_total": 0.5015373999922303,
+ "timing_note": "1 torch thread per run, runs in parallel on a 2-core laptop"
+}

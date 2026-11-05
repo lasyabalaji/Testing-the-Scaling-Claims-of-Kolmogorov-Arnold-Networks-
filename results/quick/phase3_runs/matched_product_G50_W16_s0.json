@@ -1,0 +1,74 @@
+{
+ "kind": "matched_mlp",
+ "function": "product",
+ "kan_shape": [
+  2,
+  2,
+  1
+ ],
+ "G": 50,
+ "kan_params": 330,
+ "width": 16,
+ "depth": 3,
+ "mlp_params": 337,
+ "seed": 0,
+ "steps": 60,
+ "n_train": 1000,
+ "n_test": 1000,
+ "domain": [
+  -1,
+  1
+ ],
+ "metric": "RMSE: *_rmse = sqrt(mean sq. err.), *_rmse_median = sqrt(median sq. err.)",
+ "optimizer": "LBFGS lr=1 (same as Phase 2)",
+ "n_params": 337,
+ "steps_done": 60,
+ "seconds": 2.628844099948765,
+ "diverged": false,
+ "train_rmse": 0.0008888465792823908,
+ "test_rmse": 0.0009438929492939711,
+ "test_rmse_median": 0.0005571468976479088,
+ "edge_band_share_of_points": 0.176,
+ "edge_band_share_of_sq_error": 0.5786794659832594,
+ "top10_errors_in_edge_band": 10,
+ "curve": [
+  {
+   "step": 10,
+   "seconds": 0.4303588999755448,
+   "train_rmse": 0.001757051741469548,
+   "test_rmse": 0.001741393235806171
+  },
+  {
+   "step": 20,
+   "seconds": 0.8596188999945298,
+   "train_rmse": 0.0011625008347997624,
+   "test_rmse": 0.0011787715160492525
+  },
+  {
+   "step": 30,
+   "seconds": 1.3592409999691881,
+   "train_rmse": 0.000890941600457632,
+   "test_rmse": 0.0009452916993563426
+  },
+  {
+   "step": 40,
+   "seconds": 1.806401099966024,
+   "train_rmse": 0.0008901161349241557,
+   "test_rmse": 0.0009447868422774617
+  },
+  {
+   "step": 50,
+   "seconds": 2.2162403999536764,
+   "train_rmse": 0.0008894566288446001,
+   "test_rmse": 0.0009443609806928919
+  },
+  {
+   "step": 60,
+   "seconds": 2.628844099948765,
+   "train_rmse": 0.0008888465792823908,
+   "test_rmse": 0.0009438929492939711
+  }
+ ],
+ "wall_seconds_total": 2.6803370999987237,
+ "timing_note": "1 torch thread per run, runs in parallel on a 2-core laptop"
+}

@@ -1,0 +1,40 @@
+{
+  "what": "Ablation: silu base b(x) on/off (Appendix G)",
+  "settings": {
+    "function": "exp(sin(pi x) + y^2)",
+    "domain": "[-1,1]^2, inputs sampled U[-1,1] at random",
+    "n_train": 1000,
+    "n_test": 1000,
+    "train_seed": 0,
+    "test_seed": 1,
+    "dtype": "float64",
+    "optimizer": "LBFGS(lr=1, history_size=10, strong_wolfe, max_iter=20 per step)",
+    "grid_update": "every 5 steps during the first 50 steps of each stage (pykan fit() default)",
+    "metric": "RMSE; *_rmse = sqrt(mean sq. error), *_rmse_median = sqrt(median sq. error)",
+    "shape": [
+      2,
+      5,
+      1
+    ],
+    "G": 5,
+    "k": 3,
+    "steps": 20,
+    "seed": 0
+  },
+  "results": {
+    "with_base": {
+      "n_params": 150,
+      "train_rmse": 0.0035731226090776015,
+      "test_rmse": 0.003658395247644021,
+      "test_rmse_median": 0.0021395079694146446,
+      "train_seconds": 6.454165700008161
+    },
+    "without_base": {
+      "n_params": 135,
+      "train_rmse": 0.002641653150337561,
+      "test_rmse": 0.003258112920065705,
+      "test_rmse_median": 0.0017117636935184422,
+      "train_seconds": 6.283265400037635
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "what": "Hand-check 1: my KAN vs pykan",
+  "settings": {
+    "function": "exp(sin(pi x) + y^2)",
+    "domain": "[-1,1]^2, inputs sampled U[-1,1] at random",
+    "n_train": 1000,
+    "n_test": 1000,
+    "train_seed": 0,
+    "test_seed": 1,
+    "dtype": "float64",
+    "optimizer": "LBFGS(lr=1, history_size=10, strong_wolfe, max_iter=20 per step)",
+    "grid_update": "every 5 steps during the first 50 steps of each stage (pykan fit() default)",
+    "metric": "RMSE; *_rmse = sqrt(mean sq. error), *_rmse_median = sqrt(median sq. error)",
+    "shape": [
+      2,
+      5,
+      1
+    ],
+    "G": 5,
+    "k": 3,
+    "steps": 20,
+    "seeds": [
+      0
+    ],
+    "pykan": "pykan 0.2.8 defaults (noise_scale=0.3, grid_eps=0.02), model.speed(), model.fit()",
+    "mine": "src/kan_scratch.py, init per Appendix I (w_s=1, c~N(0,0.1^2), w_b Xavier)",
+    "n_params_note": "trainable tensors counted; pykan's count includes its symbolic-branch affine params"
+  },
+  "runs": [
+    {
+      "model": "mine",
+      "seed": 0,
+      "n_params": 150,
+      "train_seconds": 7.06,
+      "train_rmse": 0.0035731226090776015,
+      "test_rmse": 0.003658395247644021,
+      "test_rmse_median": 0.0021395079694146446
+    },
+    {
+      "model": "pykan",
+      "seed": 0,
+      "n_params": 210,
+      "train_seconds": 6.69,
+      "train_rmse": 0.00389200081661354,
+      "test_rmse": 0.00438284709881667,
+      "test_rmse_median": 0.002242354053073825
+    }
+  ],
+  "summary": {
+    "mine": {
+      "test_rmse_mean": 0.003658395247644021,
+      "test_rmse_std": 0.0,
+      "test_rmse_geomean": 0.0036583952476440225,
+      "train_seconds_mean": 7.06
+    },
+    "pykan": {
+      "test_rmse_mean": 0.00438284709881667,
+      "test_rmse_std": 0.0,
+      "test_rmse_geomean": 0.004382847098816669,
+      "train_seconds_mean": 6.69
+    },
+    "ratio_geomean_mine_over_pykan": 0.8347074778473924
+  },
+  "seed0_model_gap": {
+    "rmse_between_models_on_test": 0.00484061355815149,
+    "max_abs_between_models_on_test": 0.025865654169670904,
+    "hidden_node_match": [
+      4,
+      0,
+      3,
+      1,
+      2
+    ],
+    "hidden_node_abs_corr": [
+      0.8497,
+      0.2905,
+      0.3946,
+      0.9181,
+      0.3768
+    ]
+  }
+}

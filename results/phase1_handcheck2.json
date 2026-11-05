@@ -1,0 +1,274 @@
+{
+  "what": "Hand-check 2: interpolation threshold",
+  "settings": {
+    "function": "exp(sin(pi x) + y^2)",
+    "domain": "[-1,1]^2, inputs sampled U[-1,1] at random",
+    "n_train": 1000,
+    "n_test": 1000,
+    "train_seed": 0,
+    "test_seed": 1,
+    "dtype": "float64",
+    "optimizer": "LBFGS(lr=1, history_size=10, strong_wolfe, max_iter=20 per step)",
+    "grid_update": "every 5 steps during the first 50 steps of each stage (pykan fit() default)",
+    "metric": "RMSE; *_rmse = sqrt(mean sq. error), *_rmse_median = sqrt(median sq. error)",
+    "shapes": [
+      "[2,5,1]",
+      "[2,1,1]"
+    ],
+    "k": 3,
+    "G_schedule": [
+      3,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200,
+      500,
+      1000
+    ],
+    "steps_per_grid": 200,
+    "seeds": [
+      0
+    ],
+    "x_axis": "grid size G",
+    "param_count_formula": "E*(G+k+2), E = number of edges (15 for [2,5,1], 3 for [2,1,1])"
+  },
+  "stages": [
+    {
+      "shape": "[2, 5, 1]",
+      "seed": 0,
+      "G": 3,
+      "n_params_mine": 120,
+      "paper_count_EG": 45,
+      "train_rmse": 0.0013321144293815693,
+      "test_rmse": 0.0016156867200808184,
+      "test_rmse_median": 0.000826066132419867,
+      "seconds": 145.32426550003584
+    },
+    {
+      "shape": "[2, 5, 1]",
+      "seed": 0,
+      "G": 5,
+      "n_params_mine": 150,
+      "paper_count_EG": 75,
+      "train_rmse": 0.0006822152422204782,
+      "test_rmse": 0.0007624937114937469,
+      "test_rmse_median": 0.0004325137449643357,
+      "seconds": 276.5102697000257
+    },
+    {
+      "shape": "[2, 5, 1]",
+      "seed": 0,
+      "G": 10,
+      "n_params_mine": 225,
+      "paper_count_EG": 150,
+      "train_rmse": 0.00020714412276663858,
+      "test_rmse": 0.00027039076119387206,
+      "test_rmse_median": 0.00013710625754415062,
+      "seconds": 388.5481191002036
+    },
+    {
+      "shape": "[2, 5, 1]",
+      "seed": 0,
+      "G": 20,
+      "n_params_mine": 375,
+      "paper_count_EG": 300,
+      "train_rmse": 0.0001353740347371327,
+      "test_rmse": 0.00026540783673691104,
+      "test_rmse_median": 0.00010635713746065534,
+      "seconds": 508.64380340019125
+    },
+    {
+      "shape": "[2, 5, 1]",
+      "seed": 0,
+      "G": 50,
+      "n_params_mine": 825,
+      "paper_count_EG": 750,
+      "train_rmse": 8.159008654105313e-05,
+      "test_rmse": 0.0019908882543741516,
+      "test_rmse_median": 0.00010388584216358687,
+      "seconds": 606.211085300296
+    },
+    {
+      "shape": "[2, 5, 1]",
+      "seed": 0,
+      "G": 100,
+      "n_params_mine": 1575,
+      "paper_count_EG": 1500,
+      "train_rmse": 4.6207587236082e-05,
+      "test_rmse": 0.014327352815501989,
+      "test_rmse_median": 0.00010885720355591211,
+      "seconds": 737.4525784002763
+    },
+    {
+      "shape": "[2, 5, 1]",
+      "seed": 0,
+      "G": 200,
+      "n_params_mine": 3075,
+      "paper_count_EG": 3000,
+      "train_rmse": 1.2517083796534902e-05,
+      "test_rmse": 0.08664449318810304,
+      "test_rmse_median": 0.00011818577089184323,
+      "seconds": 891.5187771003257
+    },
+    {
+      "shape": "[2, 5, 1]",
+      "seed": 0,
+      "G": 500,
+      "n_params_mine": 7575,
+      "paper_count_EG": 7500,
+      "train_rmse": 1.8478905599119367e-06,
+      "test_rmse": 0.19278347599017975,
+      "test_rmse_median": 0.00011697399123278274,
+      "seconds": 1059.2243181002996
+    },
+    {
+      "shape": "[2, 5, 1]",
+      "seed": 0,
+      "G": 1000,
+      "n_params_mine": 15075,
+      "paper_count_EG": 15000,
+      "train_rmse": 5.9542505443122636e-08,
+      "test_rmse": 0.19682612052875045,
+      "test_rmse_median": 0.00011627809754388707,
+      "seconds": 1352.3395324004232
+    },
+    {
+      "shape": "[2, 1, 1]",
+      "seed": 0,
+      "G": 3,
+      "n_params_mine": 24,
+      "paper_count_EG": 9,
+      "train_rmse": 0.015354248904830257,
+      "test_rmse": 0.015544387622528688,
+      "test_rmse_median": 0.007729995808487544,
+      "seconds": 85.84476400005224
+    },
+    {
+      "shape": "[2, 1, 1]",
+      "seed": 0,
+      "G": 5,
+      "n_params_mine": 30,
+      "paper_count_EG": 15,
+      "train_rmse": 0.005973658501676248,
+      "test_rmse": 0.006035015030445772,
+      "test_rmse_median": 0.0032825023903266803,
+      "seconds": 180.2262310000806
+    },
+    {
+      "shape": "[2, 1, 1]",
+      "seed": 0,
+      "G": 10,
+      "n_params_mine": 45,
+      "paper_count_EG": 30,
+      "train_rmse": 0.00028426714747237095,
+      "test_rmse": 0.0003797293564470485,
+      "test_rmse_median": 0.00010444201108994466,
+      "seconds": 271.05266669995035
+    },
+    {
+      "shape": "[2, 1, 1]",
+      "seed": 0,
+      "G": 20,
+      "n_params_mine": 75,
+      "paper_count_EG": 60,
+      "train_rmse": 1.8036569751001008e-05,
+      "test_rmse": 0.0003977565120102605,
+      "test_rmse_median": 7.4511288604695025e-06,
+      "seconds": 357.0871051000431
+    },
+    {
+      "shape": "[2, 1, 1]",
+      "seed": 0,
+      "G": 50,
+      "n_params_mine": 165,
+      "paper_count_EG": 150,
+      "train_rmse": 5.4350178028283775e-06,
+      "test_rmse": 0.004896889067324094,
+      "test_rmse_median": 1.5036179208394174e-06,
+      "seconds": 445.7227566000074
+    },
+    {
+      "shape": "[2, 1, 1]",
+      "seed": 0,
+      "G": 100,
+      "n_params_mine": 315,
+      "paper_count_EG": 300,
+      "train_rmse": 2.437074934424312e-06,
+      "test_rmse": 0.0367230716195071,
+      "test_rmse_median": 6.86672620542339e-07,
+      "seconds": 533.2800309999584
+    },
+    {
+      "shape": "[2, 1, 1]",
+      "seed": 0,
+      "G": 200,
+      "n_params_mine": 615,
+      "paper_count_EG": 600,
+      "train_rmse": 1.3213508691227617e-06,
+      "test_rmse": 0.2002660722290302,
+      "test_rmse_median": 7.141172240210381e-07,
+      "seconds": 630.5606337999052
+    },
+    {
+      "shape": "[2, 1, 1]",
+      "seed": 0,
+      "G": 500,
+      "n_params_mine": 1515,
+      "paper_count_EG": 1500,
+      "train_rmse": 4.988155728669265e-07,
+      "test_rmse": 0.37646902857228115,
+      "test_rmse_median": 6.601557949181824e-07,
+      "seconds": 725.9837786999124
+    },
+    {
+      "shape": "[2, 1, 1]",
+      "seed": 0,
+      "G": 1000,
+      "n_params_mine": 3015,
+      "paper_count_EG": 3000,
+      "train_rmse": 1.4961487396149346e-07,
+      "test_rmse": 0.4420853395827665,
+      "test_rmse_median": 6.991177721182851e-07,
+      "seconds": 867.8325781997846
+    }
+  ],
+  "best": {
+    "[2, 5, 1]": {
+      "G_best_test_rmse": 20,
+      "test_rmse_at_best": 0.00026540783673691104,
+      "mean_test_rmse_by_G": {
+        "3": 0.0016156867200808184,
+        "5": 0.0007624937114937469,
+        "10": 0.00027039076119387206,
+        "20": 0.00026540783673691104,
+        "50": 0.0019908882543741516,
+        "100": 0.014327352815501989,
+        "200": 0.08664449318810304,
+        "500": 0.19278347599017975,
+        "1000": 0.19682612052875045
+      }
+    },
+    "[2, 1, 1]": {
+      "G_best_test_rmse": 10,
+      "test_rmse_at_best": 0.0003797293564470485,
+      "mean_test_rmse_by_G": {
+        "3": 0.015544387622528688,
+        "5": 0.006035015030445772,
+        "10": 0.0003797293564470485,
+        "20": 0.0003977565120102605,
+        "50": 0.004896889067324094,
+        "100": 0.0367230716195071,
+        "200": 0.2002660722290302,
+        "500": 0.37646902857228115,
+        "1000": 0.4420853395827665
+      }
+    }
+  },
+  "interpolation_threshold_G": {
+    "paper_formula_15G": 66.66666666666667,
+    "my_exact_count_15(G+5)": 61.66666666666667,
+    "paper_observed": 50
+  }
+}

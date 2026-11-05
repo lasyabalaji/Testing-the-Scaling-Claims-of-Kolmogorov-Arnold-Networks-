@@ -1,0 +1,107 @@
+{
+ "what": "Phase 4: catastrophic forgetting toy (Appendix Q)",
+ "definition": "forgetting of region i = RMSE_i after phase 5 - RMSE_i right after phase i; mean over regions 1-4; 0 = nothing forgotten",
+ "settings": {
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "steps_per_phase": 100,
+  "models": [
+   "KAN [1,1] G=200",
+   "KAN [1,1] G=200 no base",
+   "KAN [1,1] G=200 scales frozen",
+   "KAN [1,5,5,1] G=200",
+   "KAN [1,5,5,1] G=10",
+   "MLP [1,64,64,1] tanh",
+   "MLP [1,200,1] gauss (local)",
+   "MLP [1,64,64,1] gauss (local)"
+  ],
+  "workers": 2
+ },
+ "summary": [
+  {
+   "model": "KAN [1,1] G=200",
+   "n_params": 205,
+   "n_seeds": 5,
+   "mean_forgetting_rmse": 0.16993207490489587,
+   "std": 0.05184645554021285,
+   "rmse_when_learned": 0.00038652844890657817,
+   "final_rmse_all_regions": 0.16691529620013001,
+   "final_rmse_region0": 0.271066384385209
+  },
+  {
+   "model": "KAN [1,1] G=200 no base",
+   "n_params": 204,
+   "n_seeds": 5,
+   "mean_forgetting_rmse": 0.21821638221001724,
+   "std": 0.022666112280369605,
+   "rmse_when_learned": 0.00020926287287879015,
+   "final_rmse_all_regions": 0.2276552433191646,
+   "final_rmse_region0": 0.40573549834849476
+  },
+  {
+   "model": "KAN [1,1] G=200 scales frozen",
+   "n_params": 203,
+   "n_seeds": 5,
+   "mean_forgetting_rmse": 8.157697866278179e-05,
+   "std": 5.01892064582558e-05,
+   "rmse_when_learned": 2.026038537419247e-05,
+   "final_rmse_all_regions": 0.00015838048681364952,
+   "final_rmse_region0": 2.7915798736130543e-05
+  },
+  {
+   "model": "KAN [1,5,5,1] G=200",
+   "n_params": 7175,
+   "n_seeds": 5,
+   "mean_forgetting_rmse": 0.049116498667165734,
+   "std": 0.007274919940013419,
+   "rmse_when_learned": 0.4392496432517457,
+   "final_rmse_all_regions": 0.47889994457500473,
+   "final_rmse_region0": 0.501688562159034
+  },
+  {
+   "model": "KAN [1,5,5,1] G=10",
+   "n_params": 525,
+   "n_seeds": 5,
+   "mean_forgetting_rmse": 0.40645112456343,
+   "std": 0.061302000361181365,
+   "rmse_when_learned": 0.00037372573938634836,
+   "final_rmse_all_regions": 0.41689900725556617,
+   "final_rmse_region0": 0.7102005897276662
+  },
+  {
+   "model": "MLP [1,64,64,1] tanh",
+   "n_params": 4353,
+   "n_seeds": 5,
+   "mean_forgetting_rmse": 9.115273468380918,
+   "std": 7.243573250730777,
+   "rmse_when_learned": 0.001887917954724699,
+   "final_rmse_all_regions": 10.41638815042468,
+   "final_rmse_region0": 16.987901257095665
+  },
+  {
+   "model": "MLP [1,200,1] gauss (local)",
+   "n_params": 601,
+   "n_seeds": 5,
+   "mean_forgetting_rmse": 16.6089131131243,
+   "std": 15.585741219791835,
+   "rmse_when_learned": 0.0026891455430786493,
+   "final_rmse_all_regions": 17.11489348256463,
+   "final_rmse_region0": 28.68086296736078
+  },
+  {
+   "model": "MLP [1,64,64,1] gauss (local)",
+   "n_params": 4353,
+   "n_seeds": 5,
+   "mean_forgetting_rmse": 3.46831133889183,
+   "std": 1.797464427166625,
+   "rmse_when_learned": 0.002060247309927688,
+   "final_rmse_all_regions": 3.3012356571113757,
+   "final_rmse_region0": 3.502940491080294
+  }
+ ]
+}

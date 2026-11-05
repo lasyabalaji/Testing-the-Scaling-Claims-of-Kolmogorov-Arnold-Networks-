@@ -1,0 +1,51 @@
+PHASE 0 FEASIBILITY REPORT
+generated: 2026-10-05 17:56:51
+mode: full
+seed: 0
+
+-- Environment ----------------------------------------------
+  python                 3.13.5
+  platform               Windows 11
+  torch                  2.6.0+cpu
+  numpy                  2.5.3
+  scipy                  1.18.1
+  pandas                 3.0.6
+  matplotlib             3.11.2
+  scikit-learn           1.9.1
+  torch_num_threads      2
+  pykan                  0.2.8
+
+-- pykan training check --------------------------------------
+  target function     f(x,y) = exp(sin(pi*x) + y^2)
+  model               KAN[2, 5, 1] grid=5 k=3
+  trainable params    210
+  optimizer / steps   LBFGS / 30
+  train / test points 1000 / 1000  (U[-1,1]^2)
+  wall-clock train    13.6 s
+  train loss (RMSE)   0.078752 -> 0.001931
+  test  loss (RMSE)   0.079533 -> 0.002074
+  test RMSE (mean)    2.073666e-03
+  test RMSE (median)  1.069307e-03
+  LOSS DECREASED      True
+
+-- Real dataset (Phase 3) ------------------------------------
+  California housing  20640 rows x 8 features
+  expected            20640 rows x 8 features
+  matches expected    True
+  features            MedInc, HouseAge, AveRooms, AveBedrms, Population, AveOccup, Latitude, Longitude
+  target range        [0.150, 5.000]
+  cached to           data\california_housing.npz
+
+-- Optional related-work tools -------------------------------
+  (not needed by run_all.py; see requirements-optional.txt)
+  fastkan          OK (version 0.0.1)
+                      forward pass ok, output (4, 1)
+  efficient_kan    OK (version 0.1.0)
+                      forward pass ok, output (4, 1)
+  pysr             OK (version 1.5.10)
+                      Julia backend OK in 22.2s; recovered equation: x0 + x0
+
+-- Verdict ---------------------------------------------------
+  pykan trains and loss decreases : True
+  dataset downloaded, shape ok    : True
+  PHASE 0 DONE                    : True

@@ -1,0 +1,81 @@
+{
+ "kind": "mlp",
+ "function": "exp_sin",
+ "depth": 3,
+ "width": 100,
+ "activation": "tanh",
+ "seed": 0,
+ "steps": 80,
+ "plateau_patience": 20,
+ "id": "mlp_exp_sin_tanh_D3_W100_s0",
+ "n_train": 1000,
+ "n_test": 1000,
+ "domain": [
+  -1,
+  1
+ ],
+ "metric": "RMSE: *_rmse = sqrt(mean sq. err.), *_rmse_median = sqrt(median sq. err.)",
+ "curve": [
+  {
+   "step": 10,
+   "seconds": 1.5280675000103656,
+   "train_rmse": 0.06456859209889358,
+   "test_rmse": 0.0642390108777534
+  },
+  {
+   "step": 20,
+   "seconds": 2.9703461000171956,
+   "train_rmse": 0.02965647192180656,
+   "test_rmse": 0.02949753079721015
+  },
+  {
+   "step": 30,
+   "seconds": 4.424833400029456,
+   "train_rmse": 0.01371239070767797,
+   "test_rmse": 0.01342617096670161
+  },
+  {
+   "step": 40,
+   "seconds": 5.950495900018723,
+   "train_rmse": 0.008670699367679663,
+   "test_rmse": 0.008147900628040527
+  },
+  {
+   "step": 50,
+   "seconds": 7.440782000005129,
+   "train_rmse": 0.006949449074055926,
+   "test_rmse": 0.007357681772975909
+  },
+  {
+   "step": 60,
+   "seconds": 8.917569299970637,
+   "train_rmse": 0.005513898572296834,
+   "test_rmse": 0.005745078515376174
+  },
+  {
+   "step": 70,
+   "seconds": 10.513358299984247,
+   "train_rmse": 0.004705238055663608,
+   "test_rmse": 0.004900808829552185
+  },
+  {
+   "step": 80,
+   "seconds": 12.16526990001148,
+   "train_rmse": 0.004138844938047904,
+   "test_rmse": 0.0044272494352366925
+  }
+ ],
+ "n_params": 10501,
+ "steps_done": 80,
+ "seconds": 12.16526990001148,
+ "stopped": null,
+ "diverged": false,
+ "train_rmse": 0.004138844938047904,
+ "test_rmse": 0.0044272494352366925,
+ "test_rmse_median": 0.0027202178193772575,
+ "edge_band_share_of_points": 0.176,
+ "edge_band_share_of_sq_error": 0.41873714995214256,
+ "top10_errors_in_edge_band": 10,
+ "wall_seconds_total": 12.52436850000231,
+ "timing_note": "1 torch thread per run, 2 runs in parallel on a 2-core laptop"
+}

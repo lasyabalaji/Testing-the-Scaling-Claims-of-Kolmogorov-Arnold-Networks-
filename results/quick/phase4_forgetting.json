@@ -1,0 +1,59 @@
+{
+ "what": "Phase 4: catastrophic forgetting toy (Appendix Q)",
+ "definition": "forgetting of region i = RMSE_i after phase 5 - RMSE_i right after phase i; mean over regions 1-4; 0 = nothing forgotten",
+ "settings": {
+  "seeds": [
+   0
+  ],
+  "steps_per_phase": 20,
+  "models": [
+   "KAN [1,1] G=200",
+   "KAN [1,5,5,1] G=10",
+   "MLP [1,64,64,1] tanh",
+   "MLP [1,200,1] gauss (local)"
+  ],
+  "workers": 2
+ },
+ "summary": [
+  {
+   "model": "KAN [1,1] G=200",
+   "n_params": 205,
+   "n_seeds": 1,
+   "mean_forgetting_rmse": 0.1343403647255415,
+   "std": 0.0,
+   "rmse_when_learned": 0.0007009585558604823,
+   "final_rmse_all_regions": 0.1318468517842713,
+   "final_rmse_region0": 0.19800724627817573
+  },
+  {
+   "model": "KAN [1,5,5,1] G=10",
+   "n_params": 525,
+   "n_seeds": 1,
+   "mean_forgetting_rmse": 0.7204440653000976,
+   "std": 0.0,
+   "rmse_when_learned": 0.0004201049937164296,
+   "final_rmse_all_regions": 0.6759753680280609,
+   "final_rmse_region0": 0.7753016657483693
+  },
+  {
+   "model": "MLP [1,64,64,1] tanh",
+   "n_params": 4353,
+   "n_seeds": 1,
+   "mean_forgetting_rmse": 2.742914103216222,
+   "std": 0.0,
+   "rmse_when_learned": 0.0036012986558970894,
+   "final_rmse_all_regions": 2.6844236991023713,
+   "final_rmse_region0": 1.0875850726690672
+  },
+  {
+   "model": "MLP [1,200,1] gauss (local)",
+   "n_params": 601,
+   "n_seeds": 1,
+   "mean_forgetting_rmse": 8.201717019651863,
+   "std": 0.0,
+   "rmse_when_learned": 0.023119434816874763,
+   "final_rmse_all_regions": 8.313154837552272,
+   "final_rmse_region0": 11.728646132070896
+  }
+ ]
+}

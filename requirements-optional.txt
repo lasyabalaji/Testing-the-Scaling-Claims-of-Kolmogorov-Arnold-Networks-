@@ -1,0 +1,25 @@
+# OPTIONAL — the related-work comparison tools only.
+# `run_all.py` and `make_figures.py` do NOT need these; they are kept separate
+# so a failed git clone or Julia download can never block the core install.
+#
+#   pip install -r requirements.txt            <- do this first
+#   pip install -r requirements-optional.txt   <- then this, if you want the extras
+#
+# Requires `git` on PATH for the two GitHub packages.
+
+# Alternative (faster) KAN implementations, for the related-work comparison.
+fastkan @ git+https://github.com/ZiyaoLi/fast-kan.git@17b65401c252334fffb5e63c9852dd8316d29e69
+efficient-kan @ git+https://github.com/Blealtan/efficient-kan.git@7b6ce1c87f18c8bc90c208f6b494042344216b11
+
+# efficient-kan declares torchvision>=0.18.0, and an unpinned install of it
+# will UPGRADE torch and break the environment (NOTES.md, Phase 0, surprise #3).
+# 0.21.0 is the torchvision that matches torch 2.6.0, so pinning it satisfies
+# efficient-kan without touching torch.
+torchvision==0.21.0
+
+# Symbolic regression baseline. NOT the latest release on purpose: pysr 2.6.2
+# requires sympy>=1.14.0, which conflicts with torch 2.6.0's sympy==1.13.1 pin.
+# 1.5.10 is the newest PySR that coexists with torch 2.6.0.
+# See NOTES.md, Phase 0, surprise #4. PySR also downloads a Julia backend on
+# first use; if that fails, the fallback is pykan's built-in symbolic regression.
+pysr==1.5.10

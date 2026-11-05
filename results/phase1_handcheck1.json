@@ -1,0 +1,120 @@
+{
+  "what": "Hand-check 1: my KAN vs pykan",
+  "settings": {
+    "function": "exp(sin(pi x) + y^2)",
+    "domain": "[-1,1]^2, inputs sampled U[-1,1] at random",
+    "n_train": 1000,
+    "n_test": 1000,
+    "train_seed": 0,
+    "test_seed": 1,
+    "dtype": "float64",
+    "optimizer": "LBFGS(lr=1, history_size=10, strong_wolfe, max_iter=20 per step)",
+    "grid_update": "every 5 steps during the first 50 steps of each stage (pykan fit() default)",
+    "metric": "RMSE; *_rmse = sqrt(mean sq. error), *_rmse_median = sqrt(median sq. error)",
+    "shape": [
+      2,
+      5,
+      1
+    ],
+    "G": 5,
+    "k": 3,
+    "steps": 200,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "pykan": "pykan 0.2.8 defaults (noise_scale=0.3, grid_eps=0.02), model.speed(), model.fit()",
+    "mine": "src/kan_scratch.py, init per Appendix I (w_s=1, c~N(0,0.1^2), w_b Xavier)",
+    "n_params_note": "trainable tensors counted; pykan's count includes its symbolic-branch affine params"
+  },
+  "runs": [
+    {
+      "model": "mine",
+      "seed": 0,
+      "n_params": 150,
+      "train_seconds": 84.46,
+      "train_rmse": 0.0007602535969737965,
+      "test_rmse": 0.0009116297214870836,
+      "test_rmse_median": 0.00041018561065975234
+    },
+    {
+      "model": "pykan",
+      "seed": 0,
+      "n_params": 210,
+      "train_seconds": 154.03,
+      "train_rmse": 0.0008140699624576163,
+      "test_rmse": 0.0010876228074036438,
+      "test_rmse_median": 0.0005354032153244148
+    },
+    {
+      "model": "mine",
+      "seed": 1,
+      "n_params": 150,
+      "train_seconds": 107.28,
+      "train_rmse": 0.0006198895840344954,
+      "test_rmse": 0.0007556311779824618,
+      "test_rmse_median": 0.000391075994333856
+    },
+    {
+      "model": "pykan",
+      "seed": 1,
+      "n_params": 210,
+      "train_seconds": 113.17,
+      "train_rmse": 0.0005804303293465525,
+      "test_rmse": 0.0007202263176244005,
+      "test_rmse_median": 0.0003162847976095895
+    },
+    {
+      "model": "mine",
+      "seed": 2,
+      "n_params": 150,
+      "train_seconds": 85.91,
+      "train_rmse": 0.0005909118864840692,
+      "test_rmse": 0.0008391716606026567,
+      "test_rmse_median": 0.00037537181825375576
+    },
+    {
+      "model": "pykan",
+      "seed": 2,
+      "n_params": 210,
+      "train_seconds": 109.61,
+      "train_rmse": 0.0011801815317253135,
+      "test_rmse": 0.0013772537811841267,
+      "test_rmse_median": 0.0006778290683955301
+    }
+  ],
+  "summary": {
+    "mine": {
+      "test_rmse_mean": 0.0008354775200240674,
+      "test_rmse_std": 6.373968622374201e-05,
+      "test_rmse_geomean": 0.0008330282275960931,
+      "train_seconds_mean": 92.55
+    },
+    "pykan": {
+      "test_rmse_mean": 0.0010617009687373903,
+      "test_rmse_std": 0.00026885588240767116,
+      "test_rmse_geomean": 0.001025621434887025,
+      "train_seconds_mean": 125.60333333333334
+    },
+    "ratio_geomean_mine_over_pykan": 0.8122180360708368
+  },
+  "seed0_model_gap": {
+    "rmse_between_models_on_test": 0.0011622106214408145,
+    "max_abs_between_models_on_test": 0.010017529794130287,
+    "hidden_node_match": [
+      4,
+      1,
+      2,
+      3,
+      0
+    ],
+    "hidden_node_abs_corr": [
+      0.9248,
+      0.5323,
+      0.5625,
+      0.9243,
+      0.0958
+    ]
+  }
+}

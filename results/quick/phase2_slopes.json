@@ -1,0 +1,806 @@
+{
+ "what": "Phase 2 scaling: slopes of test RMSE (RMSE, not MSE; an MSE slope is twice as steep)",
+ "settings": {
+  "functions": [
+   "exp_sin",
+   "product"
+  ],
+  "grids": [
+   3,
+   5,
+   10,
+   20,
+   50,
+   100
+  ],
+  "steps_per_grid": 20,
+  "seeds": [
+   0
+  ],
+  "mlp_depths": [
+   2,
+   3
+  ],
+  "mlp_widths": [
+   5,
+   20,
+   100
+  ],
+  "mlp_steps": 80,
+  "mlp_silu_function": null,
+  "workers": 2,
+  "plateau_patience": 20
+ },
+ "n_train": 1000,
+ "n_test": 1000,
+ "domain": "[-1,1]^d, random U[-1,1] inputs; one fixed test set per function",
+ "x_axes": "N = parameter count (paper's Fig. 5 axis) and G = grid size, both reported",
+ "reference_slope": "-4 = theoretical UPPER-BOUND rate (Theorem 2.1, k=3), not a prediction",
+ "kan_param_formula": "N = E*(G+k+2), E = number of edges",
+ "seeds_note": "95% CI = bootstrap over seeds",
+ "results": {
+  "exp_sin [2, 1, 1]": {
+   "function": "exp_sin",
+   "shape": "[2, 1, 1]",
+   "n_seeds": 1,
+   "edges": 3,
+   "param_formula": "N = 3*(G+5)",
+   "converged_seed_ids": [
+    0
+   ],
+   "main": {
+    "regime_G": [
+     3,
+     5,
+     10,
+     20,
+     50,
+     100
+    ],
+    "regime_N": [
+     24,
+     30,
+     45,
+     75,
+     165,
+     315
+    ],
+    "n_seeds": 1,
+    "rule": "G >= 0, N <= 1000, seed-mean train RMSE still falling, no divergence",
+    "slope_vs_N_mean_rmse": {
+     "slope": 0.5119482892638485,
+     "ci95": [
+      0.5119482892638485,
+      0.5119482892638485
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      24,
+      30,
+      45,
+      75,
+      165,
+      315
+     ]
+    },
+    "slope_vs_N_median_rmse": {
+     "slope": -3.0041050278486616,
+     "ci95": [
+      -3.0041050278486616,
+      -3.0041050278486616
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      24,
+      30,
+      45,
+      75,
+      165,
+      315
+     ]
+    },
+    "slope_vs_G_mean_rmse": {
+     "slope": 0.23390801141690706,
+     "ci95": [
+      0.23390801141690706,
+      0.23390801141690706
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      3,
+      5,
+      10,
+      20,
+      50,
+      100
+     ]
+    },
+    "slope_vs_G_median_rmse": {
+     "slope": -2.336309114711855,
+     "ci95": [
+      -2.336309114711855,
+      -2.336309114711855
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      3,
+      5,
+      10,
+      20,
+      50,
+      100
+     ]
+    },
+    "slope_vs_N_train_rmse": {
+     "slope": -2.8536731949521625,
+     "ci95": [
+      -2.8536731949521625,
+      -2.8536731949521625
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      24,
+      30,
+      45,
+      75,
+      165,
+      315
+     ]
+    }
+   },
+   "strict": {
+    "regime_G": [
+     3,
+     5,
+     10,
+     20,
+     50
+    ],
+    "regime_N": [
+     24,
+     30,
+     45,
+     75,
+     165
+    ],
+    "n_seeds": 1,
+    "rule": "G >= 0, N <= 250, seed-mean train RMSE still falling, no divergence",
+    "slope_vs_N_mean_rmse": {
+     "slope": -0.6340949448995958,
+     "ci95": [
+      -0.6340949448995958,
+      -0.6340949448995958
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      24,
+      30,
+      45,
+      75,
+      165
+     ]
+    },
+    "slope_vs_N_median_rmse": {
+     "slope": -4.076933562083409,
+     "ci95": [
+      -4.076933562083409,
+      -4.076933562083409
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      24,
+      30,
+      45,
+      75,
+      165
+     ]
+    },
+    "slope_vs_G_mean_rmse": {
+     "slope": -0.5975480391913296,
+     "ci95": [
+      -0.5975480391913296,
+      -0.5975480391913296
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      3,
+      5,
+      10,
+      20,
+      50
+     ]
+    },
+    "slope_vs_G_median_rmse": {
+     "slope": -2.9055497472026004,
+     "ci95": [
+      -2.9055497472026004,
+      -2.9055497472026004
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      3,
+      5,
+      10,
+      20,
+      50
+     ]
+    },
+    "slope_vs_N_train_rmse": {
+     "slope": -3.8521800757228633,
+     "ci95": [
+      -3.8521800757228633,
+      -3.8521800757228633
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      24,
+      30,
+      45,
+      75,
+      165
+     ]
+    }
+   },
+   "converged": {
+    "regime_G": [
+     3,
+     5,
+     10,
+     20,
+     50,
+     100
+    ],
+    "regime_N": [
+     24,
+     30,
+     45,
+     75,
+     165,
+     315
+    ],
+    "n_seeds": 1,
+    "rule": "G >= 0, N <= 1000, seed-mean train RMSE still falling, no divergence",
+    "slope_vs_N_mean_rmse": {
+     "slope": 0.5119482892638485,
+     "ci95": [
+      0.5119482892638485,
+      0.5119482892638485
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      24,
+      30,
+      45,
+      75,
+      165,
+      315
+     ]
+    },
+    "slope_vs_N_median_rmse": {
+     "slope": -3.0041050278486616,
+     "ci95": [
+      -3.0041050278486616,
+      -3.0041050278486616
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      24,
+      30,
+      45,
+      75,
+      165,
+      315
+     ]
+    },
+    "slope_vs_G_mean_rmse": {
+     "slope": 0.23390801141690706,
+     "ci95": [
+      0.23390801141690706,
+      0.23390801141690706
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      3,
+      5,
+      10,
+      20,
+      50,
+      100
+     ]
+    },
+    "slope_vs_G_median_rmse": {
+     "slope": -2.336309114711855,
+     "ci95": [
+      -2.336309114711855,
+      -2.336309114711855
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      3,
+      5,
+      10,
+      20,
+      50,
+      100
+     ]
+    },
+    "slope_vs_N_train_rmse": {
+     "slope": -2.8536731949521625,
+     "ci95": [
+      -2.8536731949521625,
+      -2.8536731949521625
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      24,
+      30,
+      45,
+      75,
+      165,
+      315
+     ]
+    }
+   },
+   "best_test_G": 10,
+   "test_rmse_by_G_geomean": {
+    "3": 0.015715104279848992,
+    "5": 0.006030191891173389,
+    "10": 0.0003833881881196477,
+    "20": 0.00040561781693512604,
+    "50": 0.004926069941195472,
+    "100": 0.0368862944501399
+   },
+   "interpolation_threshold_G": 328.3333333333333
+  },
+  "exp_sin MLP-tanh": {
+   "frontier": [
+    {
+     "depth": 2,
+     "width": 5,
+     "n_params": 21,
+     "test_rmse": 0.14888657889510762,
+     "train_rmse": 0.14728746578781313
+    },
+    {
+     "depth": 3,
+     "width": 5,
+     "n_params": 51,
+     "test_rmse": 0.019318852622640662,
+     "train_rmse": 0.017462941468854614
+    },
+    {
+     "depth": 3,
+     "width": 20,
+     "n_params": 501,
+     "test_rmse": 0.00431722472913736,
+     "train_rmse": 0.003611277835092474
+    }
+   ],
+   "all_configs": [
+    {
+     "depth": 2,
+     "width": 5,
+     "n_params": 21,
+     "test_rmse": 0.14888657889510762,
+     "train_rmse": 0.14728746578781313
+    },
+    {
+     "depth": 3,
+     "width": 5,
+     "n_params": 51,
+     "test_rmse": 0.019318852622640662,
+     "train_rmse": 0.017462941468854614
+    },
+    {
+     "depth": 2,
+     "width": 20,
+     "n_params": 81,
+     "test_rmse": 0.03350429847874455,
+     "train_rmse": 0.03407897661152432
+    },
+    {
+     "depth": 2,
+     "width": 100,
+     "n_params": 401,
+     "test_rmse": 0.026382138324478794,
+     "train_rmse": 0.0259308512747506
+    },
+    {
+     "depth": 3,
+     "width": 20,
+     "n_params": 501,
+     "test_rmse": 0.00431722472913736,
+     "train_rmse": 0.003611277835092474
+    },
+    {
+     "depth": 3,
+     "width": 100,
+     "n_params": 10501,
+     "test_rmse": 0.004427249435236693,
+     "train_rmse": 0.004138844938047902
+    }
+   ],
+   "slope_frontier_vs_N": {
+    "slope": -1.0247039677444907,
+    "ci95": [
+     -1.0247039677444907,
+     -1.0247039677444907
+    ],
+    "x_values": [
+     21,
+     51,
+     501
+    ],
+    "configs": [
+     "D2W5",
+     "D3W5",
+     "D3W20"
+    ]
+   },
+   "regime": "all MLP configs swept; slope on the lower envelope (best test RMSE at <= N params)"
+  },
+  "product [2, 2, 1]": {
+   "function": "product",
+   "shape": "[2, 2, 1]",
+   "n_seeds": 1,
+   "edges": 6,
+   "param_formula": "N = 6*(G+5)",
+   "converged_seed_ids": [
+    0
+   ],
+   "main": {
+    "regime_G": [
+     3,
+     5,
+     10,
+     20,
+     50,
+     100
+    ],
+    "regime_N": [
+     48,
+     60,
+     90,
+     150,
+     330,
+     630
+    ],
+    "n_seeds": 1,
+    "rule": "G >= 0, N <= 1000, seed-mean train RMSE still falling, no divergence",
+    "slope_vs_N_mean_rmse": {
+     "slope": -0.7187220127245328,
+     "ci95": [
+      -0.7187220127245328,
+      -0.7187220127245328
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      48,
+      60,
+      90,
+      150,
+      330,
+      630
+     ]
+    },
+    "slope_vs_N_median_rmse": {
+     "slope": -2.0391415713806085,
+     "ci95": [
+      -2.0391415713806085,
+      -2.0391415713806085
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      48,
+      60,
+      90,
+      150,
+      330,
+      630
+     ]
+    },
+    "slope_vs_G_mean_rmse": {
+     "slope": -0.6468262085758323,
+     "ci95": [
+      -0.6468262085758323,
+      -0.6468262085758323
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      3,
+      5,
+      10,
+      20,
+      50,
+      100
+     ]
+    },
+    "slope_vs_G_median_rmse": {
+     "slope": -1.6099266901821487,
+     "ci95": [
+      -1.6099266901821487,
+      -1.6099266901821487
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      3,
+      5,
+      10,
+      20,
+      50,
+      100
+     ]
+    },
+    "slope_vs_N_train_rmse": {
+     "slope": -1.9325293697714194,
+     "ci95": [
+      -1.9325293697714194,
+      -1.9325293697714194
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      48,
+      60,
+      90,
+      150,
+      330,
+      630
+     ]
+    }
+   },
+   "strict": {
+    "regime_G": [
+     3,
+     5,
+     10,
+     20
+    ],
+    "regime_N": [
+     48,
+     60,
+     90,
+     150
+    ],
+    "n_seeds": 1,
+    "rule": "G >= 0, N <= 250, seed-mean train RMSE still falling, no divergence",
+    "slope_vs_N_mean_rmse": {
+     "slope": -3.2273345323168527,
+     "ci95": [
+      -3.2273345323168527,
+      -3.2273345323168527
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      48,
+      60,
+      90,
+      150
+     ]
+    },
+    "slope_vs_N_median_rmse": {
+     "slope": -4.541388452499602,
+     "ci95": [
+      -4.541388452499602,
+      -4.541388452499602
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      48,
+      60,
+      90,
+      150
+     ]
+    },
+    "slope_vs_G_mean_rmse": {
+     "slope": -2.018646678673665,
+     "ci95": [
+      -2.018646678673665,
+      -2.018646678673665
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      3,
+      5,
+      10,
+      20
+     ]
+    },
+    "slope_vs_G_median_rmse": {
+     "slope": -2.8022995769883208,
+     "ci95": [
+      -2.8022995769883208,
+      -2.8022995769883208
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      3,
+      5,
+      10,
+      20
+     ]
+    },
+    "slope_vs_N_train_rmse": {
+     "slope": -3.504463621699643,
+     "ci95": [
+      -3.504463621699643,
+      -3.504463621699643
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      48,
+      60,
+      90,
+      150
+     ]
+    }
+   },
+   "converged": {
+    "regime_G": [
+     3,
+     5,
+     10,
+     20,
+     50,
+     100
+    ],
+    "regime_N": [
+     48,
+     60,
+     90,
+     150,
+     330,
+     630
+    ],
+    "n_seeds": 1,
+    "rule": "G >= 0, N <= 1000, seed-mean train RMSE still falling, no divergence",
+    "slope_vs_N_mean_rmse": {
+     "slope": -0.7187220127245328,
+     "ci95": [
+      -0.7187220127245328,
+      -0.7187220127245328
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      48,
+      60,
+      90,
+      150,
+      330,
+      630
+     ]
+    },
+    "slope_vs_N_median_rmse": {
+     "slope": -2.0391415713806085,
+     "ci95": [
+      -2.0391415713806085,
+      -2.0391415713806085
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      48,
+      60,
+      90,
+      150,
+      330,
+      630
+     ]
+    },
+    "slope_vs_G_mean_rmse": {
+     "slope": -0.6468262085758323,
+     "ci95": [
+      -0.6468262085758323,
+      -0.6468262085758323
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      3,
+      5,
+      10,
+      20,
+      50,
+      100
+     ]
+    },
+    "slope_vs_G_median_rmse": {
+     "slope": -1.6099266901821487,
+     "ci95": [
+      -1.6099266901821487,
+      -1.6099266901821487
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      3,
+      5,
+      10,
+      20,
+      50,
+      100
+     ]
+    },
+    "slope_vs_N_train_rmse": {
+     "slope": -1.9325293697714194,
+     "ci95": [
+      -1.9325293697714194,
+      -1.9325293697714194
+     ],
+     "n_seeds": 1,
+     "x_values": [
+      48,
+      60,
+      90,
+      150,
+      330,
+      630
+     ]
+    }
+   },
+   "best_test_G": 50,
+   "test_rmse_by_G_geomean": {
+    "3": 0.0016057735896026738,
+    "5": 0.00028601882726247887,
+    "10": 6.439503776693333e-05,
+    "20": 3.3645873860119934e-05,
+    "50": 1.9994931365203475e-05,
+    "100": 0.0002721869030086515
+   },
+   "interpolation_threshold_G": 161.66666666666666
+  },
+  "product MLP-tanh": {
+   "frontier": [
+    {
+     "depth": 2,
+     "width": 5,
+     "n_params": 21,
+     "test_rmse": 0.0006086948211057872,
+     "train_rmse": 0.0006120390235078496
+    }
+   ],
+   "all_configs": [
+    {
+     "depth": 2,
+     "width": 5,
+     "n_params": 21,
+     "test_rmse": 0.0006086948211057872,
+     "train_rmse": 0.0006120390235078496
+    },
+    {
+     "depth": 3,
+     "width": 5,
+     "n_params": 51,
+     "test_rmse": 0.0007119892373127887,
+     "train_rmse": 0.0007123909316403468
+    },
+    {
+     "depth": 2,
+     "width": 20,
+     "n_params": 81,
+     "test_rmse": 0.0006698239924845902,
+     "train_rmse": 0.0006596791983419681
+    },
+    {
+     "depth": 2,
+     "width": 100,
+     "n_params": 401,
+     "test_rmse": 0.0006597943268173852,
+     "train_rmse": 0.0006866154703037979
+    },
+    {
+     "depth": 3,
+     "width": 20,
+     "n_params": 501,
+     "test_rmse": 0.0008892842893005686,
+     "train_rmse": 0.0008711284630009797
+    },
+    {
+     "depth": 3,
+     "width": 100,
+     "n_params": 10501,
+     "test_rmse": 0.0007933328705472403,
+     "train_rmse": 0.0008456366902332989
+    }
+   ],
+   "slope_frontier_vs_N": null,
+   "regime": "all MLP configs swept; slope on the lower envelope (best test RMSE at <= N params)"
+  }
+ }
+}

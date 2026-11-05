@@ -1,0 +1,121 @@
+{
+  "mode": "quick",
+  "versions": {
+    "python": "3.13.5",
+    "platform": "Windows 11",
+    "torch": "2.6.0+cpu",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.9.1",
+    "torch_num_threads": 2,
+    "pykan": "0.2.8"
+  },
+  "pykan_demo": {
+    "shape": [
+      2,
+      5,
+      1
+    ],
+    "grid": 5,
+    "k": 3,
+    "steps": 15,
+    "optimizer": "LBFGS",
+    "seed": 0,
+    "n_train": 1000,
+    "n_test": 1000,
+    "n_params": 210,
+    "train_seconds": 7.027610699995421,
+    "first_train_loss": 0.07875242084264755,
+    "final_train_loss": 0.0035379903856664896,
+    "first_test_loss": 0.07953304052352905,
+    "final_test_loss": 0.0037624991964548826,
+    "test_rmse_mean": 0.0037624991964548826,
+    "test_rmse_median": 0.0017101764678955078,
+    "loss_decreased": true,
+    "train_curve": [
+      0.07875242084264755,
+      0.03710424527525902,
+      0.022308427840471268,
+      0.014642279595136642,
+      0.010475235059857368,
+      0.019058622419834137,
+      0.012426847591996193,
+      0.00904874037951231,
+      0.006638676393777132,
+      0.005669973790645599,
+      0.005066835321485996,
+      0.00465747993439436,
+      0.004320583771914244,
+      0.003954019863158464,
+      0.0035379903856664896
+    ],
+    "test_curve": [
+      0.07953304052352905,
+      0.03692162036895752,
+      0.022292546927928925,
+      0.015561866573989391,
+      0.011069955304265022,
+      0.019152536988258362,
+      0.013209328055381775,
+      0.00924757868051529,
+      0.006782039534300566,
+      0.005918297916650772,
+      0.0054116458632051945,
+      0.00497039221227169,
+      0.0045656259171664715,
+      0.004138491116464138,
+      0.0037624991964548826
+    ]
+  },
+  "california_housing": {
+    "n_rows": 20640,
+    "n_features": 8,
+    "expected": "20640 rows x 8 features",
+    "matches_expected": true,
+    "feature_names": [
+      "MedInc",
+      "HouseAge",
+      "AveRooms",
+      "AveBedrms",
+      "Population",
+      "AveOccup",
+      "Latitude",
+      "Longitude"
+    ],
+    "target_min": 0.14999,
+    "target_max": 5.00001,
+    "seconds": 0.09387440000136849,
+    "cached_npz": "F:\\Lasya NEU\\CS6140_ML\\ML_PROJECT\\data\\california_housing.npz"
+  },
+  "optional_tools": {
+    "fastkan": {
+      "available": true,
+      "version": "0.0.1",
+      "smoke_test": "forward pass ok, output (4, 1)"
+    },
+    "efficient_kan": {
+      "available": true,
+      "version": "0.1.0",
+      "smoke_test": "forward pass ok, output (4, 1)"
+    },
+    "pysr": {
+      "available": true,
+      "version": "1.5.10",
+      "note": "Python package only; Julia backend checked by experiments/check_pysr.py",
+      "julia_backend": {
+        "checked_at": "2026-10-05 17:54:21",
+        "pysr_version": "1.5.10",
+        "best_equation": "x0 + x0",
+        "ok": true,
+        "seconds": 22.2
+      }
+    }
+  },
+  "status": {
+    "pykan_trains": true,
+    "dataset_ok": true
+  },
+  "phase0_done": true
+}

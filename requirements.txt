@@ -1,0 +1,36 @@
+# Core dependencies — everything `run_all.py` and `make_figures.py` need.
+# Exact versions that every number in the report was produced with.
+# Python 3.13.5 on Windows 11, CPU only.
+#
+#   python -m venv .venv
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt     (Windows)
+#   .venv/bin/python -m pip install -r requirements.txt             (Linux/macOS)
+#
+# IMPORTANT — torch is pinned to 2.6.0 on purpose.
+# torch 2.14.1 crashes on the development machine with
+#   OSError: [WinError 1114] ... Error loading torch\lib\c10.dll
+# because its Visual C++ redistributable (14.36) is older than recent wheels
+# require. 2.6.0 imports and runs fine. See NOTES.md, Phase 0, surprise #1.
+# On Windows the plain PyPI torch wheel is already CPU-only. On Linux, add
+#   --index-url https://download.pytorch.org/whl/cpu
+# to get the CPU build instead of the much larger CUDA one.
+torch==2.6.0
+
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.6
+matplotlib==3.11.2
+scikit-learn==1.9.1
+
+# torch 2.6.0 pins sympy exactly; listed so the resolver cannot drift off it.
+sympy==1.13.1
+
+# pykan = the official reference implementation, used only to verify my
+# from-scratch KAN. Its wheel declares NO dependencies, so pyyaml and tqdm
+# must be listed here or `import kan` fails. See NOTES.md, Phase 0, surprise #2.
+pykan==0.2.8
+pyyaml==6.0.3
+tqdm==4.70.1
+
+# Runs the spline unit tests: python -m pytest tests/
+pytest==9.1.1

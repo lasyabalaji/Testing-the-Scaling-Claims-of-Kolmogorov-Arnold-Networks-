@@ -1,0 +1,195 @@
+{
+  "what": "Phase 1 Step 1 - B-spline unit tests for src/kan_scratch.py",
+  "settings": {
+    "dtype": "float64",
+    "seed": 0,
+    "domain": [
+      -1.0,
+      1.0
+    ],
+    "n_fit_points": 10000,
+    "fit_points": "U[-1,1], random",
+    "n_eval_points": 20001,
+    "eval_points": "uniform linspace incl. endpoints",
+    "spline_degree_k": 3,
+    "G_list": [
+      5,
+      10,
+      20,
+      50,
+      100
+    ]
+  },
+  "metric": "sup-norm error = max |spline - f| over the eval points; x-axis = grid size G (1D spline has G + k coefficients)",
+  "a_partition_of_unity_max_abs_dev": {
+    "k=1,G=3": 0.0,
+    "k=1,G=5": 0.0,
+    "k=1,G=10": 0.0,
+    "k=1,G=50": 0.0,
+    "k=1,G=100": 0.0,
+    "k=2,G=3": 2.220446049250313e-16,
+    "k=2,G=5": 2.220446049250313e-16,
+    "k=2,G=10": 2.220446049250313e-16,
+    "k=2,G=50": 2.220446049250313e-16,
+    "k=2,G=100": 2.220446049250313e-16,
+    "k=3,G=3": 4.440892098500626e-16,
+    "k=3,G=5": 4.440892098500626e-16,
+    "k=3,G=10": 4.440892098500626e-16,
+    "k=3,G=50": 4.440892098500626e-16,
+    "k=3,G=100": 4.440892098500626e-16
+  },
+  "b_polynomial_reproduction_sup_err_G5": {
+    "k=1,degree=0": 1.7763568394002505e-15,
+    "k=1,degree=1": 1.7763568394002505e-15,
+    "k=1,degree=2": 0.027584987754830814,
+    "k=2,degree=0": 1.9984014443252818e-15,
+    "k=2,degree=1": 1.6653345369377348e-15,
+    "k=2,degree=2": 1.5543122344752192e-15,
+    "k=2,degree=3": 0.0034134710114803735,
+    "k=3,degree=0": 2.6645352591003757e-15,
+    "k=3,degree=1": 2.6645352591003757e-15,
+    "k=3,degree=2": 1.2212453270876722e-15,
+    "k=3,degree=3": 3.552713678800501e-15,
+    "k=3,degree=4": 0.0009018417945555433
+  },
+  "c_convergence": {
+    "rows": [
+      {
+        "function": "sin(pi x)",
+        "G": 5,
+        "n_params": 8,
+        "sup_err": 0.00463866750821329,
+        "rmse": 0.0026642116063861727,
+        "x_at_max_err": -0.3927999999999999
+      },
+      {
+        "function": "sin(pi x)",
+        "G": 10,
+        "n_params": 13,
+        "sup_err": 0.00023726490078146423,
+        "rmse": 0.00011726740511813701,
+        "x_at_max_err": -0.6019
+      },
+      {
+        "function": "sin(pi x)",
+        "G": 20,
+        "n_params": 23,
+        "sup_err": 1.36667286875225e-05,
+        "rmse": 6.543629022435351e-06,
+        "x_at_max_err": -0.6005
+      },
+      {
+        "function": "sin(pi x)",
+        "G": 50,
+        "n_params": 53,
+        "sup_err": 3.669772318248832e-07,
+        "rmse": 1.6193328359002266e-07,
+        "x_at_max_err": -0.52
+      },
+      {
+        "function": "sin(pi x)",
+        "G": 100,
+        "n_params": 103,
+        "sup_err": 2.389268027869207e-08,
+        "rmse": 1.0089732415589263e-08,
+        "x_at_max_err": -0.48
+      },
+      {
+        "function": "J0(20x)",
+        "G": 5,
+        "n_params": 8,
+        "sup_err": 0.7938655541703385,
+        "rmse": 0.2809222370758452,
+        "x_at_max_err": -9.999999999998899e-05
+      },
+      {
+        "function": "J0(20x)",
+        "G": 10,
+        "n_params": 13,
+        "sup_err": 0.3184038200899105,
+        "rmse": 0.1910202653273725,
+        "x_at_max_err": -0.3228
+      },
+      {
+        "function": "J0(20x)",
+        "G": 20,
+        "n_params": 23,
+        "sup_err": 0.016026550544298912,
+        "rmse": 0.008105195076661532,
+        "x_at_max_err": 0.0
+      },
+      {
+        "function": "J0(20x)",
+        "G": 50,
+        "n_params": 53,
+        "sup_err": 0.0002501468835460763,
+        "rmse": 9.029346343377334e-05,
+        "x_at_max_err": 0.0
+      },
+      {
+        "function": "J0(20x)",
+        "G": 100,
+        "n_params": 103,
+        "sup_err": 1.411276278551199e-05,
+        "rmse": 4.785869724780654e-06,
+        "x_at_max_err": 0.0
+      }
+    ],
+    "slopes": {
+      "sin(pi x)": {
+        "fit_range_G": [
+          5,
+          100
+        ],
+        "slope_sup_err_vs_G": -4.052802634949611,
+        "slope_all_G": -4.052802634949611
+      },
+      "J0(20x)": {
+        "fit_range_G": [
+          20,
+          100
+        ],
+        "slope_sup_err_vs_G": -4.379877207986597,
+        "slope_all_G": -3.8381968628864898
+      }
+    },
+    "reference_slope": -4
+  },
+  "d_grid_extension": [
+    {
+      "G_coarse": 3,
+      "G_fine": 5,
+      "nested": false,
+      "sup_diff": 0.01165604474051568,
+      "rel_sup_diff": 0.008165854505853191
+    },
+    {
+      "G_coarse": 5,
+      "G_fine": 10,
+      "nested": true,
+      "sup_diff": 2.3037127760972e-15,
+      "rel_sup_diff": 4.321209154556578e-15
+    },
+    {
+      "G_coarse": 10,
+      "G_fine": 20,
+      "nested": true,
+      "sup_diff": 8.854028621385623e-15,
+      "rel_sup_diff": 7.27609806091289e-15
+    },
+    {
+      "G_coarse": 20,
+      "G_fine": 50,
+      "nested": false,
+      "sup_diff": 0.006117122189627067,
+      "rel_sup_diff": 0.0030635484584639176
+    },
+    {
+      "G_coarse": 50,
+      "G_fine": 100,
+      "nested": true,
+      "sup_diff": 7.197020757132577e-14,
+      "rel_sup_diff": 5.150958169978177e-14
+    }
+  ]
+}
