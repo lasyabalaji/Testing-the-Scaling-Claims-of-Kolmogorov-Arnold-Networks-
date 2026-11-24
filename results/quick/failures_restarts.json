@@ -1,0 +1,1444 @@
+{
+ "what": "Failure rates and restart costs; no run is removed anywhere",
+ "failure_rule": "diverged, or TRAIN RMSE > 10.0x best seed's at the same configuration",
+ "restart_rule": "best of R = lowest TRAIN RMSE among R seeds; expected value over all C(n,R) subsets; cost = R x one run's training time (matched time: T/R per restart)",
+ "metric": "RMSE = sqrt(mean sq. error) unless 'median'; x-axis N = parameter count",
+ "domain": "[-1,1]^d",
+ "n_train": 1000,
+ "n_test": 1000,
+ "grid_version": "first-layer grid kept on [-1,1] (post-checkpoint boundary fix)",
+ "seeds": [
+  0
+ ],
+ "failure_rates": [
+  {
+   "family": "KAN LBFGS + grid ext. (Phase 2)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1]",
+   "G": 3,
+   "n_params": 24,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN LBFGS + grid ext. (Phase 2)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1]",
+   "G": 5,
+   "n_params": 30,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN LBFGS + grid ext. (Phase 2)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1]",
+   "G": 10,
+   "n_params": 45,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN LBFGS + grid ext. (Phase 2)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1]",
+   "G": 20,
+   "n_params": 75,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN LBFGS + grid ext. (Phase 2)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1]",
+   "G": 50,
+   "n_params": 165,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN LBFGS + grid ext. (Phase 2)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1]",
+   "G": 100,
+   "n_params": 315,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN LBFGS + grid ext. (Phase 2)",
+   "function": "product",
+   "config": "[2, 2, 1]",
+   "G": 3,
+   "n_params": 48,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN LBFGS + grid ext. (Phase 2)",
+   "function": "product",
+   "config": "[2, 2, 1]",
+   "G": 5,
+   "n_params": 60,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN LBFGS + grid ext. (Phase 2)",
+   "function": "product",
+   "config": "[2, 2, 1]",
+   "G": 10,
+   "n_params": 90,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN LBFGS + grid ext. (Phase 2)",
+   "function": "product",
+   "config": "[2, 2, 1]",
+   "G": 20,
+   "n_params": 150,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN LBFGS + grid ext. (Phase 2)",
+   "function": "product",
+   "config": "[2, 2, 1]",
+   "G": 50,
+   "n_params": 330,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN LBFGS + grid ext. (Phase 2)",
+   "function": "product",
+   "config": "[2, 2, 1]",
+   "G": 100,
+   "n_params": 630,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS (Phase 2 sweep)",
+   "function": "exp_sin",
+   "config": "tanh D2 W100",
+   "G": null,
+   "n_params": 401,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS (Phase 2 sweep)",
+   "function": "exp_sin",
+   "config": "tanh D2 W20",
+   "G": null,
+   "n_params": 81,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS (Phase 2 sweep)",
+   "function": "exp_sin",
+   "config": "tanh D2 W5",
+   "G": null,
+   "n_params": 21,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS (Phase 2 sweep)",
+   "function": "exp_sin",
+   "config": "tanh D3 W100",
+   "G": null,
+   "n_params": 10501,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS (Phase 2 sweep)",
+   "function": "exp_sin",
+   "config": "tanh D3 W20",
+   "G": null,
+   "n_params": 501,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS (Phase 2 sweep)",
+   "function": "exp_sin",
+   "config": "tanh D3 W5",
+   "G": null,
+   "n_params": 51,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS (Phase 2 sweep)",
+   "function": "product",
+   "config": "tanh D2 W100",
+   "G": null,
+   "n_params": 401,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS (Phase 2 sweep)",
+   "function": "product",
+   "config": "tanh D2 W20",
+   "G": null,
+   "n_params": 81,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS (Phase 2 sweep)",
+   "function": "product",
+   "config": "tanh D2 W5",
+   "G": null,
+   "n_params": 21,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS (Phase 2 sweep)",
+   "function": "product",
+   "config": "tanh D3 W100",
+   "G": null,
+   "n_params": 10501,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS (Phase 2 sweep)",
+   "function": "product",
+   "config": "tanh D3 W20",
+   "G": null,
+   "n_params": 501,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS (Phase 2 sweep)",
+   "function": "product",
+   "config": "tanh D3 W5",
+   "G": null,
+   "n_params": 51,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS, matched N (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W5",
+   "G": 10,
+   "n_params": 51,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS, matched N (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W15",
+   "G": 100,
+   "n_params": 301,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS, matched N (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W6",
+   "G": 20,
+   "n_params": 67,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS, matched N (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W3",
+   "G": 3,
+   "n_params": 25,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS, matched N (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W3",
+   "G": 5,
+   "n_params": 25,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS, matched N (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W11",
+   "G": 50,
+   "n_params": 177,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS, matched N (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W7",
+   "G": 10,
+   "n_params": 85,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS, matched N (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W23",
+   "G": 100,
+   "n_params": 645,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS, matched N (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W10",
+   "G": 20,
+   "n_params": 151,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS, matched N (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W5",
+   "G": 3,
+   "n_params": 51,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS, matched N (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W6",
+   "G": 5,
+   "n_params": 67,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP LBFGS, matched N (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W16",
+   "G": 50,
+   "n_params": 337,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.0001",
+   "G": 20,
+   "n_params": 75,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.001",
+   "G": 20,
+   "n_params": 75,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.01",
+   "G": 20,
+   "n_params": 75,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.0001",
+   "G": 5,
+   "n_params": 30,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.001",
+   "G": 5,
+   "n_params": 30,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.01",
+   "G": 5,
+   "n_params": 30,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.0001",
+   "G": 50,
+   "n_params": 165,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.001",
+   "G": 50,
+   "n_params": 165,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.01",
+   "G": 50,
+   "n_params": 165,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.0001",
+   "G": 20,
+   "n_params": 150,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.001",
+   "G": 20,
+   "n_params": 150,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.01",
+   "G": 20,
+   "n_params": 150,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.0001",
+   "G": 5,
+   "n_params": 60,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.001",
+   "G": 5,
+   "n_params": 60,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.01",
+   "G": 5,
+   "n_params": 60,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.0001",
+   "G": 50,
+   "n_params": 330,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.001",
+   "G": 50,
+   "n_params": 330,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.01",
+   "G": 50,
+   "n_params": 330,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W100 lr=0.0001",
+   "G": null,
+   "n_params": 10501,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W100 lr=0.001",
+   "G": null,
+   "n_params": 10501,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W100 lr=0.01",
+   "G": null,
+   "n_params": 10501,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W20 lr=0.0001",
+   "G": null,
+   "n_params": 501,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W20 lr=0.001",
+   "G": null,
+   "n_params": 501,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W20 lr=0.01",
+   "G": null,
+   "n_params": 501,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W5 lr=0.0001",
+   "G": null,
+   "n_params": 51,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W5 lr=0.001",
+   "G": null,
+   "n_params": 51,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W5 lr=0.01",
+   "G": null,
+   "n_params": 51,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W100 lr=0.0001",
+   "G": null,
+   "n_params": 10501,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W100 lr=0.001",
+   "G": null,
+   "n_params": 10501,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W100 lr=0.01",
+   "G": null,
+   "n_params": 10501,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W20 lr=0.0001",
+   "G": null,
+   "n_params": 501,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W20 lr=0.001",
+   "G": null,
+   "n_params": 501,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W20 lr=0.01",
+   "G": null,
+   "n_params": 501,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W5 lr=0.0001",
+   "G": null,
+   "n_params": 51,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W5 lr=0.001",
+   "G": null,
+   "n_params": 51,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W5 lr=0.01",
+   "G": null,
+   "n_params": 51,
+   "n_runs": 1,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.0
+  }
+ ],
+ "failure_summary": [
+  {
+   "family": "KAN LBFGS + grid ext. (Phase 2)",
+   "function": "exp_sin",
+   "failed_runs": 0,
+   "total_runs": 6,
+   "rate": 0.0,
+   "configs_with_a_failure": 0,
+   "configs": 6
+  },
+  {
+   "family": "KAN LBFGS + grid ext. (Phase 2)",
+   "function": "product",
+   "failed_runs": 0,
+   "total_runs": 6,
+   "rate": 0.0,
+   "configs_with_a_failure": 0,
+   "configs": 6
+  },
+  {
+   "family": "MLP LBFGS (Phase 2 sweep)",
+   "function": "exp_sin",
+   "failed_runs": 0,
+   "total_runs": 6,
+   "rate": 0.0,
+   "configs_with_a_failure": 0,
+   "configs": 6
+  },
+  {
+   "family": "MLP LBFGS (Phase 2 sweep)",
+   "function": "product",
+   "failed_runs": 0,
+   "total_runs": 6,
+   "rate": 0.0,
+   "configs_with_a_failure": 0,
+   "configs": 6
+  },
+  {
+   "family": "MLP LBFGS, matched N (Phase 3)",
+   "function": "exp_sin",
+   "failed_runs": 0,
+   "total_runs": 6,
+   "rate": 0.0,
+   "configs_with_a_failure": 0,
+   "configs": 6
+  },
+  {
+   "family": "MLP LBFGS, matched N (Phase 3)",
+   "function": "product",
+   "failed_runs": 0,
+   "total_runs": 6,
+   "rate": 0.0,
+   "configs_with_a_failure": 0,
+   "configs": 6
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "failed_runs": 0,
+   "total_runs": 9,
+   "rate": 0.0,
+   "configs_with_a_failure": 0,
+   "configs": 9
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "failed_runs": 0,
+   "total_runs": 9,
+   "rate": 0.0,
+   "configs_with_a_failure": 0,
+   "configs": 9
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
+   "failed_runs": 0,
+   "total_runs": 9,
+   "rate": 0.0,
+   "configs_with_a_failure": 0,
+   "configs": 9
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
+   "failed_runs": 0,
+   "total_runs": 9,
+   "rate": 0.0,
+   "configs_with_a_failure": 0,
+   "configs": 9
+  }
+ ],
+ "restarts_matched_N": [
+  {
+   "function": "exp_sin",
+   "G": 3,
+   "kan_params": 24,
+   "restarts_R": 1,
+   "kan_test_rmse": 0.015624097246981376,
+   "kan_p_fail": 0.0,
+   "kan_cost_seconds": 4.93911299991305,
+   "mlp_params": 25,
+   "mlp_test_rmse": 0.06315801817200908,
+   "mlp_p_fail": 0.0,
+   "mlp_cost_seconds": 2.5961752001021523,
+   "n_seeds_available": 1
+  },
+  {
+   "function": "exp_sin",
+   "G": 5,
+   "kan_params": 30,
+   "restarts_R": 1,
+   "kan_test_rmse": 0.0060866120949888145,
+   "kan_p_fail": 0.0,
+   "kan_cost_seconds": 10.725876299839001,
+   "mlp_params": 25,
+   "mlp_test_rmse": 0.06315801817200908,
+   "mlp_p_fail": 0.0,
+   "mlp_cost_seconds": 2.6544510000676382,
+   "n_seeds_available": 1
+  },
+  {
+   "function": "exp_sin",
+   "G": 10,
+   "kan_params": 45,
+   "restarts_R": 1,
+   "kan_test_rmse": 0.00040050083654909343,
+   "kan_p_fail": 0.0,
+   "kan_cost_seconds": 18.609076099965023,
+   "mlp_params": 51,
+   "mlp_test_rmse": 0.02110481421725514,
+   "mlp_p_fail": 0.0,
+   "mlp_cost_seconds": 3.5938072000280954,
+   "n_seeds_available": 1
+  },
+  {
+   "function": "exp_sin",
+   "G": 20,
+   "kan_params": 75,
+   "restarts_R": 1,
+   "kan_test_rmse": 0.00041867355244816663,
+   "kan_p_fail": 0.0,
+   "kan_cost_seconds": 25.10099449995323,
+   "mlp_params": 67,
+   "mlp_test_rmse": 0.011157048623226456,
+   "mlp_p_fail": 0.0,
+   "mlp_cost_seconds": 3.519462099968223,
+   "n_seeds_available": 1
+  },
+  {
+   "function": "exp_sin",
+   "G": 50,
+   "kan_params": 165,
+   "restarts_R": 1,
+   "kan_test_rmse": 0.004943507366645012,
+   "kan_p_fail": 0.0,
+   "kan_cost_seconds": 32.00874459996703,
+   "mlp_params": 177,
+   "mlp_test_rmse": 0.0057957398166552645,
+   "mlp_p_fail": 0.0,
+   "mlp_cost_seconds": 3.9007648000260815,
+   "n_seeds_available": 1
+  },
+  {
+   "function": "exp_sin",
+   "G": 100,
+   "kan_params": 315,
+   "restarts_R": 1,
+   "kan_test_rmse": 0.03694693784730196,
+   "kan_p_fail": 0.0,
+   "kan_cost_seconds": 38.96304929992766,
+   "mlp_params": 301,
+   "mlp_test_rmse": 0.005489762227007197,
+   "mlp_p_fail": 0.0,
+   "mlp_cost_seconds": 4.160511300084181,
+   "n_seeds_available": 1
+  },
+  {
+   "function": "product",
+   "G": 3,
+   "kan_params": 48,
+   "restarts_R": 1,
+   "kan_test_rmse": 0.0015425597713326618,
+   "kan_p_fail": 0.0,
+   "kan_cost_seconds": 6.657229400007054,
+   "mlp_params": 51,
+   "mlp_test_rmse": 0.0008801610716066356,
+   "mlp_p_fail": 0.0,
+   "mlp_cost_seconds": 3.9825650998973288,
+   "n_seeds_available": 1
+  },
+  {
+   "function": "product",
+   "G": 5,
+   "kan_params": 60,
+   "restarts_R": 1,
+   "kan_test_rmse": 0.0002726674421503598,
+   "kan_p_fail": 0.0,
+   "kan_cost_seconds": 15.859295399975963,
+   "mlp_params": 67,
+   "mlp_test_rmse": 0.0010764712916734064,
+   "mlp_p_fail": 0.0,
+   "mlp_cost_seconds": 3.6453093999589328,
+   "n_seeds_available": 1
+  },
+  {
+   "function": "product",
+   "G": 10,
+   "kan_params": 90,
+   "restarts_R": 1,
+   "kan_test_rmse": 6.020648665796493e-05,
+   "kan_p_fail": 0.0,
+   "kan_cost_seconds": 24.911006600013934,
+   "mlp_params": 85,
+   "mlp_test_rmse": 0.0009418380570312373,
+   "mlp_p_fail": 0.0,
+   "mlp_cost_seconds": 3.6160129999916535,
+   "n_seeds_available": 1
+  },
+  {
+   "function": "product",
+   "G": 20,
+   "kan_params": 150,
+   "restarts_R": 1,
+   "kan_test_rmse": 2.6946038347861964e-05,
+   "kan_p_fail": 0.0,
+   "kan_cost_seconds": 33.53775610003504,
+   "mlp_params": 151,
+   "mlp_test_rmse": 0.0007276475396868138,
+   "mlp_p_fail": 0.0,
+   "mlp_cost_seconds": 3.568613399984315,
+   "n_seeds_available": 1
+  },
+  {
+   "function": "product",
+   "G": 50,
+   "kan_params": 330,
+   "restarts_R": 1,
+   "kan_test_rmse": 1.9497426952371484e-05,
+   "kan_p_fail": 0.0,
+   "kan_cost_seconds": 42.39090140006738,
+   "mlp_params": 337,
+   "mlp_test_rmse": 0.0009438929492939711,
+   "mlp_p_fail": 0.0,
+   "mlp_cost_seconds": 4.209831900079735,
+   "n_seeds_available": 1
+  },
+  {
+   "function": "product",
+   "G": 100,
+   "kan_params": 630,
+   "restarts_R": 1,
+   "kan_test_rmse": 0.0002536416006520274,
+   "kan_p_fail": 0.0,
+   "kan_cost_seconds": 52.67617420008173,
+   "mlp_params": 645,
+   "mlp_test_rmse": 0.0007428350093795506,
+   "mlp_p_fail": 0.0,
+   "mlp_cost_seconds": 4.923754200077383,
+   "n_seeds_available": 1
+  }
+ ],
+ "restarts_matched_time": [
+  {
+   "function": "exp_sin",
+   "time_budget_s": 1,
+   "restarts_R": 1,
+   "seconds_per_restart": 1.0,
+   "mlp_config": "D3W20",
+   "mlp_test_rmse": 0.03567253712638537,
+   "mlp_p_fail": 0.0
+  },
+  {
+   "function": "exp_sin",
+   "time_budget_s": 1,
+   "restarts_R": 2,
+   "seconds_per_restart": 0.5
+  },
+  {
+   "function": "exp_sin",
+   "time_budget_s": 1,
+   "restarts_R": 3,
+   "seconds_per_restart": 0.3333333333333333
+  },
+  {
+   "function": "exp_sin",
+   "time_budget_s": 3,
+   "restarts_R": 1,
+   "seconds_per_restart": 3.0,
+   "kan_test_rmse": 0.0158935103614917,
+   "kan_p_fail": 0.0,
+   "kan_G_reached": 3,
+   "mlp_config": "D3W20",
+   "mlp_test_rmse": 0.010264037088408427,
+   "mlp_p_fail": 0.0
+  },
+  {
+   "function": "exp_sin",
+   "time_budget_s": 3,
+   "restarts_R": 2,
+   "seconds_per_restart": 1.5
+  },
+  {
+   "function": "exp_sin",
+   "time_budget_s": 3,
+   "restarts_R": 3,
+   "seconds_per_restart": 1.0
+  },
+  {
+   "function": "exp_sin",
+   "time_budget_s": 10,
+   "restarts_R": 1,
+   "seconds_per_restart": 10.0,
+   "kan_test_rmse": 0.006087053959204852,
+   "kan_p_fail": 0.0,
+   "kan_G_reached": 5,
+   "mlp_config": "D3W20",
+   "mlp_test_rmse": 0.00431722472913736,
+   "mlp_p_fail": 0.0
+  },
+  {
+   "function": "exp_sin",
+   "time_budget_s": 10,
+   "restarts_R": 2,
+   "seconds_per_restart": 5.0
+  },
+  {
+   "function": "exp_sin",
+   "time_budget_s": 10,
+   "restarts_R": 3,
+   "seconds_per_restart": 3.3333333333333335
+  },
+  {
+   "function": "exp_sin",
+   "time_budget_s": 30,
+   "restarts_R": 1,
+   "seconds_per_restart": 30.0,
+   "kan_test_rmse": 0.0049450797764819055,
+   "kan_p_fail": 0.0,
+   "kan_G_reached": 50,
+   "mlp_config": "D3W20",
+   "mlp_test_rmse": 0.00431722472913736,
+   "mlp_p_fail": 0.0
+  },
+  {
+   "function": "exp_sin",
+   "time_budget_s": 30,
+   "restarts_R": 2,
+   "seconds_per_restart": 15.0
+  },
+  {
+   "function": "exp_sin",
+   "time_budget_s": 30,
+   "restarts_R": 3,
+   "seconds_per_restart": 10.0
+  },
+  {
+   "function": "exp_sin",
+   "time_budget_s": 100,
+   "restarts_R": 1,
+   "seconds_per_restart": 100.0,
+   "kan_test_rmse": 0.03694693784730196,
+   "kan_p_fail": 0.0,
+   "kan_G_reached": 100,
+   "mlp_config": "D3W20",
+   "mlp_test_rmse": 0.00431722472913736,
+   "mlp_p_fail": 0.0
+  },
+  {
+   "function": "exp_sin",
+   "time_budget_s": 100,
+   "restarts_R": 2,
+   "seconds_per_restart": 50.0
+  },
+  {
+   "function": "exp_sin",
+   "time_budget_s": 100,
+   "restarts_R": 3,
+   "seconds_per_restart": 33.333333333333336
+  },
+  {
+   "function": "product",
+   "time_budget_s": 1,
+   "restarts_R": 1,
+   "seconds_per_restart": 1.0,
+   "mlp_config": "D2W20",
+   "mlp_test_rmse": 0.0006735061808452318,
+   "mlp_p_fail": 0.0
+  },
+  {
+   "function": "product",
+   "time_budget_s": 1,
+   "restarts_R": 2,
+   "seconds_per_restart": 0.5
+  },
+  {
+   "function": "product",
+   "time_budget_s": 1,
+   "restarts_R": 3,
+   "seconds_per_restart": 0.3333333333333333
+  },
+  {
+   "function": "product",
+   "time_budget_s": 3,
+   "restarts_R": 1,
+   "seconds_per_restart": 3.0,
+   "mlp_config": "D2W5",
+   "mlp_test_rmse": 0.000610665733396578,
+   "mlp_p_fail": 0.0
+  },
+  {
+   "function": "product",
+   "time_budget_s": 3,
+   "restarts_R": 2,
+   "seconds_per_restart": 1.5
+  },
+  {
+   "function": "product",
+   "time_budget_s": 3,
+   "restarts_R": 3,
+   "seconds_per_restart": 1.0
+  },
+  {
+   "function": "product",
+   "time_budget_s": 10,
+   "restarts_R": 1,
+   "seconds_per_restart": 10.0,
+   "kan_test_rmse": 0.0015425597713326618,
+   "kan_p_fail": 0.0,
+   "kan_G_reached": 3,
+   "mlp_config": "D2W5",
+   "mlp_test_rmse": 0.0006086948211057872,
+   "mlp_p_fail": 0.0
+  },
+  {
+   "function": "product",
+   "time_budget_s": 10,
+   "restarts_R": 2,
+   "seconds_per_restart": 5.0
+  },
+  {
+   "function": "product",
+   "time_budget_s": 10,
+   "restarts_R": 3,
+   "seconds_per_restart": 3.3333333333333335
+  },
+  {
+   "function": "product",
+   "time_budget_s": 30,
+   "restarts_R": 1,
+   "seconds_per_restart": 30.0,
+   "kan_test_rmse": 2.832557357527331e-05,
+   "kan_p_fail": 0.0,
+   "kan_G_reached": 20,
+   "mlp_config": "D2W5",
+   "mlp_test_rmse": 0.0006086948211057872,
+   "mlp_p_fail": 0.0
+  },
+  {
+   "function": "product",
+   "time_budget_s": 30,
+   "restarts_R": 2,
+   "seconds_per_restart": 15.0
+  },
+  {
+   "function": "product",
+   "time_budget_s": 30,
+   "restarts_R": 3,
+   "seconds_per_restart": 10.0
+  },
+  {
+   "function": "product",
+   "time_budget_s": 100,
+   "restarts_R": 1,
+   "seconds_per_restart": 100.0,
+   "kan_test_rmse": 0.0002536416006520274,
+   "kan_p_fail": 0.0,
+   "kan_G_reached": 100,
+   "mlp_config": "D2W5",
+   "mlp_test_rmse": 0.0006086948211057872,
+   "mlp_p_fail": 0.0
+  },
+  {
+   "function": "product",
+   "time_budget_s": 100,
+   "restarts_R": 2,
+   "seconds_per_restart": 50.0
+  },
+  {
+   "function": "product",
+   "time_budget_s": 100,
+   "restarts_R": 3,
+   "seconds_per_restart": 33.333333333333336
+  }
+ ],
+ "limits": [
+  {
+   "function": "exp_sin",
+   "shape": "[2, 1, 1]",
+   "fit_G": [
+    3,
+    5,
+    10,
+    20,
+    50,
+    100
+   ],
+   "n_seeds": 1,
+   "train_slope_all_seeds": {
+    "slope": -2.629461786458051,
+    "ci95": [
+     -2.629461786458051,
+     -2.629461786458051
+    ],
+    "n_seeds": 1,
+    "x_values": [
+     24,
+     30,
+     45,
+     75,
+     165,
+     315
+    ]
+   },
+   "train_slope_best_seed": {
+    "slope": -2.629461786458051
+   },
+   "test_slope_mean": {
+    "slope": 0.5091273727419567,
+    "ci95": [
+     0.5091273727419567,
+     0.5091273727419567
+    ],
+    "n_seeds": 1,
+    "x_values": [
+     24,
+     30,
+     45,
+     75,
+     165,
+     315
+    ]
+   },
+   "test_slope_median": {
+    "slope": -2.7083875019775796,
+    "ci95": [
+     -2.7083875019775796,
+     -2.7083875019775796
+    ],
+    "n_seeds": 1,
+    "x_values": [
+     24,
+     30,
+     45,
+     75,
+     165,
+     315
+    ]
+   },
+   "test_slope_best_of_3": null,
+   "failed_share_in_fit_range": 0.0,
+   "edge_share_of_sq_error_at_Gmax": 0.9999997835780857,
+   "edge_share_of_points": 0.176,
+   "test_over_train_at_Gmax": 2028.6199061616355,
+   "mean_over_median_test_at_Gmax": 4651.578429210222
+  },
+  {
+   "function": "product",
+   "shape": "[2, 2, 1]",
+   "fit_G": [
+    3,
+    5,
+    10,
+    20,
+    50,
+    100
+   ],
+   "n_seeds": 1,
+   "train_slope_all_seeds": {
+    "slope": -2.071142834333257,
+    "ci95": [
+     -2.071142834333257,
+     -2.071142834333257
+    ],
+    "n_seeds": 1,
+    "x_values": [
+     48,
+     60,
+     90,
+     150,
+     330,
+     630
+    ]
+   },
+   "train_slope_best_seed": {
+    "slope": -2.071142834333257
+   },
+   "test_slope_mean": {
+    "slope": -0.7235154381972531,
+    "ci95": [
+     -0.7235154381972531,
+     -0.7235154381972531
+    ],
+    "n_seeds": 1,
+    "x_values": [
+     48,
+     60,
+     90,
+     150,
+     330,
+     630
+    ]
+   },
+   "test_slope_median": {
+    "slope": -2.205292069924916,
+    "ci95": [
+     -2.205292069924916,
+     -2.205292069924916
+    ],
+    "n_seeds": 1,
+    "x_values": [
+     48,
+     60,
+     90,
+     150,
+     330,
+     630
+    ]
+   },
+   "test_slope_best_of_3": null,
+   "failed_share_in_fit_range": 0.0,
+   "edge_share_of_sq_error_at_Gmax": 0.9997015775338071,
+   "edge_share_of_points": 0.176,
+   "test_over_train_at_Gmax": 62.56510320956399,
+   "mean_over_median_test_at_Gmax": 110.24165059818516
+  }
+ ]
+}

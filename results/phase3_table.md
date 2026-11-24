@@ -23,72 +23,77 @@ Note: same depth/width does NOT mean same parameter count.
 
 Test RMSE = sqrt(mean sq. error), geo-mean over seeds. KAN = Phase 2 run at that G (LBFGS + grid extension); MLP = depth 3, tanh, LBFGS 600 steps.
 
-KAN 'converged seeds' = the Phase 2 seeds that didn't get stuck (train-error rule, see phase2_table.md).
+Every seed counts; no failed fit is removed. Restarts (best of R, cost R x) and failure rates: failures_restarts.md.
 
-| function | G | N KAN | N MLP (width) | KAN test RMSE (all seeds) | KAN test RMSE (converged seeds) | MLP test RMSE (600 steps) | KAN time to this G (s) | MLP test RMSE at KAN's time |
-|---|---|---|---|---|---|---|---|---|
-| exp_sin | 3 | 24 | 25 (3) | 6.84e-02 | 1.56e-02 (seeds [0, 1, 2]) | 5.95e-02 | 41 | 6.03e-02 |
-| exp_sin | 5 | 30 | 25 (3) | 3.81e-02 | 6.05e-03 (seeds [0, 1, 2]) | 5.95e-02 | 87 | 5.95e-02 |
-| exp_sin | 10 | 45 | 51 (5) | 6.86e-03 | 3.78e-04 (seeds [0, 1, 2]) | 5.40e-03 | 129 | 5.40e-03 |
-| exp_sin | 20 | 75 | 67 (6) | 3.14e-03 | 1.16e-04 (seeds [0, 1, 2]) | 3.21e-03 | 170 | 3.21e-03 |
-| exp_sin | 50 | 165 | 177 (11) | 6.40e-03 | 3.90e-04 (seeds [0, 1, 2]) | 1.99e-03 | 214 | 1.99e-03 |
-| exp_sin | 100 | 315 | 301 (15) | 2.72e-02 | 4.02e-03 (seeds [0, 1, 2]) | 1.71e-03 | 257 | 1.71e-03 |
-| exp_sin | 200 | 615 | 595 (22) | 8.94e-02 | 2.32e-02 (seeds [0, 1, 2]) | 1.31e-03 | 303 | 1.31e-03 |
-| exp_sin | 500 | 1515 | 1477 (36) | 1.41e-01 | 4.46e-02 (seeds [0, 1, 2]) | 1.47e-03 | 352 | 1.47e-03 |
-| exp_sin | 1000 | 3015 | 2965 (52) | 1.73e-01 | 5.46e-02 (seeds [0, 1, 2]) | 1.33e-03 | 436 | 1.33e-03 |
-| product | 3 | 48 | 51 (5) | 8.00e-04 | 1.82e-04 (seeds [0]) | 9.00e-04 | 64 | 9.00e-04 |
-| product | 5 | 60 | 67 (6) | 3.32e-04 | 2.77e-05 (seeds [0]) | 9.24e-04 | 128 | 9.24e-04 |
-| product | 10 | 90 | 85 (7) | 1.11e-04 | 3.04e-06 (seeds [0]) | 7.83e-04 | 191 | 7.83e-04 |
-| product | 20 | 150 | 151 (10) | 7.30e-05 | 1.14e-06 (seeds [0]) | 6.80e-04 | 252 | 6.80e-04 |
-| product | 50 | 330 | 337 (16) | 8.48e-05 | 2.61e-06 (seeds [0]) | 6.93e-04 | 312 | 6.93e-04 |
-| product | 100 | 630 | 645 (23) | 1.84e-04 | 1.48e-05 (seeds [0]) | 6.44e-04 | 363 | 6.44e-04 |
-| product | 200 | 1230 | 1255 (33) | 6.15e-04 | 2.63e-04 (seeds [0]) | 5.89e-04 | 413 | 5.89e-04 |
-| product | 500 | 3030 | 3075 (53) | 2.20e-03 | 2.15e-03 (seeds [0]) | 5.31e-04 | 488 | 5.31e-04 |
-| product | 1000 | 6030 | 6001 (75) | 7.09e-03 | 2.66e-03 (seeds [0]) | 5.68e-04 | 644 | 5.68e-04 |
+| function | G | N KAN | N MLP (width) | KAN test RMSE (all seeds) | MLP test RMSE (600 steps) | KAN time to this G (s) | MLP test RMSE at KAN's time |
+|---|---|---|---|---|---|---|---|
+| exp_sin | 3 | 24 | 25 (3) | 6.82e-02 | 5.95e-02 | 59 | 5.95e-02 |
+| exp_sin | 5 | 30 | 25 (3) | 3.84e-02 | 5.95e-02 | 122 | 5.95e-02 |
+| exp_sin | 10 | 45 | 51 (5) | 6.97e-03 | 5.40e-03 | 178 | 5.40e-03 |
+| exp_sin | 20 | 75 | 67 (6) | 3.61e-03 | 3.21e-03 | 237 | 3.21e-03 |
+| exp_sin | 50 | 165 | 177 (11) | 7.62e-03 | 1.99e-03 | 302 | 1.99e-03 |
+| exp_sin | 100 | 315 | 301 (15) | 3.13e-02 | 1.71e-03 | 364 | 1.71e-03 |
+| exp_sin | 200 | 615 | 595 (22) | 8.76e-02 | 1.31e-03 | 433 | 1.31e-03 |
+| exp_sin | 500 | 1515 | 1477 (36) | 1.36e-01 | 1.47e-03 | 505 | 1.47e-03 |
+| exp_sin | 1000 | 3015 | 2965 (52) | 1.59e-01 | 1.33e-03 | 621 | 1.33e-03 |
+| product | 3 | 48 | 51 (5) | 6.18e-04 | 9.00e-04 | 100 | 9.00e-04 |
+| product | 5 | 60 | 67 (6) | 2.62e-04 | 9.24e-04 | 212 | 9.24e-04 |
+| product | 10 | 90 | 85 (7) | 8.72e-05 | 7.83e-04 | 314 | 7.83e-04 |
+| product | 20 | 150 | 151 (10) | 5.37e-05 | 6.80e-04 | 424 | 6.80e-04 |
+| product | 50 | 330 | 337 (16) | 7.72e-05 | 6.93e-04 | 528 | 6.93e-04 |
+| product | 100 | 630 | 645 (23) | 1.96e-04 | 6.44e-04 | 609 | 6.44e-04 |
+| product | 200 | 1230 | 1255 (33) | 7.48e-04 | 5.89e-04 | 674 | 5.89e-04 |
+| product | 500 | 3030 | 3075 (53) | 1.95e-03 | 5.31e-04 | 750 | 5.31e-04 |
+| product | 1000 | 6030 | 6001 (75) | 2.32e-03 | 5.68e-04 | 882 | 5.68e-04 |
 
 ## (M2) My comparison - matched wall-clock training time
 
 MLP config chosen at each time budget by lowest TRAIN RMSE (no test-set selection).
 
-| function | time budget (s) | KAN test RMSE (all seeds) | KAN test RMSE (converged seeds) | MLP chosen | MLP test RMSE |
-|---|---|---|---|---|---|
-| exp_sin | 1 | nan | nan | D3W10 | 1.43e-02 |
-| exp_sin | 3 | 7.80e-02 | 1.92e-02 | D4W20 | 3.95e-03 |
-| exp_sin | 10 | 6.95e-02 | 1.58e-02 | D4W20 | 1.26e-03 |
-| exp_sin | 30 | 6.84e-02 | 1.56e-02 | D4W50 | 1.20e-03 |
-| exp_sin | 100 | 6.88e-03 | 3.80e-04 | D4W50 | 1.19e-03 |
-| exp_sin | 300 | 9.17e-02 | 2.32e-02 | D4W50 | 1.19e-03 |
-| exp_sin | 1000 | 1.73e-01 | 5.46e-02 | D4W50 | 1.19e-03 |
-| product | 1 | nan | nan | D2W20 | 1.64e-03 |
-| product | 3 | 4.50e-03 | 2.42e-03 | D2W20 | 6.34e-04 |
-| product | 10 | 2.27e-03 | 1.11e-03 | D2W10 | 5.43e-04 |
-| product | 30 | 8.30e-04 | 1.88e-04 | D2W10 | 5.34e-04 |
-| product | 100 | 3.36e-04 | 2.88e-05 | D2W10 | 5.30e-04 |
-| product | 300 | 1.23e-04 | 1.48e-05 | D2W10 | 5.30e-04 |
-| product | 1000 | 7.09e-03 | 2.66e-03 | D2W10 | 5.30e-04 |
+| function | time budget (s) | KAN test RMSE (all seeds) | MLP chosen | MLP test RMSE |
+|---|---|---|---|---|
+| exp_sin | 1 | nan | D3W10 | 1.43e-02 |
+| exp_sin | 3 | nan | D4W20 | 3.95e-03 |
+| exp_sin | 10 | 6.91e-02 | D4W20 | 1.26e-03 |
+| exp_sin | 30 | 6.82e-02 | D4W50 | 1.20e-03 |
+| exp_sin | 100 | 3.85e-02 | D4W50 | 1.19e-03 |
+| exp_sin | 300 | 1.51e-02 | D4W50 | 1.19e-03 |
+| exp_sin | 1000 | 1.59e-01 | D4W50 | 1.19e-03 |
+| product | 1 | nan | D2W20 | 1.64e-03 |
+| product | 3 | 6.85e-03 | D2W20 | 6.34e-04 |
+| product | 10 | 3.12e-03 | D2W10 | 5.43e-04 |
+| product | 30 | 1.13e-03 | D2W10 | 5.34e-04 |
+| product | 100 | 4.21e-04 | D2W10 | 5.30e-04 |
+| product | 300 | 1.48e-04 | D2W10 | 5.30e-04 |
+| product | 1000 | 2.31e-03 | D2W10 | 5.30e-04 |
 
 ## (S) Stress condition: Adam + fixed grid vs LBFGS + grid extension (slopes vs N, RMSE units, 95% CI)
 
-Common range = G values inside Phase 2's LBFGS regime that were also run with Adam (same G for both).
+Common range = G values inside Phase 2's LBFGS regime that were also run with Adam (same G for both). Adam lr per model size chosen by TRAIN RMSE from the lrs listed below.
 
 | function | common G | Adam test (mean) | LBFGS+ext test (mean) | Adam test (median) | LBFGS+ext test (median) | Adam train | LBFGS+ext train | Adam's own regime (rule) | Adam slope in own regime | MLP Adam frontier |
 |---|---|---|---|---|---|---|---|---|---|---|
-| exp_sin | [3, 5, 10, 20, 50, 100] | 1.41 [0.97, 1.77] | -0.40 [-0.93, 0.21] | 1.57 [1.21, 1.90] | -2.30 [-3.57, -1.02] | 1.06 [0.62, 1.44] | -2.19 [-3.28, -1.09] | [3, 5] | n/a | -0.36 [-0.41, -0.31] |
-| product | [3, 5, 10, 20, 50, 100] | 2.59 [2.41, 2.78] | -0.51 [-0.99, -0.01] | 2.53 [2.38, 2.69] | -1.23 [-2.32, -0.39] | 1.81 [1.65, 1.97] | -1.33 [-2.31, -0.59] | [3, 5] | n/a | -0.21 [-0.26, -0.15] |
+| exp_sin | [3, 5, 10, 20, 50, 100] | 1.41 [0.97, 1.77] | -0.33 [-0.84, 0.25] | 1.57 [1.21, 1.90] | -2.09 [-3.32, -0.86] | 1.06 [0.62, 1.44] | -2.02 [-3.07, -0.96] | [3, 5] | n/a | -0.36 [-0.41, -0.31] |
+| product | [3, 5, 10, 20, 50, 100] | 2.59 [2.41, 2.78] | -0.39 [-0.82, 0.14] | 2.53 [2.38, 2.69] | -1.24 [-2.29, -0.42] | 1.81 [1.65, 1.97] | -1.38 [-2.35, -0.63] | [3, 5] | n/a | -0.21 [-0.26, -0.15] |
+
+- exp_sin: Adam lr chosen for KAN (by G): {3: 0.001, 5: 0.001, 10: 0.001, 20: 0.001, 50: 0.001, 100: 0.001}; for MLP (by width): {5: 0.001, 10: 0.001, 20: 0.001, 50: 0.001, 100: 0.001}
+- product: Adam lr chosen for KAN (by G): {3: 0.001, 5: 0.001, 10: 0.001, 20: 0.001, 50: 0.001, 100: 0.001}; for MLP (by width): {5: 0.001, 10: 0.001, 20: 0.001, 50: 0.001, 100: 0.001}
+
+KAN runs: Phase 2 = MIXED: first-layer grid kept on [-1,1] (boundary fix) for bessel [1, 1], exp_sin [2, 1, 1], product [2, 2, 1]; checkpoint grid (before fix) for four_var [4, 2, 1, 1], four_var [4, 4, 2, 1]; Adam = grid follows training-data range (checkpoint version, before boundary fix).
 
 Per grid size (geo-mean over 5 seeds; Adam: each G trained from scratch, 10000 steps; LBFGS+ext: Phase 2 run at that G):
 
 | function | G | N | Adam train | Adam test | LBFGS+ext train | LBFGS+ext test |
 |---|---|---|---|---|---|---|
-| exp_sin | 3 | 24 | 9.00e-02 | 9.18e-02 | 6.70e-02 | 6.84e-02 |
-| exp_sin | 5 | 30 | 4.29e-02 | 5.10e-02 | 3.74e-02 | 3.81e-02 |
-| exp_sin | 10 | 45 | 8.98e-02 | 1.03e-01 | 5.58e-03 | 6.86e-03 |
-| exp_sin | 20 | 75 | 1.58e-01 | 2.20e-01 | 1.25e-03 | 3.14e-03 |
-| exp_sin | 50 | 165 | 6.48e-01 | 1.13e+00 | 4.79e-04 | 6.40e-03 |
-| exp_sin | 100 | 315 | 6.72e-01 | 1.89e+00 | 2.60e-04 | 2.72e-02 |
-| product | 3 | 48 | 2.04e-03 | 2.04e-03 | 7.82e-04 | 8.00e-04 |
-| product | 5 | 60 | 7.17e-04 | 7.41e-04 | 3.17e-04 | 3.32e-04 |
-| product | 10 | 90 | 2.08e-03 | 2.17e-03 | 1.06e-04 | 1.11e-04 |
-| product | 20 | 150 | 5.41e-02 | 8.40e-02 | 5.79e-05 | 7.30e-05 |
-| product | 50 | 330 | 7.83e-02 | 2.51e-01 | 3.07e-05 | 8.48e-05 |
-| product | 100 | 630 | 5.72e-02 | 4.33e-01 | 1.89e-05 | 1.84e-04 |
+| exp_sin | 3 | 24 | 9.00e-02 | 9.18e-02 | 6.69e-02 | 6.82e-02 |
+| exp_sin | 5 | 30 | 4.29e-02 | 5.10e-02 | 3.77e-02 | 3.84e-02 |
+| exp_sin | 10 | 45 | 8.98e-02 | 1.03e-01 | 5.87e-03 | 6.97e-03 |
+| exp_sin | 20 | 75 | 1.58e-01 | 2.20e-01 | 1.50e-03 | 3.61e-03 |
+| exp_sin | 50 | 165 | 6.48e-01 | 1.13e+00 | 6.88e-04 | 7.62e-03 |
+| exp_sin | 100 | 315 | 6.72e-01 | 1.89e+00 | 3.78e-04 | 3.13e-02 |
+| product | 3 | 48 | 2.04e-03 | 2.04e-03 | 6.07e-04 | 6.18e-04 |
+| product | 5 | 60 | 7.17e-04 | 7.41e-04 | 2.57e-04 | 2.62e-04 |
+| product | 10 | 90 | 2.08e-03 | 2.17e-03 | 8.21e-05 | 8.72e-05 |
+| product | 20 | 150 | 5.41e-02 | 8.40e-02 | 4.31e-05 | 5.37e-05 |
+| product | 50 | 330 | 7.83e-02 | 2.51e-01 | 2.19e-05 | 7.72e-05 |
+| product | 100 | 630 | 5.72e-02 | 4.33e-01 | 1.37e-05 | 1.96e-04 |

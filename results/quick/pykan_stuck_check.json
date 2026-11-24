@@ -1,0 +1,120 @@
+{
+ "what": "Do official pykan KANs get stuck as often as mine? (same failure rule)",
+ "settings": {
+  "seeds": [
+   0
+  ],
+  "grids": [
+   3,
+   5
+  ],
+  "steps": 10,
+  "workers": 2
+ },
+ "my_runs": "first-layer grid kept on [-1,1] (post-checkpoint boundary fix)",
+ "failure_rule": "train RMSE > 10.0x best seed at same G",
+ "results": {
+  "exp_sin": {
+   "pykan": {
+    "3": {
+     "failed": 0,
+     "runs": 1,
+     "train_rmse_min": 0.6613761580240309,
+     "train_rmse_max": 0.6613761580240309
+    },
+    "5": {
+     "failed": 0,
+     "runs": 1,
+     "train_rmse_min": 0.6591754213051907,
+     "train_rmse_max": 0.6591754213051907
+    }
+   },
+   "mine": {
+    "3": {
+     "failed": 0,
+     "runs": 1,
+     "train_rmse_min": 0.015404150588268432,
+     "train_rmse_max": 0.015404150588268432
+    },
+    "5": {
+     "failed": 0,
+     "runs": 1,
+     "train_rmse_min": 0.006020823047862191,
+     "train_rmse_max": 0.006020823047862191
+    }
+   },
+   "pykan_per_seed": [
+    {
+     "seed": 0,
+     "stages": [
+      {
+       "G": 3,
+       "train_rmse": 0.6613761580240309,
+       "test_rmse": 0.6717933528052459,
+       "test_rmse_median": 0.2733530535257791,
+       "seconds_cumulative": 9.719496100005927
+      },
+      {
+       "G": 5,
+       "train_rmse": 0.6591754213051907,
+       "test_rmse": 0.6823435843428654,
+       "test_rmse_median": 0.28707609545032053,
+       "seconds_cumulative": 15.358682299993234
+      }
+     ]
+    }
+   ]
+  },
+  "product": {
+   "pykan": {
+    "3": {
+     "failed": 0,
+     "runs": 1,
+     "train_rmse_min": 0.004011767373213803,
+     "train_rmse_max": 0.004011767373213803
+    },
+    "5": {
+     "failed": 0,
+     "runs": 1,
+     "train_rmse_min": 0.002480321398120968,
+     "train_rmse_max": 0.002480321398120968
+    }
+   },
+   "mine": {
+    "3": {
+     "failed": 0,
+     "runs": 1,
+     "train_rmse_min": 0.0015794092399703137,
+     "train_rmse_max": 0.0015794092399703137
+    },
+    "5": {
+     "failed": 0,
+     "runs": 1,
+     "train_rmse_min": 0.00025173256024348134,
+     "train_rmse_max": 0.00025173256024348134
+    }
+   },
+   "pykan_per_seed": [
+    {
+     "seed": 0,
+     "stages": [
+      {
+       "G": 3,
+       "train_rmse": 0.004011767373213803,
+       "test_rmse": 0.003758007918479584,
+       "test_rmse_median": 0.0024008757854507914,
+       "seconds_cumulative": 11.326870399992913
+      },
+      {
+       "G": 5,
+       "train_rmse": 0.002480321398120968,
+       "test_rmse": 0.0023256927535738304,
+       "test_rmse_median": 0.0016115258669820443,
+       "seconds_cumulative": 18.812209800002165
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

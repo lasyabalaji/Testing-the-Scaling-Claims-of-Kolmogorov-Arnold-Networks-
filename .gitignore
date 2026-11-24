@@ -41,3 +41,10 @@ docs/
 proposal.docx
 Project_Proposal_*.pdf
 data/cal_housing_py3.pkz
+
+# Personal report notes and working logs
+REPORT_DRAFT_OUTLINE.md
+Checkpoint_Report*.pdf
+results/full_run_postcheckpoint.log
+results/pykan_check.log
+results/rerun_bessel_expsin.log

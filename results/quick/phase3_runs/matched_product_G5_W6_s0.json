@@ -23,7 +23,7 @@
  "optimizer": "LBFGS lr=1 (same as Phase 2)",
  "n_params": 67,
  "steps_done": 60,
- "seconds": 2.264707599984831,
+ "seconds": 3.6453093999589328,
  "diverged": false,
  "train_rmse": 0.0011513270627681405,
  "test_rmse": 0.0010764712916734064,
@@ -34,41 +34,41 @@
  "curve": [
   {
    "step": 10,
-   "seconds": 0.3978878000052646,
+   "seconds": 0.6258426000422332,
    "train_rmse": 0.008720431113288166,
    "test_rmse": 0.007586377678812042
   },
   {
    "step": 20,
-   "seconds": 0.7235018000064883,
+   "seconds": 1.0688035000057425,
    "train_rmse": 0.001887302915788471,
    "test_rmse": 0.001640522050824573
   },
   {
    "step": 30,
-   "seconds": 1.1043395000160672,
+   "seconds": 1.832401999970898,
    "train_rmse": 0.0011938538339466296,
    "test_rmse": 0.001132896041417922
   },
   {
    "step": 40,
-   "seconds": 1.460688500010292,
+   "seconds": 2.5687727999757044,
    "train_rmse": 0.0011530373887326166,
    "test_rmse": 0.0010782466867709092
   },
   {
    "step": 50,
-   "seconds": 1.8142147999751614,
+   "seconds": 3.1431353999942075,
    "train_rmse": 0.0011521739282866054,
    "test_rmse": 0.0010773174323161071
   },
   {
    "step": 60,
-   "seconds": 2.264707599984831,
+   "seconds": 3.6453093999589328,
    "train_rmse": 0.0011513270627681405,
    "test_rmse": 0.0010764712916734064
   }
  ],
- "wall_seconds_total": 2.310820099999546,
+ "wall_seconds_total": 3.7046674999874085,
  "timing_note": "1 torch thread per run, runs in parallel on a 2-core laptop"
 }

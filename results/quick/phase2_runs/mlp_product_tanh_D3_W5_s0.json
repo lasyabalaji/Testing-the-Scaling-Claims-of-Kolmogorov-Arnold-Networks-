@@ -18,56 +18,56 @@
  "curve": [
   {
    "step": 10,
-   "seconds": 0.4183670000056736,
+   "seconds": 0.624899100017501,
    "train_rmse": 0.0034121787170301398,
    "test_rmse": 0.0035159201243484275
   },
   {
    "step": 20,
-   "seconds": 0.9096395000378834,
+   "seconds": 1.5150924999907147,
    "train_rmse": 0.0017696446651064089,
    "test_rmse": 0.0017410552490263425
   },
   {
    "step": 30,
-   "seconds": 1.3466417000454385,
+   "seconds": 2.4989655999524985,
    "train_rmse": 0.001492322473143352,
    "test_rmse": 0.0015136910077426882
   },
   {
    "step": 40,
-   "seconds": 1.758696900040377,
+   "seconds": 3.101227699953597,
    "train_rmse": 0.0011691321987783619,
    "test_rmse": 0.001165279612238982
   },
   {
    "step": 50,
-   "seconds": 2.187740200024564,
+   "seconds": 3.6010927998868283,
    "train_rmse": 0.0009877415891214878,
    "test_rmse": 0.0010035788491055454
   },
   {
    "step": 60,
-   "seconds": 2.5743028000288177,
+   "seconds": 4.165736799885053,
    "train_rmse": 0.0008373244657587895,
    "test_rmse": 0.0008801610716066358
   },
   {
    "step": 70,
-   "seconds": 2.9929469000344398,
+   "seconds": 4.729370799934259,
    "train_rmse": 0.000760017012842542,
    "test_rmse": 0.0007486422619897822
   },
   {
    "step": 80,
-   "seconds": 3.4612687000335427,
+   "seconds": 5.216600999963703,
    "train_rmse": 0.0007123909316403471,
    "test_rmse": 0.0007119892373127886
   }
  ],
  "n_params": 51,
  "steps_done": 80,
- "seconds": 3.4612687000335427,
+ "seconds": 5.216600999963703,
  "stopped": null,
  "diverged": false,
  "train_rmse": 0.0007123909316403471,
@@ -76,6 +76,6 @@
  "edge_band_share_of_points": 0.176,
  "edge_band_share_of_sq_error": 0.4347569839501725,
  "top10_errors_in_edge_band": 10,
- "wall_seconds_total": 3.5158919999958016,
+ "wall_seconds_total": 5.292520299990429,
  "timing_note": "1 torch thread per run, 2 runs in parallel on a 2-core laptop"
 }

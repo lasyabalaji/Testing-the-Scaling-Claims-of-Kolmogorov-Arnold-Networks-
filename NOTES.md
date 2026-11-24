@@ -640,3 +640,199 @@ averaged over regions 1–4 (0 = nothing forgotten). Mean ± std over 5 seeds.
 - Excluded from the package: the venv, `__pycache__/`, the paper PDF, `CLAUDE.md`, `STATUS.md`,
   `status.py`, `REPORT_NOTES.md`, the proposal files, `data/`, `model/` (pykan checkpoints from
   Phase 0), `requirements-optional.txt` and the run log `results/full_run_phases2-4.log`.
+
+---
+
+## Post-checkpoint: response to the checkpoint feedback (2026-11-23)
+
+Feedback received:
+- **[major]** "Don't drop the failed fits or hide the cost of restarts when comparing methods.
+  Those failures seem part of the result here."
+- **[minor]** "Good that the approximation-rate claim is now qualified. Keep one bounded
+  grid/optimizer comparison and explain what limits the observed rate."
+
+### What changed in the code (done 2026-11-23, analysis on the saved checkpoint runs; no retraining)
+- **New `experiments/failures_restarts.py`** (runs at the end of Phase 3's aggregation, so
+  `run_all.py` and `make_figures.py` both rebuild it). Outputs: `results/failures_restarts.md/.json`,
+  `results/failure_rates.csv`, `figures/failures_every_seed.png`, `figures/restarts_matched_time.png`.
+- **One failure rule for every model family** (KAN LBFGS, KAN Adam, MLP LBFGS, MLP Adam): a run
+  fails at a configuration if it diverged or its TRAIN RMSE is > 10× the best seed's at that same
+  configuration. It's the same 10× threshold the checkpoint used (picked then, after first seeing
+  stuck runs), now **frozen** for the rerun. Train error only. The worst/best train-RMSE ratio is
+  listed for every configuration, so a reader can apply a different threshold. For the stuck KAN
+  configurations the ratio is in the hundreds to hundreds of thousands, so the count barely
+  depends on the exact threshold.
+- **Restarts are now a separate method with their cost charged.** I changed the checkpoint plan
+  ("best of 3 restarts, picked by training error"): best-of-R no longer *replaces* the single-run
+  numbers. It is reported **next to** them, with cost = R × one run's training time. In the
+  matched wall-clock comparison, the R restarts share one budget T (T/R each). It's estimated from
+  the 5 saved seeds by taking all C(5,R) subsets, so no extra training was needed.
+- **The "converged seeds" columns were removed from every KAN-vs-MLP table and plot** (Phase 3 M1/M2).
+  Phase 2 keeps its converged-seeds table only as a labelled diagnostic ("never compare against MLPs").
+- **Bounded optimizer check:** the Adam stress test sweeps exactly lr ∈ {1e-4, 1e-3, 1e-2}. For
+  each model size it uses the lr with the lowest train RMSE, for KANs and MLPs alike. Nothing else
+  is added. (Code ready; the new lrs are not run yet, see "Still to do".)
+- **Boundary fix (code ready, not run yet):** `fit(..., input_domain=(-1, 1))` keeps the first
+  layer's grid covering [-1, 1] during grid updates. Hidden layers still follow their activations.
+  New KAN runs carry `grid_keeps_domain: true` and a `_dom` file suffix. Until they exist, every
+  aggregation falls back to the checkpoint runs, prints a warning, and writes which version it
+  used into each table.
+
+### Results from the saved checkpoint runs (all 5 seeds; `results/failures_restarts.md`)
+
+**1. Failures are mostly a KAN property** (failed runs / all runs, pooled over sizes and grids):
+
+| family | bessel | exp_sin | product | four_var |
+|---|---|---|---|---|
+| KAN, LBFGS + grid extension | 0/45 (0%) | 20/45 (44%) | 30/45 (67%) | 41/90 (46%) |
+| MLP, LBFGS (Phase 2 sweep) | 2/75 (3%) | 1/150 (1%) | 0/75 (0%) | 0/75 (0%) |
+| MLP, LBFGS, matched N | – | 4/45 (9%, only widths 3) | 0/45 | – |
+| KAN, Adam fixed grid (lr 1e-3) | – | 10/30 (33%) | 1/30 (3%) | – |
+| MLP, Adam (lr 1e-3) | – | 0/25 | 0/25 | – |
+
+- The single-edge [1,1] KAN never fails. Every KAN with a hidden layer does, often.
+- Failures are mostly decided at the start: exp_sin seeds 3 and 4 and four_var [4,2,1,1] seeds 0, 1 and 3
+  are already stuck at G=3, and grid extension never rescues them.
+
+**2. Matched parameter count, with restart cost** (test RMSE, geo-mean; cost = total training seconds):
+- exp_sin, G=20 (N=75 vs 67): single run KAN 3.14e-3 vs MLP 3.21e-3 (a tie). Best of 3:
+  KAN 1.08e-4 (511 s) vs MLP 2.42e-3 (90 s). KAN wins 22× in error, at 5.7× the compute.
+- product, G=20 (N=150 vs 151): single run KAN 7.30e-5 vs MLP 6.80e-4. KAN already wins
+  without restarts. Even with best of 3, P(the kept run is a failure) = 40%.
+- At large G (≥ 100 for exp_sin, ≥ 500 for product) the MLP wins even against KAN best-of-3.
+
+**3. Matched wall-clock with restarts paid from the same budget** (`figures/restarts_matched_time.png`):
+- exp_sin: the MLP wins at every budget except T = 300 s, where KAN best-of-2 (2.79e-4) and
+  best-of-3 (3.81e-4) beat the MLP (1.16e-3). The single KAN run at 300 s is much worse (9.2e-2).
+  **Caveat:** part of this is not the restart itself. Each restart at T/R stops earlier in the
+  fixed grid schedule (G = 20 or 10 instead of 200), which happens to be closer to the
+  best-test G. The fixed schedule overshoots, and restarts cut it short.
+- product: the MLP wins for T ≤ 30 s and at 1000 s (the KAN has reached G=1000 and overfits).
+  The KAN wins at 100–300 s (single run 1.2e-4 vs 5.3e-4 at 300 s; best of 2: 3.6e-5).
+
+**4. What limits the observed rate** (slopes vs N in RMSE units, same fit range as Phase 2):
+
+| function | train, all seeds | train, best seed | test mean | test median | failed in range | sq. error in edge band (share of points) |
+|---|---|---|---|---|---|---|
+| bessel [1,1] | −4.28 | −4.33 | +0.89 | −4.39 | 0% | 100% (10%) |
+| exp_sin [2,1,1] | −1.90 | −2.85 | +0.15 | −1.81 | 40% | 84% (18%) |
+| product [2,2,1] | −1.33 | −3.08 | −0.51 | −1.23 | 67% | 73% (18%) |
+| four_var [4,2,1,1] | −1.58 | −3.38 | −0.87 | −1.17 | 60% | 61% (32%) |
+| four_var [4,4,2,1] | −2.30 | −2.74 | −1.62 | −2.16 | 20% | 65% (32%) |
+
+Reading, from the largest effect to the smallest:
+1. **Boundary extrapolation** sets the mean-based test RMSE. For bessel, train and median slopes are
+   −4.3 to −4.4, but the mean test slope is +0.9: 100% of the squared error comes from the 10% of
+   test points in the edge band, and mean/median test RMSE ≈ 3.5 × 10^6 at G=500. The
+   approximation is fine and the error comes from extrapolation. This is what the pending
+   grid-domain fix addresses.
+2. **Optimization failures** (stuck seeds) account for the gap between the all-seed train slope
+   and the best-seed train slope: −1.3 vs −3.1 for product, −1.9 vs −2.9 for exp_sin. They are
+   a property of training multi-layer KANs with this recipe, not noise.
+3. **Even the best seed stays at about −2.7 to −3.4 for KANs with a hidden layer**, against −4.3 for the 1D
+   spline test and the [1,1] KAN. Possible reasons: the fit range starts at G=3 (pre-asymptotic)
+   and ends near the data limit; 200 LBFGS steps per grid may not reach the ideal coefficients
+   that Theorem 2.1 assumes; and the paper itself reports ≈ G^−3 for [2,1,1] (Appendix L). The
+   best-seed slope is a minimum over 5 seeds, so it is optimistic and has no CI.
+
+### Still to do (needs long runs; run in a separate PowerShell window, one after the other)
+1. Phase 2 KAN rerun with the boundary fix: 25 KAN jobs. The MLP jobs are reused, since the grid doesn't affect
+   them. ≈ 2.9 h with 2 workers (from saved run times: 5.7 h single-worker).
+2. Phase 3: Adam KANs with the fix at lrs 1e-4, 1e-3 and 1e-2 (180 jobs), plus Adam MLPs at 1e-4
+   and 1e-2 (100 jobs). ≈ 4 h with 2 workers. Matched MLPs are reused.
+3. Then `make_figures.py`, update these notes with the new numbers (does the boundary fix close
+   the mean-vs-median gap? does the failure rate change?), and update README, REPORT_NOTES and the
+   submission package.
+
+### pykan consulted (post-checkpoint)
+- `kan/MultKAN.py`, `refine()` and `initialize_from_another_model()`: **why:** `refine()` crashed
+  with IndexError after `model.speed()`. **Learned:** refine fits the new grid to cached
+  activations (`spline_preacts`), which `speed()` stops saving, so the pykan check sets
+  `save_act = True` and runs one forward pass before each `refine()`. Used only in
+  `experiments/pykan_stuck_check.py` (reference runs); nothing copied into `src/`.
+
+### Ground-truth check queued: does official pykan get stuck too?
+`experiments/pykan_stuck_check.py`: pykan [2,1,1] on exp_sin and [2,2,1] on xy, 10 seeds, the
+same data and test set, G = 3, 5, 10, 20, 200 LBFGS steps per grid. It reports the failure rate
+under the same rule as `failures_restarts.py`. If pykan fails about as often as my KAN, the
+stuck seeds belong to the method, not to my implementation, and the gap to the paper's
+"close to N^-4" is a replication finding, not a bug. Runs after the overnight queue (~40 min).
+
+### Final post-checkpoint runs and scope decision (2026-11-23, evening)
+**What was rerun with the boundary fix (all 5 seeds):** J0(20x) [1,1], exp_sin [2,1,1], product [2,2,1].
+**Skipped, by the user's decision to finish quickly** (this is recorded as a limitation in the report):
+- **four_var with the fix.** Its numbers stay from the checkpoint version, and every table labels
+  them that way (`pick_grid_version` uses one version per group, never a mix inside a group).
+  Why that is reasonable: on the two other KANs with a hidden layer the fix changed nothing
+  beyond the CIs (below), and four_var also has hidden layers. Two four_var runs with the fix
+  that had already finished (`*_dom.json`) are kept but not used, because the set is incomplete.
+- **The Adam learning-rate sweep.** The stress test uses only lr = 1e-3 (Adam KANs are from the
+  checkpoint grid version). The code for 1e-4 and 1e-2 is in place. Limitation: "Adam was tested
+  at one learning rate, so a flat Adam slope may partly be a bad lr."
+- **Kept:** the official pykan check (`run_all.py --full --phase 6`). It is the only run that
+  answers a new question.
+
+**Boundary fix, before → after** (`results/boundary_fix_comparison.md`; mean-RMSE test slope vs N):
+
+| KAN | before | after | best test RMSE before → after | conclusion |
+|---|---|---|---|---|
+| J0(20x) [1,1] | +0.89 [0.79, 1.01] | **−3.47** [−3.54, −3.39] | 1.1e-4 → **2.2e-7** | extrapolation was the whole problem |
+| exp_sin [2,1,1] | +0.15 [−0.15, 0.64] | +0.17 [−0.13, 0.64] | 3.1e-3 → 3.6e-3 | no change |
+| product [2,2,1] | −0.51 [−0.99, −0.01] | −0.39 [−0.82, 0.14] | 7.3e-5 → 5.4e-5 | no change |
+
+The same seeds get stuck before and after the fix (exp_sin: 3 and 4; product: 1–4). For KANs
+with a hidden layer, the fix doesn't touch what limits them. Untested hypothesis for the
+remaining edge errors there: the fix holds only the FIRST layer's grid on [−1,1]; hidden layers
+follow their training activations, so a test point can still land outside a hidden layer's grid.
+
+**Final failure rates** (all runs, same rule for every model family): KAN LBFGS + grid extension: J0 0%,
+exp_sin 51%, product 64%, four_var 46%. MLP LBFGS: 0–3% (9% only for the 3-wide matched MLPs).
+KAN Adam: exp_sin 33%, product 3%. MLP Adam: 0%.
+
+**Final "what limits the rate"** (`results/failures_restarts.md` §3): train slope all seeds vs best seed:
+exp_sin −1.73 vs −2.94, product −1.38 vs −3.13, four_var [4,2,1,1] −1.58 vs −3.38,
+[4,4,2,1] −2.30 vs −2.74, J0 −4.27 vs −4.31. Order of the limits: (1) stuck seeds (largest for
+KANs with a hidden layer), (2) extrapolation at the domain edge (fixed for J0; 61–76% of squared error
+still in the edge band for KANs with a hidden layer), (3) even the best seed is at −2.7 to −3.4 for KANs with a hidden layer.
+
+**Final matched comparison with restarts** (`results/failures_restarts.md` §2):
+- exp_sin, G=20 (N 75 vs 67): single run KAN 3.6e-3 vs MLP 3.2e-3 (tie). Best of 3: KAN 2.1e-4
+  (711 s) vs MLP 2.4e-3 (90 s): 11× lower error at ~8× the compute.
+- product, G=20 (N 150 vs 151): single run KAN 5.4e-5 vs MLP 6.8e-4 (KAN 13× better). Best of 3:
+  4.0e-6 vs 5.6e-4. P(kept run failed) is still 40%.
+- Matched wall-clock, restarts paid from the budget: exp_sin MLP wins at every budget except
+  T = 300 s (KAN best of 2: 8.1e-4 vs MLP 1.2e-3). product: MLP wins at T ≤ 30 s, KAN wins at
+  300 s (1.5e-4 vs 5.3e-4).
+- **Timing caveat:** the post-fix KAN runs took 1.4–1.7× longer per G than the checkpoint runs
+  (e.g. product G=20: 424 s vs 252 s cumulative). Cause not isolated: other jobs ran on the
+  laptop during part of the rerun, and the fix could also change LBFGS's line-search work. The
+  matched-time results therefore lean against the KAN somewhat. The direction of every
+  conclusion above is the same as with the checkpoint timings.
+
+**Paper vs mine:** `results/paper_comparison.md` (auto-built by make_figures.py, fixed verdict rules).
+
+### Result: official pykan vs my KAN, failure rate (`results/pykan_stuck_check.md`, 2026-11-23, 21:38)
+Official pykan 0.2.8, defaults, 10 seeds; same data, test set and G = 3, 5, 10, 20, 200 LBFGS steps per grid.
+
+| function | G | pykan failed | my KAN failed | best train RMSE pykan / mine | test RMSE all seeds pykan / mine |
+|---|---|---|---|---|---|
+| exp_sin [2,1,1] | 3 | 8/10 | 2/5 | 1.8e-2 / 1.5e-2 | 3.1e-1 / 6.8e-2 |
+| exp_sin [2,1,1] | 20 | 9/10 | 2/5 | 4.0e-5 / 1.8e-5 | 5.9e-2 / 3.6e-3 |
+| product [2,2,1] | 3 | 1/10 | 0/5 | 6.6e-5 / 1.6e-4 | 2.1e-4 / 6.2e-4 |
+| product [2,2,1] | 20 | 3/10 | 4/5 | 8.3e-8 / 6.0e-7 | 5.5e-6 / 5.4e-5 |
+
+- **exp_sin:** the official code gets stuck MORE often than mine (pykan's stuck seeds sit at train RMSE
+  ≈ 0.6, the same plateau as my stuck seeds). So the stuck runs are a property of the method and
+  the paper's recipe (LBFGS + grid extension from G=3), not a bug in my code. The paper doesn't
+  report how many runs fail, so Fig. 5's "close to N^-4" can only come from runs that train well.
+- **product:** pykan fails less (3/10 vs 4/5) and its best and typical errors are ~7-10× lower.
+  An implementation difference contributes here. Known differences, all logged in "pykan
+  consulted" (Phase 1): pykan's grid mixes 2% uniform with 98% data-percentile placement (mine:
+  uniform, per paper Sec 2.5), its w_s init is 1/sqrt(in_dim) (mine: 1, per Appendix I), and its
+  spline noise init is uniform·0.3/G (mine: N(0, 0.1²), per Appendix I). Which one matters is
+  **not tested** (no time). My choices follow the paper's text. pykan's are the authors' code.
+- Uncertainty: 5 vs 10 seeds, so the failure rates are rough (4/5 vs 3/10 is not a decisive gap).
+  The 10× error gap on product is consistent across G.
+- For the report: the "stuck runs" finding holds for the official code too (decisively on
+  exp_sin), and on xy my implementation is somewhat worse than the official one. Both should be
+  stated.

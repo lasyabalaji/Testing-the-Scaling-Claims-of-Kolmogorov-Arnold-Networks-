@@ -36,6 +36,7 @@ PHASES = [
     (2, "scaling reproduction",           "phase2_scaling"),
     (3, "matched comparison + Adam stress", "phase3_fair"),
     (4, "catastrophic forgetting",        "phase4_forgetting"),
+    (6, "official pykan failure-rate check", "pykan_stuck_check"),   # post-checkpoint ground truth
 ]
 
 

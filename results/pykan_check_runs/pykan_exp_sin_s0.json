@@ -1,0 +1,66 @@
+{
+ "function": "exp_sin",
+ "shape": [
+  [
+   2,
+   0
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   1,
+   0
+  ]
+ ],
+ "seed": 0,
+ "grids": [
+  3,
+  5,
+  10,
+  20
+ ],
+ "steps": 200,
+ "implementation": "pykan 0.2.8 (official), defaults, model.speed(), fit() + refine()",
+ "n_train": 1000,
+ "n_test": 1000,
+ "domain": [
+  -1,
+  1
+ ],
+ "dtype": "float64",
+ "metric": "RMSE = sqrt(mean sq. error); median = sqrt(median sq. error)",
+ "stages": [
+  {
+   "G": 3,
+   "train_rmse": 0.6407434763515027,
+   "test_rmse": 0.6511797158306966,
+   "test_rmse_median": 0.28073949205900683,
+   "seconds_cumulative": 92.74961440000334
+  },
+  {
+   "G": 5,
+   "train_rmse": 0.6044140694486543,
+   "test_rmse": 0.6190632753803832,
+   "test_rmse_median": 0.2600505556789434,
+   "seconds_cumulative": 166.40424240002176
+  },
+  {
+   "G": 10,
+   "train_rmse": 0.011248910432856756,
+   "test_rmse": 0.011656641237138327,
+   "test_rmse_median": 0.0033709683535730894,
+   "seconds_cumulative": 249.66138810000848
+  },
+  {
+   "G": 20,
+   "train_rmse": 0.6338631388478452,
+   "test_rmse": 0.7481290589595562,
+   "test_rmse_median": 0.20982354242710077,
+   "seconds_cumulative": 332.1501611000276
+  }
+ ],
+ "wall_seconds_total": 362.8908085000003,
+ "timing_note": "1 torch thread per run, runs in parallel on a 2-core laptop"
+}

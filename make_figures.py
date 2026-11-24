@@ -139,12 +139,36 @@ def figure_phase4(results, figures):
     return (os.path.join(results, "phase4_forgetting.csv"), status) if out else (None, status)
 
 
+def table_boundary_fix(results, figures):
+    """Before/after the boundary fix (full mode only: needs both grid versions)."""
+    if _mode(results) == "quick":
+        return None, "skipped (full mode only)"
+    import contextlib
+    import io
+    import boundary_fix_compare as bfc
+    with contextlib.redirect_stdout(io.StringIO()):
+        bfc.main()
+    return os.path.join(results, "boundary_fix_comparison.md"), "ok"
+
+
+def table_paper_comparison(results, figures):
+    """Paper vs my results (reads the files written above; no training)."""
+    import contextlib
+    import io
+    import paper_comparison as pc
+    with contextlib.redirect_stdout(io.StringIO()):
+        pc.main(_mode(results))
+    return os.path.join(results, "paper_comparison.md"), "ok"
+
+
 BUILDERS = [
     ("phase 0 loss curve", figure_phase0, True),
     ("phase 1 figures", figure_phase1, True),
     ("phase 2 scaling", figure_phase2, True),
     ("phase 3 comparison", figure_phase3, True),
     ("phase 4 forgetting", figure_phase4, True),
+    ("boundary fix table", table_boundary_fix, True),
+    ("paper vs mine table", table_paper_comparison, True),
     ("runtime table", table_runtimes, False),
 ]
 

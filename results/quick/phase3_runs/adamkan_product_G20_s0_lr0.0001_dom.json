@@ -1,0 +1,48 @@
+{
+ "kind": "adam_kan",
+ "function": "product",
+ "shape": [
+  2,
+  2,
+  1
+ ],
+ "G": 20,
+ "seed": 0,
+ "steps": 200,
+ "lr": 0.0001,
+ "grid_keeps_domain": true,
+ "n_train": 1000,
+ "n_test": 1000,
+ "domain": [
+  -1,
+  1
+ ],
+ "metric": "RMSE: *_rmse = sqrt(mean sq. err.), *_rmse_median = sqrt(median sq. err.)",
+ "optimizer": "Adam lr=0.0001, full batch, fixed G",
+ "n_params": 150,
+ "steps_done": 200,
+ "seconds": 3.6177002000331413,
+ "diverged": false,
+ "train_rmse": 0.32689665985667155,
+ "test_rmse": 0.3283879720397001,
+ "test_rmse_median": 0.17769843342037042,
+ "edge_band_share_of_points": 0.176,
+ "edge_band_share_of_sq_error": 0.44879451610345394,
+ "top10_errors_in_edge_band": 10,
+ "curve": [
+  {
+   "step": 100,
+   "seconds": 2.211305899982108,
+   "train_rmse": 0.33986862289598163,
+   "test_rmse": 0.34216188189399555
+  },
+  {
+   "step": 200,
+   "seconds": 3.6177002000331413,
+   "train_rmse": 0.32689665985667155,
+   "test_rmse": 0.3283879720397001
+  }
+ ],
+ "wall_seconds_total": 4.024791800009552,
+ "timing_note": "1 torch thread per run, runs in parallel on a 2-core laptop"
+}

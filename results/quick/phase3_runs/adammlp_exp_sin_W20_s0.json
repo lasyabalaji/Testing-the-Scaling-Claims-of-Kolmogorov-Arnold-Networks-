@@ -16,7 +16,7 @@
  "optimizer": "Adam lr=0.001, full batch",
  "n_params": 501,
  "steps_done": 200,
- "seconds": 0.4684480999712832,
+ "seconds": 0.4530518002284225,
  "diverged": false,
  "train_rmse": 1.0810848129818695,
  "test_rmse": 1.062037197624674,
@@ -27,17 +27,17 @@
  "curve": [
   {
    "step": 100,
-   "seconds": 0.2432881999120582,
+   "seconds": 0.21952030016109347,
    "train_rmse": 1.142841939093871,
    "test_rmse": 1.1464754893975249
   },
   {
    "step": 200,
-   "seconds": 0.4684480999712832,
+   "seconds": 0.4530518002284225,
    "train_rmse": 1.0810848129818695,
    "test_rmse": 1.062037197624674
   }
  ],
- "wall_seconds_total": 0.5015373999922303,
+ "wall_seconds_total": 0.48359160000109114,
  "timing_note": "1 torch thread per run, runs in parallel on a 2-core laptop"
 }

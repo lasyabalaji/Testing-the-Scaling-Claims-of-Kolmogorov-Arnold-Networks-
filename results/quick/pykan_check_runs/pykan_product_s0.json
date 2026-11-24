@@ -1,0 +1,50 @@
+{
+ "function": "product",
+ "shape": [
+  [
+   2,
+   0
+  ],
+  [
+   2,
+   0
+  ],
+  [
+   1,
+   0
+  ]
+ ],
+ "seed": 0,
+ "grids": [
+  3,
+  5
+ ],
+ "steps": 10,
+ "implementation": "pykan 0.2.8 (official), defaults, model.speed(), fit() + refine()",
+ "n_train": 1000,
+ "n_test": 1000,
+ "domain": [
+  -1,
+  1
+ ],
+ "dtype": "float64",
+ "metric": "RMSE = sqrt(mean sq. error); median = sqrt(median sq. error)",
+ "stages": [
+  {
+   "G": 3,
+   "train_rmse": 0.004011767373213803,
+   "test_rmse": 0.003758007918479584,
+   "test_rmse_median": 0.0024008757854507914,
+   "seconds_cumulative": 11.326870399992913
+  },
+  {
+   "G": 5,
+   "train_rmse": 0.002480321398120968,
+   "test_rmse": 0.0023256927535738304,
+   "test_rmse_median": 0.0016115258669820443,
+   "seconds_cumulative": 18.812209800002165
+  }
+ ],
+ "wall_seconds_total": 36.866082400025334,
+ "timing_note": "1 torch thread per run, runs in parallel on a 2-core laptop"
+}

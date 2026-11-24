@@ -54,7 +54,7 @@ def evaluate(model, data):
 
 def fit(model, data, steps, opt="lbfgs", lr=1.0, grid_update_every=5, grid_update_until=50,
         log_every=1, history=None, step_offset=0, t_offset=0.0, plateau_patience=None,
-        time_budget=None):
+        time_budget=None, input_domain=None):
     """
     Train for `steps` full-batch steps. If the model has a grid (a KAN), update the grid from
     the training inputs every `grid_update_every` steps during the first `grid_update_until`
@@ -70,6 +70,8 @@ def fit(model, data, steps, opt="lbfgs", lr=1.0, grid_update_every=5, grid_updat
                              further steps would only repeat the same value.
       time_budget = T      : stop once training time (excluding evaluation) reaches T seconds
                              - used for the matched wall-clock comparison in Phase 3.
+    input_domain = (a, b): passed to the KAN's grid update so the first layer's grid never
+                           shrinks inside the known input domain (post-checkpoint boundary fix).
 
     Returns the history list: one dict per logged step.
     """
@@ -89,7 +91,10 @@ def fit(model, data, steps, opt="lbfgs", lr=1.0, grid_update_every=5, grid_updat
     for s in range(steps):
         t0 = time.perf_counter()
         if has_grid and grid_update_every and s % grid_update_every == 0 and s < grid_update_until:
-            model.update_grid(x)
+            if input_domain is None:
+                model.update_grid(x)
+            else:   # keep the first layer's grid on the full input domain (boundary fix)
+                model.update_grid(x, input_domain=input_domain)
             optimizer = make_optimizer(model, opt, lr)
         if opt == "lbfgs":
             loss = float(optimizer.step(closure))   # loss at the start of this step

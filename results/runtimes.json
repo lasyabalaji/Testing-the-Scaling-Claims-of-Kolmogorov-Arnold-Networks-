@@ -48,6 +48,15 @@
     "note": "1548.6 s for 35 runs + 82.2 s for the 5 'scales frozen' diagnostic runs"
   },
   {
+    "mode": "full",
+    "phase": 6,
+    "label": "official pykan failure-rate check",
+    "seconds": 3504.7,
+    "ok": true,
+    "machine": "Windows AMD64",
+    "when": "2026-11-23 21:37:58"
+  },
+  {
     "mode": "quick",
     "phase": 0,
     "label": "setup / feasibility",
@@ -69,19 +78,19 @@
     "mode": "quick",
     "phase": 2,
     "label": "scaling reproduction",
-    "seconds": 71.9,
+    "seconds": 137.2,
     "ok": true,
     "machine": "Windows AMD64",
-    "when": "2026-11-01 20:14:47"
+    "when": "2026-11-23 16:10:22"
   },
   {
     "mode": "quick",
     "phase": 3,
     "label": "matched comparison + Adam stress",
-    "seconds": 32.4,
+    "seconds": 92.0,
     "ok": true,
     "machine": "Windows AMD64",
-    "when": "2026-11-01 20:15:19"
+    "when": "2026-11-23 16:11:56"
   },
   {
     "mode": "quick",

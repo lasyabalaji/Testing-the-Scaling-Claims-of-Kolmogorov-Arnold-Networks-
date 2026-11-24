@@ -6,10 +6,11 @@
   1,
   1
  ],
- "G": 50,
+ "G": 5,
  "seed": 0,
  "steps": 200,
  "lr": 0.001,
+ "grid_keeps_domain": true,
  "n_train": 1000,
  "n_test": 1000,
  "domain": [
@@ -18,30 +19,30 @@
  ],
  "metric": "RMSE: *_rmse = sqrt(mean sq. err.), *_rmse_median = sqrt(median sq. err.)",
  "optimizer": "Adam lr=0.001, full batch, fixed G",
- "n_params": 165,
+ "n_params": 30,
  "steps_done": 200,
- "seconds": 2.5848370999883628,
+ "seconds": 2.926806999836117,
  "diverged": false,
- "train_rmse": 1.8916635166283844,
- "test_rmse": 2.0154351192102817,
- "test_rmse_median": 1.156683163929024,
+ "train_rmse": 1.9025104548598561,
+ "test_rmse": 2.0234393751689232,
+ "test_rmse_median": 1.0441814660251305,
  "edge_band_share_of_points": 0.176,
- "edge_band_share_of_sq_error": 0.2829562813116922,
+ "edge_band_share_of_sq_error": 0.26803730326762026,
  "top10_errors_in_edge_band": 10,
  "curve": [
   {
    "step": 100,
-   "seconds": 1.4365105999750085,
-   "train_rmse": 2.07699442628182,
-   "test_rmse": 2.1992594171886566
+   "seconds": 1.504931499803206,
+   "train_rmse": 2.0801524341741673,
+   "test_rmse": 2.207086930618359
   },
   {
    "step": 200,
-   "seconds": 2.5848370999883628,
-   "train_rmse": 1.8916635166283844,
-   "test_rmse": 2.0154351192102817
+   "seconds": 2.926806999836117,
+   "train_rmse": 1.9025104548598561,
+   "test_rmse": 2.0234393751689232
   }
  ],
- "wall_seconds_total": 2.841942900005961,
+ "wall_seconds_total": 3.283040299982531,
  "timing_note": "1 torch thread per run, runs in parallel on a 2-core laptop"
 }

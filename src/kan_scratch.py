@@ -259,9 +259,15 @@ class KANLayer(torch.nn.Module):
         self.coeffs = torch.nn.Parameter(new_coeffs)
 
     @torch.no_grad()
-    def update_grid(self, x):
-        """Grid update (Sec 2.5): same G, grid moved to cover [min x_i, max x_i] for each input i."""
+    def update_grid(self, x, keep_range=None):
+        """Grid update (Sec 2.5): same G, grid moved to cover [min x_i, max x_i] for each input i.
+        keep_range=(a, b): the grid always covers at least [a, b] as well. Used for the FIRST
+        layer with the known input domain [-1, 1]: otherwise the grid shrinks to the range of
+        the 1000 random training points, and test points just outside it are extrapolated
+        (the boundary effect found at the checkpoint)."""
         lo, hi = x.min(dim=0).values, x.max(dim=0).values
+        if keep_range is not None:
+            lo, hi = torch.clamp(lo, max=keep_range[0]), torch.clamp(hi, min=keep_range[1])
         tiny = (hi - lo) < 1e-8          # an input that never varies: keep a non-empty grid
         lo, hi = torch.where(tiny, lo - 0.5, lo), torch.where(tiny, hi + 0.5, hi)
         self._refit(make_grid(self.G, self.k, lo, hi, n_dims=self.in_dim, dtype=x.dtype), x)
@@ -315,11 +321,13 @@ class KAN(torch.nn.Module):
         return sum(layer.n_params() for layer in self.layers)
 
     @torch.no_grad()
-    def update_grid(self, x):
+    def update_grid(self, x, input_domain=None):
         """Update layer by layer: each layer's grid follows the inputs it actually receives,
-        computed AFTER the previous layer has been updated."""
-        for layer in self.layers:
-            layer.update_grid(x)
+        computed AFTER the previous layer has been updated. input_domain=(a, b) keeps the
+        first layer's grid covering the whole known input domain (hidden layers have no
+        known domain, so they always follow their activations)."""
+        for i, layer in enumerate(self.layers):
+            layer.update_grid(x, keep_range=input_domain if i == 0 else None)
             x = layer(x)
 
     @torch.no_grad()

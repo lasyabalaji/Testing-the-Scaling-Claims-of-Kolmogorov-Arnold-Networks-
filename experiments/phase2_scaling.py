@@ -64,6 +64,41 @@ MIN_G = {"bessel": 20}
 # some seeds get stuck in a poor solution (NOTES.md, Phase 2); all-seed slopes are still reported.
 STUCK_FACTOR = 10.0
 
+# Post-checkpoint boundary fix: grid updates keep the FIRST layer's grid on the whole input
+# domain [-1, 1] instead of shrinking it to the training points' range. KAN runs made with the
+# fix carry "grid_keeps_domain": true and a "_dom" suffix in their file name, so they never mix
+# with the checkpoint runs (made without it), which stay on disk for comparison.
+INPUT_DOMAIN = (-1.0, 1.0)
+KAN_KINDS = ("kan", "adam_kan")
+
+
+def pick_grid_version(runs, keeps_domain):
+    """Keep ONE grid version per KAN group (kind, function, shape, lr). A group uses the wanted
+    version once it has as many seeds as the other version (a complete rerun), otherwise the
+    other version, so a partial rerun never mixes versions inside one group. MLP runs don't
+    depend on the grid and are always kept. Returns (runs, label)."""
+    def group(r):
+        return (r["kind"], r["function"], str(r.get("shape")), r.get("lr"))
+    groups = {}
+    for r in runs:
+        if r["kind"] in KAN_KINDS:
+            groups.setdefault(group(r), {True: [], False: []})[bool(r.get("grid_keeps_domain"))].append(r)
+    out = [r for r in runs if r["kind"] not in KAN_KINDS]
+    new_g, old_g = [], []
+    for g, v in sorted(groups.items(), key=lambda kv: str(kv[0])):
+        use = keeps_domain if len(v[keeps_domain]) >= len(v[not keeps_domain]) else not keeps_domain
+        out += v[use]
+        (new_g if use else old_g).append(f"{g[1]} {g[2]}" + (f" lr={g[3]:g}" if g[3] else ""))
+    if old_g and new_g:
+        label = ("MIXED: first-layer grid kept on [-1,1] (boundary fix) for " + ", ".join(sorted(set(new_g)))
+                 + "; checkpoint grid (before fix) for " + ", ".join(sorted(set(old_g))))
+        print("  !! " + label, flush=True)
+    elif new_g:
+        label = "first-layer grid kept on [-1,1] (post-checkpoint boundary fix)"
+    else:
+        label = "grid follows training-data range (checkpoint version, before boundary fix)"
+    return out, label
+
 CONFIG = {
     "full": {
         "functions": ["bessel", "exp_sin", "product", "four_var"],
@@ -73,7 +108,7 @@ CONFIG = {
         # MLP test RMSE by only 0.8% (D3 W20) and 2.8% (D3 W100) at 3x the cost. See NOTES.md.
         "mlp_depths": [2, 3, 4], "mlp_widths": [5, 10, 20, 50, 100], "mlp_steps": 600,
         "mlp_silu_function": "exp_sin",
-        "workers": 2, "plateau_patience": 20,
+        "workers": 2, "plateau_patience": 20, "grid_keeps_domain": True,
     },
     # CLAUDE.md quick mode: functions 2 and 3, G capped at 100, 1 seed.
     "quick": {
@@ -82,7 +117,7 @@ CONFIG = {
         "steps_per_grid": 20, "seeds": [0],
         "mlp_depths": [2, 3], "mlp_widths": [5, 20, 100], "mlp_steps": 80,
         "mlp_silu_function": None,
-        "workers": 2, "plateau_patience": 20,
+        "workers": 2, "plateau_patience": 20, "grid_keeps_domain": True,
     },
 }
 
@@ -115,7 +150,8 @@ def make_jobs(cfg):
         for shape in KAN_SHAPES[f]:
             for s in cfg["seeds"]:
                 jobs.append({"kind": "kan", "function": f, "shape": shape, "seed": s,
-                             "grids": cfg["grids"], "steps_per_grid": cfg["steps_per_grid"]})
+                             "grids": cfg["grids"], "steps_per_grid": cfg["steps_per_grid"],
+                             "grid_keeps_domain": cfg["grid_keeps_domain"]})
         acts = ["tanh"] + (["silu"] if f == cfg["mlp_silu_function"] else [])
         for act in acts:
             for depth in cfg["mlp_depths"]:
@@ -130,7 +166,8 @@ def make_jobs(cfg):
 
 def job_id(j):
     if j["kind"] == "kan":
-        return f"kan_{j['function']}_{'-'.join(map(str, j['shape']))}_s{j['seed']}"
+        return (f"kan_{j['function']}_{'-'.join(map(str, j['shape']))}_s{j['seed']}"
+                + ("_dom" if j.get("grid_keeps_domain") else ""))
     return f"mlp_{j['function']}_{j['activation']}_D{j['depth']}_W{j['width']}_s{j['seed']}"
 
 
@@ -165,7 +202,8 @@ def run_job(j):
                            **edge_stats(m, data)})
 
         h = fit_with_grid_extension(model, data, j["grids"], j["steps_per_grid"], on_stage_end=on_stage_end,
-                                    plateau_patience=j["plateau_patience"], log_every=1)
+                                    plateau_patience=j["plateau_patience"], log_every=1,
+                                    input_domain=INPUT_DOMAIN if j.get("grid_keeps_domain") else None)
         out["stages"] = stages
         out["param_formula"] = "E*(G+k+2)"
     else:
@@ -338,6 +376,7 @@ def aggregate(mode, cfg):
         if fn.endswith(".json"):
             with open(os.path.join(runs_dir, fn), encoding="utf-8") as f:
                 runs.append(json.load(f))
+    runs, grid_version = pick_grid_version(runs, cfg.get("grid_keeps_domain", False))
     kan_runs = [r for r in runs if r["kind"] == "kan"]
     mlp_runs = [r for r in runs if r["kind"] == "mlp"]
 
@@ -404,10 +443,11 @@ def aggregate(mode, cfg):
             "domain": "[-1,1]^d, random U[-1,1] inputs; one fixed test set per function",
             "x_axes": "N = parameter count (paper's Fig. 5 axis) and G = grid size, both reported",
             "reference_slope": "-4 = theoretical UPPER-BOUND rate (Theorem 2.1, k=3), not a prediction",
-            "kan_param_formula": "N = E*(G+k+2), E = number of edges", "seeds_note": "95% CI = bootstrap over seeds"}
+            "kan_param_formula": "N = E*(G+k+2), E = number of edges", "seeds_note": "95% CI = bootstrap over seeds",
+            "grid_version": grid_version}
     with open(os.path.join(res_dir, "phase2_slopes.json"), "w", encoding="utf-8") as fh:
         json.dump({**meta, "results": slopes}, fh, indent=1)
-    write_table_md(table, slopes, os.path.join(res_dir, "phase2_table.md"))
+    write_table_md(table, slopes, os.path.join(res_dir, "phase2_table.md"), grid_version)
     make_plots(kan_runs, mlp_runs, slopes, fig_dir, cfg)
     return slopes
 
@@ -430,8 +470,10 @@ def _fmt(s):
     return f"{s['slope']:.2f} [{s['ci95'][0]:.2f}, {s['ci95'][1]:.2f}]"
 
 
-def write_table_md(table, slopes, path):
+def write_table_md(table, slopes, path, grid_version=""):
     lines = ["# Phase 2 - scaling slopes (test RMSE vs parameter count N; 95% bootstrap CI over seeds)", "",
+             f"KAN runs used: {grid_version}.", "",
+             "Main table = ALL seeds, no run removed. Failure rates and restart costs: failures_restarts.md.", "",
              "All slopes are in RMSE units (an MSE slope would be twice as steep). -4 is the theoretical",
              "upper-bound rate from Theorem 2.1 (k=3), a reference, not a prediction.", "",
              "| function | KAN shape | fit range (G) | KAN slope vs N (mean RMSE) | KAN slope vs N (median RMSE) "
@@ -449,8 +491,10 @@ def write_table_md(table, slopes, path):
         s = e.get("strict", {})
         lines.append(f"| {e['function']} | {e['shape']} | {s.get('regime_G')} | {_fmt(s.get('slope_vs_N_mean_rmse'))} "
                      f"| {_fmt(s.get('slope_vs_N_median_rmse'))} |")
-    lines += ["", f"Converged seeds only (train RMSE within {STUCK_FACTOR:.0f}x of the best seed at every G of the "
-              "main fit range; chosen on TRAIN error only). Shows the slope when optimization doesn't get stuck:", "",
+    lines += ["", f"DIAGNOSTIC ONLY, not a result: slopes conditional on the seeds that did not get stuck (train RMSE "
+              f"within {STUCK_FACTOR:.0f}x of the best seed at every G of the main fit range; chosen on TRAIN error). "
+              "The removed seeds are part of the result (see failures_restarts.md); this table only shows "
+              "what the rate looks like when optimization succeeds. Never compare it against MLPs.", "",
               "| function | KAN shape | seeds kept | fit range (G) | slope vs N (mean RMSE) | slope vs N (median RMSE) "
               "| slope vs N (train RMSE) |", "|---|---|---|---|---|---|---|"]
     for e in table:
@@ -548,7 +592,7 @@ def make_plots(kan_runs, mlp_runs, slopes, fig_dir, cfg):
     plt.close(fig)
 
 
-def main(mode="full", aggregate_only=False):
+def main(mode="full", aggregate_only=False, functions=None, kan_only=False):
     cfg = CONFIG[mode]
     _, _, runs_dir = out_dirs(mode)
     if not aggregate_only:
@@ -556,7 +600,9 @@ def main(mode="full", aggregate_only=False):
             import shutil
             shutil.rmtree(runs_dir, ignore_errors=True)
             os.makedirs(runs_dir)
-        run_jobs(make_jobs(cfg), runs_dir, cfg["workers"])
+        jobs = [j for j in make_jobs(cfg) if (functions is None or j["function"] in functions)
+                and (not kan_only or j["kind"] == "kan")]
+        run_jobs(jobs, runs_dir, cfg["workers"])
     slopes = aggregate(mode, cfg)
     for k, v in slopes.items():
         if "main" in v:
@@ -572,5 +618,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--aggregate-only", action="store_true")
+    ap.add_argument("--functions", nargs="+", default=None, help="run only these functions' jobs")
+    ap.add_argument("--kan-only", action="store_true", help="run only the KAN jobs")
     a = ap.parse_args()
-    sys.exit(main("quick" if a.quick else "full", a.aggregate_only))
+    sys.exit(main("quick" if a.quick else "full", a.aggregate_only, a.functions, a.kan_only))

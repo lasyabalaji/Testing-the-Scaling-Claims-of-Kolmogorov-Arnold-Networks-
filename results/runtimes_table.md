@@ -7,8 +7,8 @@
 | `--full` | 4 | catastrophic forgetting | 27.2 min | yes | 1548.6 s for 35 runs + 82.2 s for the 5 'scales frozen' diagnostic runs |
 | `--quick` | 0 | setup / feasibility | 27s | yes |  |
 | `--quick` | 1 | KAN from scratch + hand-checks | 86s | yes |  |
-| `--quick` | 2 | scaling reproduction | 72s | yes |  |
-| `--quick` | 3 | matched comparison + Adam stress | 32s | yes |  |
+| `--quick` | 2 | scaling reproduction | 2.3 min | yes |  |
+| `--quick` | 3 | matched comparison + Adam stress | 1.5 min | yes |  |
 | `--quick` | 4 | catastrophic forgetting | 28s | yes |  |
-| `--quick` | all | total | 4.1 min (0.1 h) | | |
+| `--quick` | all | total | 6.2 min (0.1 h) | | |
 | `--full` | all | total | 562.5 min (9.4 h) | | |

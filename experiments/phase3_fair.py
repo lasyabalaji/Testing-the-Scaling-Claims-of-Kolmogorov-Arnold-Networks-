@@ -16,9 +16,15 @@ Kept strictly separate (instructor feedback item 2):
           equals the KAN's cumulative training time to reach that G.
 
   (S) Stress condition: Adam + fixed grid (Appendix B: "Adam ... and do not use grid
-      extension"). Each G trained from scratch at that G, Adam lr 1e-3, 10000 full-batch steps
-      (Appendix D used 10000 steps per grid size), 5 seeds. MLP baseline under the same
-      optimizer. Do the KAN slopes stay near the LBFGS + grid-extension slopes, or flatten?
+      extension"). Each G trained from scratch at that G, 10000 full-batch steps (Appendix D
+      used 10000 steps per grid size), 5 seeds. MLP baseline under the same optimizer.
+      Bounded learning-rate check (checkpoint plan): Adam lr in {1e-4, 1e-3, 1e-2}; for each
+      model size the lr with the lowest seed-averaged TRAIN RMSE is used, for KANs and MLPs
+      alike, so a flat Adam slope can't be blamed on one bad lr. Nothing else is swept.
+      Do the KAN slopes stay near the LBFGS + grid-extension slopes, or flatten?
+
+No run is removed from any KAN-vs-MLP comparison here. Failure rates and the cost of
+restarts are reported by failures_restarts.py (called at the end of aggregate()).
 
 Needs Phase 2's results (results/phase2_runs/ or results/quick/phase2_runs/).
 Run:  python experiments/phase3_fair.py [--quick] [--aggregate-only]
@@ -48,11 +54,11 @@ MLP_DEPTH = 3
 
 CONFIG = {
     "full": {"seeds": [0, 1, 2, 3, 4], "matched_steps": 600,
-             "adam_grids": [3, 5, 10, 20, 50, 100], "adam_steps": 10000, "adam_lr": 1e-3,
+             "adam_grids": [3, 5, 10, 20, 50, 100], "adam_steps": 10000, "adam_lrs": [1e-4, 1e-3, 1e-2],
              "adam_mlp_widths": [5, 10, 20, 50, 100], "workers": 2,
              "time_points": [1, 3, 10, 30, 100, 300, 1000]},
     "quick": {"seeds": [0], "matched_steps": 60,
-              "adam_grids": [5, 20, 50], "adam_steps": 200, "adam_lr": 1e-3,
+              "adam_grids": [5, 20, 50], "adam_steps": 200, "adam_lrs": [1e-4, 1e-3, 1e-2],
               "adam_mlp_widths": [5, 20, 100], "workers": 2,
               "time_points": [1, 3, 10, 30, 100]},
 }
@@ -103,23 +109,27 @@ def make_jobs(cfg, kan_grids):
                 jobs.append({"kind": "matched_mlp", "function": f, "kan_shape": shape, "G": G,
                              "kan_params": N, "width": w, "depth": MLP_DEPTH, "mlp_params": n,
                              "seed": s, "steps": cfg["matched_steps"]})
-        for G in cfg["adam_grids"]:
-            for s in cfg["seeds"]:
-                jobs.append({"kind": "adam_kan", "function": f, "shape": shape, "G": G, "seed": s,
-                             "steps": cfg["adam_steps"], "lr": cfg["adam_lr"]})
-        for w in cfg["adam_mlp_widths"]:
-            for s in cfg["seeds"]:
-                jobs.append({"kind": "adam_mlp", "function": f, "width": w, "depth": MLP_DEPTH, "seed": s,
-                             "steps": cfg["adam_steps"], "lr": cfg["adam_lr"]})
+        for lr in cfg["adam_lrs"]:
+            for G in cfg["adam_grids"]:
+                for s in cfg["seeds"]:
+                    jobs.append({"kind": "adam_kan", "function": f, "shape": shape, "G": G, "seed": s,
+                                 "steps": cfg["adam_steps"], "lr": lr,
+                                 "grid_keeps_domain": p2.CONFIG["full"]["grid_keeps_domain"]})
+            for w in cfg["adam_mlp_widths"]:
+                for s in cfg["seeds"]:
+                    jobs.append({"kind": "adam_mlp", "function": f, "width": w, "depth": MLP_DEPTH, "seed": s,
+                                 "steps": cfg["adam_steps"], "lr": lr})
     return jobs
 
 
 def job_id(j):
+    # lr = 1e-3 keeps the checkpoint's file names, so those finished runs are reused.
+    lr = "" if j.get("lr") in (None, 1e-3) else f"_lr{j['lr']:g}"
     if j["kind"] == "matched_mlp":
         return f"matched_{j['function']}_G{j['G']}_W{j['width']}_s{j['seed']}"
     if j["kind"] == "adam_kan":
-        return f"adamkan_{j['function']}_G{j['G']}_s{j['seed']}"
-    return f"adammlp_{j['function']}_W{j['width']}_s{j['seed']}"
+        return f"adamkan_{j['function']}_G{j['G']}_s{j['seed']}{lr}" + ("_dom" if j.get("grid_keeps_domain") else "")
+    return f"adammlp_{j['function']}_W{j['width']}_s{j['seed']}{lr}"
 
 
 def run_job(j):
@@ -135,7 +145,8 @@ def run_job(j):
         m = KAN(j["shape"], G=j["G"], k=3)
         # Fixed grid SIZE: no extension. Grid update (moving the grid to the data range) stays
         # on, with the same schedule as everywhere else; Appendix B fixes only the grid size.
-        h = fit(m, data, j["steps"], opt="adam", lr=j["lr"], log_every=10)
+        h = fit(m, data, j["steps"], opt="adam", lr=j["lr"], log_every=10,
+                input_domain=p2.INPUT_DOMAIN if j.get("grid_keeps_domain") else None)
         out["optimizer"] = f"Adam lr={j['lr']}, full batch, fixed G"
     else:
         m = MLP(data["d"], j["width"], j["depth"])
@@ -160,13 +171,19 @@ def gmean(v):
     return float(np.exp(np.mean(np.log(v)))) if v else float("nan")
 
 
-def converged_kan_runs(kan, f, shape):
-    """The Phase 2 KAN runs that didn't get stuck: same train-error rule as Phase 2's
-    'converged seeds' table (p2.converged_seeds over the main fit range). Test error isn't used."""
-    by_seed = [r["stages"] for r in kan]
-    Gs = p2.kan_regime(by_seed, shape, p2.N_TRAIN, p2.MIN_G.get(f, 0))
-    keep = p2.converged_seeds(by_seed, Gs) if Gs else range(len(kan))
-    return [kan[i] for i in keep]
+def pick_lr(runs, size_key):
+    """Bounded lr check: for each model size, the Adam lr whose runs have the lowest
+    geo-mean TRAIN RMSE over seeds (never test error). Returns (kept runs, {size: lr})."""
+    by = {}
+    for r in runs:
+        by.setdefault((r[size_key], r["lr"]), []).append(r)
+    chosen = {}
+    for (size, lr), rs in by.items():
+        tr = gmean([x["train_rmse"] for x in rs])
+        if size not in chosen or tr < chosen[size][1]:
+            chosen[size] = (lr, tr)
+    keep = [r for r in runs if r["lr"] == chosen[r[size_key]][0]]
+    return keep, {size: v[0] for size, v in sorted(chosen.items())}
 
 
 def value_at_time(curve, T, key="test_rmse"):
@@ -195,19 +212,21 @@ def fmt(s):
 
 def aggregate(mode, cfg):
     res, fig, runs_dir, p2_dir = dirs(mode)
-    p2_runs = load_runs(p2_dir)
-    runs = load_runs(runs_dir)
+    keeps = p2.CONFIG[mode]["grid_keeps_domain"]
+    p2_runs, p2_grid = p2.pick_grid_version(load_runs(p2_dir), keeps)
+    runs, p3_grid = p2.pick_grid_version(load_runs(runs_dir), keeps)
     summary = {"what": "Phase 3: matched comparison (mine) + Adam/fixed-grid stress test",
                "settings": cfg, "n_train": 1000, "n_test": 1000, "domain": "[-1,1]^2",
                "metric": "test RMSE = sqrt(mean sq. error) unless stated; geo-mean over seeds",
                "paper_same_depth_width_table6_lr1_test_loss": PAPER_TABLE6_LR1_TEST,
-               "paper_comparison_note": "Paper's comparison = same depth/width (not same N); quoted only."}
+               "paper_comparison_note": "Paper's comparison = same depth/width (not same N); quoted only.",
+               "grid_version_phase2_kans": p2_grid, "grid_version_adam_kans": p3_grid,
+               "no_runs_removed": "every seed is in every KAN-vs-MLP number; see failures_restarts.md"}
     m1_rows, m2_rows, adam_rows = [], [], []
 
     for f, shape in PAIRS:
         kan = sorted([r for r in p2_runs if r["kind"] == "kan" and r["function"] == f and r["shape"] == shape],
                      key=lambda r: r["seed"])
-        kan_ok = converged_kan_runs(kan, f, shape)
         # ---- M1 + M3: matched N (and matched N + time) ----
         for G in sorted({s["G"] for r in kan for s in r["stages"]}):
             ks = [next((s for s in r["stages"] if s["G"] == G), None) for r in kan]
@@ -224,8 +243,6 @@ def aggregate(mode, cfg):
                 "function": f, "kan_shape": str(shape), "G": G,
                 "kan_params": ks[0][1]["n_params"], "kan_test_rmse": gmean([s["test_rmse"] for _, s in ks]),
                 "kan_test_rmse_median": gmean([s["test_rmse_median"] for _, s in ks]),
-                "kan_test_rmse_converged": gmean([s["test_rmse"] for r in kan_ok for s in r["stages"] if s["G"] == G]),
-                "kan_converged_seeds": [r["seed"] for r in kan_ok],
                 "kan_train_seconds_cumulative": float(np.mean(list(kan_T.values()))),
                 "mlp_width": ms[0]["width"], "mlp_depth": ms[0]["depth"], "mlp_params": ms[0]["n_params"],
                 "mlp_test_rmse_600steps": gmean([m["test_rmse"] for m in ms]),
@@ -241,8 +258,7 @@ def aggregate(mode, cfg):
             row = {"function": f, "time_budget_s": T,
                    "kan_shape": str(shape),
                    "kan_test_rmse": gmean([value_at_time(r["curve"], T) for r in kan]),
-                   "kan_seeds_started": sum(value_at_time(r["curve"], T) is not None for r in kan),
-                   "kan_test_rmse_converged": gmean([value_at_time(r["curve"], T) for r in kan_ok])}
+                   "kan_seeds_started": sum(value_at_time(r["curve"], T) is not None for r in kan)}
             best_train, choice = np.inf, None
             for d, w in cfgs:
                 rs = [r for r in mlps if (r["depth"], r["width"]) == (d, w)]
@@ -258,13 +274,21 @@ def aggregate(mode, cfg):
             m2_rows.append(row)
 
         # ---- S: Adam + fixed grid ----
-        ak = [r for r in runs if r["kind"] == "adam_kan" and r["function"] == f]
+        ak_all = [r for r in runs if r["kind"] == "adam_kan" and r["function"] == f]
+        ak, kan_lr = pick_lr(ak_all, "G") if ak_all else ([], {})
+        am_all = [r for r in runs if r["kind"] == "adam_mlp" and r["function"] == f]
+        am, mlp_lr = pick_lr(am_all, "width") if am_all else ([], {})
         seeds = sorted({r["seed"] for r in ak})
         by_seed = [sorted([{"G": r["G"], "n_params": r["n_params"], "train_rmse": r["train_rmse"],
                             "test_rmse": r["test_rmse"], "test_rmse_median": r["test_rmse_median"],
                             "diverged": r["diverged"]} for r in ak if r["seed"] == s], key=lambda p: p["G"])
                    for s in seeds]
-        entry = {"function": f, "shape": str(shape)}
+        entry = {"function": f, "shape": str(shape), "adam_lr_chosen_by_train_kan": kan_lr,
+                 "adam_lr_chosen_by_train_mlp": mlp_lr,
+                 "adam_kan_train_rmse_by_lr_G": {f"lr={lr:g} G={G}": gmean([r["train_rmse"] for r in ak_all
+                                                                           if r["lr"] == lr and r["G"] == G])
+                                                  for lr in sorted({r["lr"] for r in ak_all})
+                                                  for G in sorted({r["G"] for r in ak_all})}}
         if by_seed and by_seed[0]:
             Gs = p2.kan_regime(by_seed, shape, 1000)
             sel = [[p for p in run if p["G"] in Gs] for run in by_seed]
@@ -296,15 +320,15 @@ def aggregate(mode, cfg):
                 entry["common_lbfgs_slope_vs_N_median"] = p2.bootstrap_slope(k_sel, "n_params", "test_rmse_median")
                 entry["common_adam_train_slope_vs_N"] = p2.bootstrap_slope(a_sel, "n_params", "train_rmse")
                 entry["common_lbfgs_train_slope_vs_N"] = p2.bootstrap_slope(k_sel, "n_params", "train_rmse")
-        am = [r for r in runs if r["kind"] == "adam_mlp" and r["function"] == f]
         if am:
             _, front = p2.mlp_frontier(am)
             entry["adam_mlp_frontier"] = [{k: c[k] for k in ("width", "n_params", "test_rmse")} for c in front]
             entry["adam_mlp_slope_vs_N"] = p2.mlp_slope(front)
-        for r in ak + am:
+        for r in ak_all + am_all:   # every lr is saved; "lr_chosen" marks the ones used above
+            chosen = (kan_lr.get(r.get("G")) if r["kind"] == "adam_kan" else mlp_lr.get(r.get("width"))) == r["lr"]
             adam_rows.append({k: r[k] for k in ("kind", "function", "seed", "n_params", "steps_done", "seconds",
                                                 "train_rmse", "test_rmse", "test_rmse_median", "diverged")}
-                             | {"G": r.get("G"), "width": r.get("width")})
+                             | {"G": r.get("G"), "width": r.get("width"), "lr": r["lr"], "lr_chosen": chosen})
         summary[f"stress_{f}"] = entry
 
     summary["matched_params"] = m1_rows
@@ -316,6 +340,8 @@ def aggregate(mode, cfg):
         json.dump(summary, fh, indent=1)
     write_md(summary, os.path.join(res, "phase3_table.md"))
     plots(summary, p2_runs, runs, fig, cfg)
+    import failures_restarts       # failure rates + restart costs (checkpoint feedback)
+    failures_restarts.aggregate(mode)
     return summary
 
 
@@ -328,24 +354,26 @@ def write_md(s, path):
           "## (M1/M3) My comparison - matched parameter count (and matched N + wall-clock)", "",
           "Test RMSE = sqrt(mean sq. error), geo-mean over seeds. KAN = Phase 2 run at that G "
           "(LBFGS + grid extension); MLP = depth 3, tanh, LBFGS 600 steps.", "",
-          "KAN 'converged seeds' = the Phase 2 seeds that didn't get stuck (train-error rule, see phase2_table.md).", "",
-          "| function | G | N KAN | N MLP (width) | KAN test RMSE (all seeds) | KAN test RMSE (converged seeds) "
+          "Every seed counts; no failed fit is removed. Restarts (best of R, cost R x) and failure rates: "
+          "failures_restarts.md.", "",
+          "| function | G | N KAN | N MLP (width) | KAN test RMSE (all seeds) "
           "| MLP test RMSE (600 steps) | KAN time to this G (s) | MLP test RMSE at KAN's time |",
-          "|---|---|---|---|---|---|---|---|---|"]
+          "|---|---|---|---|---|---|---|---|"]
     for r in s["matched_params"]:
         L.append(f"| {r['function']} | {r['G']} | {r['kan_params']} | {r['mlp_params']} ({r['mlp_width']}) "
-                 f"| {r['kan_test_rmse']:.2e} | {r['kan_test_rmse_converged']:.2e} (seeds {r['kan_converged_seeds']}) "
+                 f"| {r['kan_test_rmse']:.2e} "
                  f"| {r['mlp_test_rmse_600steps']:.2e} | {r['kan_train_seconds_cumulative']:.0f} "
                  f"| {r['mlp_test_rmse_at_kan_time']:.2e} |")
     L += ["", "## (M2) My comparison - matched wall-clock training time", "",
           "MLP config chosen at each time budget by lowest TRAIN RMSE (no test-set selection).", "",
-          "| function | time budget (s) | KAN test RMSE (all seeds) | KAN test RMSE (converged seeds) | MLP chosen "
-          "| MLP test RMSE |", "|---|---|---|---|---|---|"]
+          "| function | time budget (s) | KAN test RMSE (all seeds) | MLP chosen "
+          "| MLP test RMSE |", "|---|---|---|---|---|"]
     for r in s["matched_time"]:
-        L.append(f"| {r['function']} | {r['time_budget_s']} | {r['kan_test_rmse']:.2e} | {r['kan_test_rmse_converged']:.2e} "
+        L.append(f"| {r['function']} | {r['time_budget_s']} | {r['kan_test_rmse']:.2e} "
                  f"| {r.get('mlp_chosen_by_train_rmse', 'n/a')} | {r.get('mlp_test_rmse', float('nan')):.2e} |")
     L += ["", "## (S) Stress condition: Adam + fixed grid vs LBFGS + grid extension (slopes vs N, RMSE units, 95% CI)", "",
-          "Common range = G values inside Phase 2's LBFGS regime that were also run with Adam (same G for both).", "",
+          "Common range = G values inside Phase 2's LBFGS regime that were also run with Adam (same G for both). "
+          "Adam lr per model size chosen by TRAIN RMSE from the lrs listed below.", "",
           "| function | common G | Adam test (mean) | LBFGS+ext test (mean) | Adam test (median) | LBFGS+ext test (median) "
           "| Adam train | LBFGS+ext train | Adam's own regime (rule) | Adam slope in own regime | MLP Adam frontier |",
           "|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -356,7 +384,13 @@ def write_md(s, path):
                  f"| {fmt(e.get('common_lbfgs_slope_vs_N_median'))} | {fmt(e.get('common_adam_train_slope_vs_N'))} "
                  f"| {fmt(e.get('common_lbfgs_train_slope_vs_N'))} | {e.get('adam_regime_G')} "
                  f"| {fmt(e.get('adam_slope_vs_N_mean'))} | {fmt(e.get('adam_mlp_slope_vs_N'))} |")
-    L += ["", "Per grid size (geo-mean over 5 seeds; Adam: each G trained from scratch, 10000 steps; "
+    L += [""]
+    for f, _ in PAIRS:
+        e = s.get(f"stress_{f}", {})
+        L.append(f"- {f}: Adam lr chosen for KAN (by G): {e.get('adam_lr_chosen_by_train_kan')}; "
+                 f"for MLP (by width): {e.get('adam_lr_chosen_by_train_mlp')}")
+    L += ["", f"KAN runs: Phase 2 = {s['grid_version_phase2_kans']}; Adam = {s['grid_version_adam_kans']}.",
+          "", "Per grid size (geo-mean over 5 seeds; Adam: each G trained from scratch, 10000 steps; "
           "LBFGS+ext: Phase 2 run at that G):", "",
           "| function | G | N | Adam train | Adam test | LBFGS+ext train | LBFGS+ext test |", "|---|---|---|---|---|---|---|"]
     for f, _ in PAIRS:
@@ -382,8 +416,6 @@ def plots(s, p2_runs, runs, fig_dir, cfg):
             continue
         ax.loglog([r["kan_params"] for r in rows], [r["kan_test_rmse"] for r in rows], "o-",
                   label=f"KAN {shape} (LBFGS + grid ext.), all seeds")
-        ax.loglog([r["kan_params"] for r in rows], [r["kan_test_rmse_converged"] for r in rows], "o--", color="C0",
-                  mfc="none", label=f"same KAN, converged seeds only {rows[0]['kan_converged_seeds']}")
         ax.loglog([r["mlp_params"] for r in rows], [r["mlp_test_rmse_600steps"] for r in rows], "s-",
                   label="MLP depth 3, matched N (LBFGS 600 steps)")
         ax.loglog([r["mlp_params"] for r in rows], [r["mlp_test_rmse_at_kan_time"] for r in rows], "s:",
@@ -439,7 +471,8 @@ def plots(s, p2_runs, runs, fig_dir, cfg):
             ax.loglog([p2.kan_params(shape, G) for G in Gs], [e["adam_train_rmse_by_G"][G] for G in Gs], "s:",
                       alpha=0.6, label="KAN Adam, fixed G (train)")
         if e.get("adam_mlp_frontier"):
-            am = [r for r in runs if r["kind"] == "adam_mlp" and r["function"] == f]
+            am = [r for r in runs if r["kind"] == "adam_mlp" and r["function"] == f
+                  and r["lr"] == e["adam_lr_chosen_by_train_mlp"].get(r["width"])]
             ws = sorted({r["width"] for r in am})
             ax.loglog([next(r["n_params"] for r in am if r["width"] == w) for w in ws],
                       [gmean([r["test_rmse"] for r in am if r["width"] == w]) for w in ws], "^-",
