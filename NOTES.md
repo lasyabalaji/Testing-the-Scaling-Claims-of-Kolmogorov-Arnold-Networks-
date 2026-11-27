@@ -921,6 +921,3 @@ Tests difference 1 from the 2026-11-26 code comparison (grid placement) as the r
 - **Learned:** the MLP depths/widths for Fig. 5 are not available anywhere, so my sweep (depths 2–4) stays a
   documented choice. The official scaling demo uses a single seed and no MLP baseline, which fits the
   critique that Fig. 5 reflects best-case runs and that failure rates are not reported.
-- Same check for function 4 (100-dim): no file in the repo defines or runs it. `kan/experiment.py` only has a
-  generic prune/refine runner, and `kan/experiments/experiment1.ipynb` fits xy on [-10,10] (an unrelated
-  symbolic-activation demo). So function 4 has no official code or results to compare against.
