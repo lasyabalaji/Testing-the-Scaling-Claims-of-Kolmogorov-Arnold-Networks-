@@ -24,8 +24,9 @@ The paper reports that KANs almost reach this rate on five toy functions (Figure
   run on the cases where my results differ from the paper (does it also fail to train?).
 - **Fixed setup everywhere:** domain [−1,1]^d, 1000 random train / 1000 random test points (the
   same test points for every run that is compared), float64, seeds fixed.
-- Slopes are fit on log-log axes only over the regime where training converged and G is below
-  the interpolation threshold, with 95% bootstrap CIs over 5 seeds. All slopes are RMSE.
+- Slopes are fit on log-log axes over the stated grid range below the interpolation threshold,
+  using ALL 5 seeds (stuck/failed runs included, never dropped), with 95% bootstrap CIs over
+  seeds. All slopes are RMSE.
 
 ## Key results
 
@@ -43,34 +44,38 @@ paper claim vs my result in `results/paper_comparison.md`).
 | J0(20x) | [1,1] | 20–500 | **−3.47** [−3.54, −3.39] | **−4.41** [−4.44, −4.39] | −4.27 / −4.31 | 0% | −1.19 |
 | exp(sin πx + y²) | [2,1,1] | 3–200 | +0.17 [−0.13, 0.64] | −1.65 [−2.61, −0.69] | −1.73 / −2.94 | 51% | −1.27 |
 | xy | [2,2,1] | 3–100 | −0.39 [−0.82, 0.14] | −1.24 [−2.29, −0.42] | −1.38 / −3.13 | 64% | −0.67 |
-| exp(½(sin π(x₁²+x₂²) + sin π(x₃²+x₄²))) | [4,2,1,1]* | 3–50 | −0.87 [−2.03, 0.20] | −1.17 [−2.47, 0.08] | −1.58 / −3.38 | 46%† | −0.66 |
-| same | [4,4,2,1]* | 3–20 | −1.62 [−2.34, −0.65] | −2.16 [−2.86, −1.01] | −2.30 / −2.74 | 46%† | −0.66 |
+| exp(½(sin π(x₁²+x₂²) + sin π(x₃²+x₄²))) | [4,2,1,1] | 3–50 | −1.34 [−2.43, −0.25] | −1.55 [−2.78, −0.33] | −1.87 / −3.32 | 51% | −0.66 |
+| same | [4,4,2,1] | 3–20 | −1.50 [−2.08, −0.94] | −2.59 [−3.03, −2.16] | −2.58 / −2.92 | 33% | −0.66 |
 
-\* four_var runs are from before the boundary fix (not rerun; see NOTES.md). † pooled over both shapes.
-"Failed" = train RMSE > 10× the best seed's at the same configuration (same rule for MLPs: 0–3% fail).
+All KAN runs use the final code (first-layer grid kept on [−1,1]).
+"Failed" = train RMSE > 10× the best seed's at the same configuration (same rule for MLPs: 0–3% fail in the Phase 2 sweep, 9% for the matched-N MLPs on exp(sin πx + y²)).
 
 **Main findings**
 
 1. **The −4 rate is reached by the single-spline KAN**: J0(20x), median −4.41 and mean −3.47, once
    the first-layer grid is kept on the whole domain [−1,1]. Before that fix, its mean test error
    *rose* with G (+0.89), because test points just outside the training range were extrapolated.
-2. **KANs with a hidden layer don't reach −4.** They fail to train in 46–64% of runs (MLPs: 0–3%), the
-   failure is decided at the first grid (G=3), and grid extension never rescues it. Even the
-   best seed reaches only −2.7 to −3.4 (train), close to the ~G^−3 the paper itself admits for
-   [2,1,1] (Appendix L). The boundary fix changes nothing here.
+2. **KANs with a hidden layer don't reach −4.** They fail to train in 42–64% of runs (MLPs: 0–3%), the
+   failure is mostly decided early (G=3 for exp_sin and four_var, G=5–10 for xy), and grid extension
+   never rescues it. Even the best seed reaches only −2.9 to −3.3 (train), close to the ~G^−3 the
+   paper itself admits for [2,1,1] (Appendix L). The boundary fix helps four_var [4,2,1,1] a little
+   (mean slope −0.87 → −1.34) and changes nothing beyond the CIs for the others.
 3. **Interpolation threshold:** for [2,5,1], median test error is best at G = 50, as in the paper
    (my count N = 15(G+5) predicts G ≈ 62).
 4. **Matched parameter count (failed runs included; restarts charged):** xy: the KAN beats a
    same-N MLP even as a single run (G=20: 5.4e-5 vs 6.8e-4). exp(sin πx + y²): a single run ties
    (3.6e-3 vs 3.2e-3); best of 3 restarts wins (2.1e-4) but costs ~8× the MLP's training time.
    **Matched wall-clock (restarts paid from the same budget):** the MLP wins short budgets (≤ 30 s);
-   the KAN wins on xy at 300 s.
+   the KAN wins on xy from 100 s.
 5. **Official pykan also fails to train:** on exp(sin πx + y²) 9 of 10 pykan runs get stuck (mine: 2
    of 5), so stuck runs belong to the method, not to my code. On xy pykan fails less than mine (3/10 vs
-   4/5) and reaches ~10× lower error, which points to grid/initialisation differences (`results/pykan_stuck_check.md`).
-6. **Stress test, Adam + fixed grid (one bounded comparison, lr = 1e-3):** KAN error *grows* with
-   grid size (slopes +1.4 and +2.6 vs −0.3 and −0.4 with LBFGS + grid extension). The paper's
-   scaling depends on LBFGS + grid extension.
+   4/5) and reaches ~10× lower error (`results/pykan_stuck_check.md`). It is not the grid placement: pykan with a
+   uniform grid like mine fails about as often and is as accurate (`results/pykan_grid_check.md`), which leaves
+   the initialisation scale or LBFGS's history across grid updates (untested).
+6. **Stress test, Adam + fixed grid (one bounded comparison; lr ∈ {1e-4, 1e-3, 1e-2} chosen per size by
+   train RMSE):** KAN error *grows* with grid size (slopes +1.98 and +2.83 vs −0.33 and −0.39 with
+   LBFGS + grid extension; train error grows too), while Adam MLPs still improve (−0.25, −0.23).
+   Tuning the learning rate does not rescue it. The paper's scaling depends on LBFGS + grid extension.
 7. **Forgetting (optional):** a [1,1] KAN forgets ~50× less than an MLP; with its global scales
    w_s, w_b frozen it forgets nothing. MLPs with Gaussian (local) activations still forget.
 
@@ -124,9 +129,9 @@ Measured on a 2-core Intel i3 laptop with 8 GB RAM (Windows 11, CPU only), from
 
 | command | time |
 |---|---|
-| `python run_all.py --quick` (phases 0–4 + 6) | **9.4 min** in a brand-new venv (phase 0: 19 s, 1: 118 s, 2: 152 s, 3: 162 s, 4: 79 s, 6 (pykan check): 34 s). Before the post-checkpoint additions (3 Adam learning rates, pykan check) it took 4.1 min |
-| `python make_figures.py` | ~30 s |
-| `python run_all.py --full` | **≈ 9.4 h** (phase 1: 56 min, 2: 5.9 h, 3: 2.1 h, 4: 27 min) |
+| `python run_all.py --quick` (phases 0–4, 6, 7) | **6.6 min** in a brand-new venv, 2026-11-26 (phase 0: 22 s, 1: 134 s, 2: 96 s, 3: 71 s, 4: 38 s, 6 (pykan check): 18 s, 7 (pykan uniform grid): 15 s) |
+| `python make_figures.py` | ~1 min (54 s in the fresh-venv test) |
+| `python run_all.py --full` | **≈ 14 h** from scratch (phase 1: 56 min, 2: ~6 h, 3: ~5.5 h, 4: 27 min, 6: 58 min, 7: 25 min); measured in several sittings, details in `results/runtimes.json` |
 
 Phases 1, 2 and 4 of the full run were done in more than one sitting; the parts are listed in
 `results/runtimes_table.md`. `--full` is not needed to check the report: its outputs are saved in

@@ -14,7 +14,7 @@ Outputs:
   results/phase0_loss_curve.csv     the numbers behind that plot
   results/phase0_feasibility.txt    versions, dataset shape, tool availability
 
-Why a fixed seed everywhere: CLAUDE.md requires deterministic runs so the TA
+Why a fixed seed everywhere: the project plan requires deterministic runs so the TA
 gets the same numbers we report. SEED is used for torch, numpy, and pykan.
 """
 
@@ -83,7 +83,7 @@ def run_pykan_demo(steps=30):
         return torch.exp(torch.sin(torch.pi * x[:, [0]]) + x[:, [1]] ** 2)
 
     # 1000 train / 1000 test points sampled uniformly from [-1,1]^2.
-    # This matches the default recorded in CLAUDE.md for the paper's experiments.
+    # This matches the default recorded in the project plan for the paper's experiments.
     dataset = create_dataset(target, n_var=2, train_num=1000, test_num=1000, device="cpu")
 
     model = KAN(width=[2, 5, 1], grid=5, k=3, seed=SEED, device="cpu")

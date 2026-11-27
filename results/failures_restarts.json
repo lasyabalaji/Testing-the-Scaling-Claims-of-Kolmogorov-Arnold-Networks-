@@ -6,7 +6,7 @@
  "domain": "[-1,1]^d",
  "n_train": 1000,
  "n_test": 1000,
- "grid_version": "MIXED: first-layer grid kept on [-1,1] (boundary fix) for bessel [1, 1], exp_sin [2, 1, 1], product [2, 2, 1]; checkpoint grid (before fix) for four_var [4, 2, 1, 1], four_var [4, 4, 2, 1]",
+ "grid_version": "first-layer grid kept on [-1,1] (post-checkpoint boundary fix)",
  "seeds": [
   0,
   1,
@@ -252,13 +252,12 @@
    "G": 3,
    "n_params": 88,
    "n_runs": 5,
-   "n_failed": 3,
+   "n_failed": 2,
    "failed_seeds": [
     0,
-    1,
     3
    ],
-   "train_rmse_worst_over_best": 63.830442693868676
+   "train_rmse_worst_over_best": 80.7182933627202
   },
   {
    "family": "KAN LBFGS + grid ext. (Phase 2)",
@@ -267,13 +266,12 @@
    "G": 5,
    "n_params": 110,
    "n_runs": 5,
-   "n_failed": 3,
+   "n_failed": 2,
    "failed_seeds": [
     0,
-    1,
     3
    ],
-   "train_rmse_worst_over_best": 152.55845275484145
+   "train_rmse_worst_over_best": 281.10887767209215
   },
   {
    "family": "KAN LBFGS + grid ext. (Phase 2)",
@@ -282,13 +280,12 @@
    "G": 10,
    "n_params": 165,
    "n_runs": 5,
-   "n_failed": 3,
+   "n_failed": 2,
    "failed_seeds": [
     0,
-    1,
     3
    ],
-   "train_rmse_worst_over_best": 1175.8934419443206
+   "train_rmse_worst_over_best": 1483.7000992937587
   },
   {
    "family": "KAN LBFGS + grid ext. (Phase 2)",
@@ -297,13 +294,12 @@
    "G": 20,
    "n_params": 275,
    "n_runs": 5,
-   "n_failed": 3,
+   "n_failed": 2,
    "failed_seeds": [
     0,
-    1,
     3
    ],
-   "train_rmse_worst_over_best": 6027.7814828931205
+   "train_rmse_worst_over_best": 7778.319786858081
   },
   {
    "family": "KAN LBFGS + grid ext. (Phase 2)",
@@ -312,13 +308,12 @@
    "G": 50,
    "n_params": 605,
    "n_runs": 5,
-   "n_failed": 3,
+   "n_failed": 2,
    "failed_seeds": [
     0,
-    1,
     3
    ],
-   "train_rmse_worst_over_best": 14393.615693649312
+   "train_rmse_worst_over_best": 20477.37084120199
   },
   {
    "family": "KAN LBFGS + grid ext. (Phase 2)",
@@ -327,13 +322,14 @@
    "G": 100,
    "n_params": 1155,
    "n_runs": 5,
-   "n_failed": 3,
+   "n_failed": 4,
    "failed_seeds": [
     0,
     1,
-    3
+    3,
+    4
    ],
-   "train_rmse_worst_over_best": 14222.71639103774
+   "train_rmse_worst_over_best": 52252.136115796275
   },
   {
    "family": "KAN LBFGS + grid ext. (Phase 2)",
@@ -349,7 +345,7 @@
     3,
     4
    ],
-   "train_rmse_worst_over_best": 144305.91084322002
+   "train_rmse_worst_over_best": 510415.2604381987
   },
   {
    "family": "KAN LBFGS + grid ext. (Phase 2)",
@@ -358,14 +354,13 @@
    "G": 500,
    "n_params": 5555,
    "n_runs": 5,
-   "n_failed": 4,
+   "n_failed": 3,
    "failed_seeds": [
     0,
-    1,
     3,
     4
    ],
-   "train_rmse_worst_over_best": 281477.500788617
+   "train_rmse_worst_over_best": 1863884.0489738435
   },
   {
    "family": "KAN LBFGS + grid ext. (Phase 2)",
@@ -374,13 +369,12 @@
    "G": 1000,
    "n_params": 11055,
    "n_runs": 5,
-   "n_failed": 3,
+   "n_failed": 2,
    "failed_seeds": [
     0,
-    1,
     3
    ],
-   "train_rmse_worst_over_best": 281385.3444785633
+   "train_rmse_worst_over_best": 2866749.2629750627
   },
   {
    "family": "KAN LBFGS + grid ext. (Phase 2)",
@@ -393,7 +387,7 @@
    "failed_seeds": [
     4
    ],
-   "train_rmse_worst_over_best": 47.74369344504815
+   "train_rmse_worst_over_best": 43.33780252060074
   },
   {
    "family": "KAN LBFGS + grid ext. (Phase 2)",
@@ -406,7 +400,7 @@
    "failed_seeds": [
     4
    ],
-   "train_rmse_worst_over_best": 124.75927985439556
+   "train_rmse_worst_over_best": 36.19698389379059
   },
   {
    "family": "KAN LBFGS + grid ext. (Phase 2)",
@@ -419,7 +413,7 @@
    "failed_seeds": [
     4
    ],
-   "train_rmse_worst_over_best": 322.3954478871623
+   "train_rmse_worst_over_best": 50.40744107767182
   },
   {
    "family": "KAN LBFGS + grid ext. (Phase 2)",
@@ -432,7 +426,7 @@
    "failed_seeds": [
     4
    ],
-   "train_rmse_worst_over_best": 378.9967073970628
+   "train_rmse_worst_over_best": 40.65783955560919
   },
   {
    "family": "KAN LBFGS + grid ext. (Phase 2)",
@@ -443,7 +437,7 @@
    "n_runs": 5,
    "n_failed": 0,
    "failed_seeds": [],
-   "train_rmse_worst_over_best": 4.440653038681567
+   "train_rmse_worst_over_best": 6.873764159996765
   },
   {
    "family": "KAN LBFGS + grid ext. (Phase 2)",
@@ -456,7 +450,7 @@
    "failed_seeds": [
     4
    ],
-   "train_rmse_worst_over_best": 19.07427606606345
+   "train_rmse_worst_over_best": 14.241486451438734
   },
   {
    "family": "KAN LBFGS + grid ext. (Phase 2)",
@@ -465,13 +459,14 @@
    "G": 200,
    "n_params": 5330,
    "n_runs": 5,
-   "n_failed": 3,
+   "n_failed": 4,
    "failed_seeds": [
+    1,
     2,
     3,
     4
    ],
-   "train_rmse_worst_over_best": 438.02824703752765
+   "train_rmse_worst_over_best": 319.98608027966185
   },
   {
    "family": "KAN LBFGS + grid ext. (Phase 2)",
@@ -480,12 +475,13 @@
    "G": 500,
    "n_params": 13130,
    "n_runs": 5,
-   "n_failed": 2,
+   "n_failed": 3,
    "failed_seeds": [
+    1,
     2,
     4
    ],
-   "train_rmse_worst_over_best": 11386.558650495052
+   "train_rmse_worst_over_best": 4384.04675289364
   },
   {
    "family": "KAN LBFGS + grid ext. (Phase 2)",
@@ -494,12 +490,13 @@
    "G": 1000,
    "n_params": 26130,
    "n_runs": 5,
-   "n_failed": 2,
+   "n_failed": 3,
    "failed_seeds": [
+    1,
     2,
     4
    ],
-   "train_rmse_worst_over_best": 10543.741221495831
+   "train_rmse_worst_over_best": 4426.199180984846
   },
   {
    "family": "KAN LBFGS + grid ext. (Phase 2)",
@@ -1675,6 +1672,17 @@
   {
    "family": "KAN Adam, fixed G (Phase 3)",
    "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.0001",
+   "G": 10,
+   "n_params": 45,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 3.4685452190861605
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
    "config": "[2, 1, 1] lr=0.001",
    "G": 10,
    "n_params": 45,
@@ -1685,7 +1693,33 @@
     2,
     4
    ],
-   "train_rmse_worst_over_best": 211.2692734731158
+   "train_rmse_worst_over_best": 211.0815208094008
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.01",
+   "G": 10,
+   "n_params": 45,
+   "n_runs": 5,
+   "n_failed": 3,
+   "failed_seeds": [
+    2,
+    3,
+    4
+   ],
+   "train_rmse_worst_over_best": 327.5184761449505
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.0001",
+   "G": 100,
+   "n_params": 315,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.1027318324373885
   },
   {
    "family": "KAN Adam, fixed G (Phase 3)",
@@ -1696,7 +1730,29 @@
    "n_runs": 5,
    "n_failed": 0,
    "failed_seeds": [],
-   "train_rmse_worst_over_best": 1.2656834425852268
+   "train_rmse_worst_over_best": 1.1305813409650396
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.01",
+   "G": 100,
+   "n_params": 315,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.2104845904822497
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.0001",
+   "G": 20,
+   "n_params": 75,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.4605491635264212
   },
   {
    "family": "KAN Adam, fixed G (Phase 3)",
@@ -1712,7 +1768,34 @@
     2,
     4
    ],
-   "train_rmse_worst_over_best": 365.5251112862948
+   "train_rmse_worst_over_best": 350.22384095120725
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.01",
+   "G": 20,
+   "n_params": 75,
+   "n_runs": 5,
+   "n_failed": 4,
+   "failed_seeds": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "train_rmse_worst_over_best": 2091.0930046563744
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.0001",
+   "G": 3,
+   "n_params": 24,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 2.2212698231435533
   },
   {
    "family": "KAN Adam, fixed G (Phase 3)",
@@ -1725,7 +1808,31 @@
    "failed_seeds": [
     2
    ],
-   "train_rmse_worst_over_best": 34.87774795364077
+   "train_rmse_worst_over_best": 35.087574974417024
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.01",
+   "G": 3,
+   "n_params": 24,
+   "n_runs": 5,
+   "n_failed": 1,
+   "failed_seeds": [
+    2
+   ],
+   "train_rmse_worst_over_best": 36.15309083629594
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.0001",
+   "G": 5,
+   "n_params": 30,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 3.6382048066597243
   },
   {
    "family": "KAN Adam, fixed G (Phase 3)",
@@ -1739,7 +1846,29 @@
     2,
     3
    ],
-   "train_rmse_worst_over_best": 73.93251290124823
+   "train_rmse_worst_over_best": 73.52176777299653
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.01",
+   "G": 5,
+   "n_params": 30,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 3.7292616097889755
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.0001",
+   "G": 50,
+   "n_params": 165,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.109099740610994
   },
   {
    "family": "KAN Adam, fixed G (Phase 3)",
@@ -1750,7 +1879,29 @@
    "n_runs": 5,
    "n_failed": 0,
    "failed_seeds": [],
-   "train_rmse_worst_over_best": 1.3558721478181637
+   "train_rmse_worst_over_best": 1.5093591120446805
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "exp_sin",
+   "config": "[2, 1, 1] lr=0.01",
+   "G": 50,
+   "n_params": 165,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.2331825592950836
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.0001",
+   "G": 10,
+   "n_params": 90,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.6367079502401727
   },
   {
    "family": "KAN Adam, fixed G (Phase 3)",
@@ -1759,11 +1910,39 @@
    "G": 10,
    "n_params": 90,
    "n_runs": 5,
-   "n_failed": 1,
+   "n_failed": 4,
    "failed_seeds": [
-    0
+    0,
+    1,
+    2,
+    3
    ],
-   "train_rmse_worst_over_best": 178.05457473041977
+   "train_rmse_worst_over_best": 673.0236565260049
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.01",
+   "G": 10,
+   "n_params": 90,
+   "n_runs": 5,
+   "n_failed": 2,
+   "failed_seeds": [
+    1,
+    2
+   ],
+   "train_rmse_worst_over_best": 15.089708767096127
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.0001",
+   "G": 100,
+   "n_params": 630,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.7154361863176095
   },
   {
    "family": "KAN Adam, fixed G (Phase 3)",
@@ -1774,7 +1953,29 @@
    "n_runs": 5,
    "n_failed": 0,
    "failed_seeds": [],
-   "train_rmse_worst_over_best": 1.809298751310863
+   "train_rmse_worst_over_best": 1.6389532322050369
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.01",
+   "G": 100,
+   "n_params": 630,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.95486664575842
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.0001",
+   "G": 20,
+   "n_params": 150,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.6090348611065703
   },
   {
    "family": "KAN Adam, fixed G (Phase 3)",
@@ -1785,7 +1986,29 @@
    "n_runs": 5,
    "n_failed": 0,
    "failed_seeds": [],
-   "train_rmse_worst_over_best": 7.838820243103791
+   "train_rmse_worst_over_best": 7.402582378672937
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.01",
+   "G": 20,
+   "n_params": 150,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 9.476337853920755
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.0001",
+   "G": 3,
+   "n_params": 48,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.809191772090695
   },
   {
    "family": "KAN Adam, fixed G (Phase 3)",
@@ -1796,7 +2019,31 @@
    "n_runs": 5,
    "n_failed": 0,
    "failed_seeds": [],
-   "train_rmse_worst_over_best": 2.9787389577086283
+   "train_rmse_worst_over_best": 2.9748844533046204
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.01",
+   "G": 3,
+   "n_params": 48,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 9.585342419040764
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.0001",
+   "G": 5,
+   "n_params": 60,
+   "n_runs": 5,
+   "n_failed": 1,
+   "failed_seeds": [
+    4
+   ],
+   "train_rmse_worst_over_best": 38.1460465701952
   },
   {
    "family": "KAN Adam, fixed G (Phase 3)",
@@ -1807,7 +2054,31 @@
    "n_runs": 5,
    "n_failed": 0,
    "failed_seeds": [],
-   "train_rmse_worst_over_best": 4.728278968483759
+   "train_rmse_worst_over_best": 5.39622526250621
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.01",
+   "G": 5,
+   "n_params": 60,
+   "n_runs": 5,
+   "n_failed": 1,
+   "failed_seeds": [
+    4
+   ],
+   "train_rmse_worst_over_best": 489.9011459636924
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.0001",
+   "G": 50,
+   "n_params": 330,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.5325143774119598
   },
   {
    "family": "KAN Adam, fixed G (Phase 3)",
@@ -1818,7 +2089,29 @@
    "n_runs": 5,
    "n_failed": 0,
    "failed_seeds": [],
-   "train_rmse_worst_over_best": 1.441650320306728
+   "train_rmse_worst_over_best": 1.5313255709931053
+  },
+  {
+   "family": "KAN Adam, fixed G (Phase 3)",
+   "function": "product",
+   "config": "[2, 2, 1] lr=0.01",
+   "G": 50,
+   "n_params": 330,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.4044677488807313
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W10 lr=0.0001",
+   "G": null,
+   "n_params": 151,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.540164467406309
   },
   {
    "family": "MLP Adam (Phase 3)",
@@ -1834,6 +2127,28 @@
   {
    "family": "MLP Adam (Phase 3)",
    "function": "exp_sin",
+   "config": "tanh D3 W10 lr=0.01",
+   "G": null,
+   "n_params": 151,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.7506138626727075
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W100 lr=0.0001",
+   "G": null,
+   "n_params": 10501,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.3968113825110873
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
    "config": "tanh D3 W100 lr=0.001",
    "G": null,
    "n_params": 10501,
@@ -1841,6 +2156,28 @@
    "n_failed": 0,
    "failed_seeds": [],
    "train_rmse_worst_over_best": 1.100949326715219
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W100 lr=0.01",
+   "G": null,
+   "n_params": 10501,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 2.9619763082757977
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W20 lr=0.0001",
+   "G": null,
+   "n_params": 501,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.9953989430726629
   },
   {
    "family": "MLP Adam (Phase 3)",
@@ -1856,6 +2193,28 @@
   {
    "family": "MLP Adam (Phase 3)",
    "function": "exp_sin",
+   "config": "tanh D3 W20 lr=0.01",
+   "G": null,
+   "n_params": 501,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 2.0042439439465194
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W5 lr=0.0001",
+   "G": null,
+   "n_params": 51,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.1216888764403883
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
    "config": "tanh D3 W5 lr=0.001",
    "G": null,
    "n_params": 51,
@@ -1867,6 +2226,28 @@
   {
    "family": "MLP Adam (Phase 3)",
    "function": "exp_sin",
+   "config": "tanh D3 W5 lr=0.01",
+   "G": null,
+   "n_params": 51,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 2.5361681294713345
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W50 lr=0.0001",
+   "G": null,
+   "n_params": 2751,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.2547478163383177
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
    "config": "tanh D3 W50 lr=0.001",
    "G": null,
    "n_params": 2751,
@@ -1874,6 +2255,30 @@
    "n_failed": 0,
    "failed_seeds": [],
    "train_rmse_worst_over_best": 2.512805531376802
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "exp_sin",
+   "config": "tanh D3 W50 lr=0.01",
+   "G": null,
+   "n_params": 2751,
+   "n_runs": 5,
+   "n_failed": 1,
+   "failed_seeds": [
+    4
+   ],
+   "train_rmse_worst_over_best": 16.73662840691007
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W10 lr=0.0001",
+   "G": null,
+   "n_params": 151,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 3.7536425393343387
   },
   {
    "family": "MLP Adam (Phase 3)",
@@ -1889,6 +2294,30 @@
   {
    "family": "MLP Adam (Phase 3)",
    "function": "product",
+   "config": "tanh D3 W10 lr=0.01",
+   "G": null,
+   "n_params": 151,
+   "n_runs": 5,
+   "n_failed": 1,
+   "failed_seeds": [
+    3
+   ],
+   "train_rmse_worst_over_best": 15.263093963263744
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W100 lr=0.0001",
+   "G": null,
+   "n_params": 10501,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.2650398679868582
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
    "config": "tanh D3 W100 lr=0.001",
    "G": null,
    "n_params": 10501,
@@ -1896,6 +2325,30 @@
    "n_failed": 0,
    "failed_seeds": [],
    "train_rmse_worst_over_best": 2.1557053547336547
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W100 lr=0.01",
+   "G": null,
+   "n_params": 10501,
+   "n_runs": 5,
+   "n_failed": 1,
+   "failed_seeds": [
+    4
+   ],
+   "train_rmse_worst_over_best": 16.08931394095985
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W20 lr=0.0001",
+   "G": null,
+   "n_params": 501,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 2.2032553129068755
   },
   {
    "family": "MLP Adam (Phase 3)",
@@ -1911,6 +2364,28 @@
   {
    "family": "MLP Adam (Phase 3)",
    "function": "product",
+   "config": "tanh D3 W20 lr=0.01",
+   "G": null,
+   "n_params": 501,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 3.9191053148596287
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W5 lr=0.0001",
+   "G": null,
+   "n_params": 51,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.9575458445384142
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
    "config": "tanh D3 W5 lr=0.001",
    "G": null,
    "n_params": 51,
@@ -1922,6 +2397,28 @@
   {
    "family": "MLP Adam (Phase 3)",
    "function": "product",
+   "config": "tanh D3 W5 lr=0.01",
+   "G": null,
+   "n_params": 51,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 4.663683239310182
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W50 lr=0.0001",
+   "G": null,
+   "n_params": 2751,
+   "n_runs": 5,
+   "n_failed": 0,
+   "failed_seeds": [],
+   "train_rmse_worst_over_best": 1.562193443719483
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
    "config": "tanh D3 W50 lr=0.001",
    "G": null,
    "n_params": 2751,
@@ -1929,6 +2426,19 @@
    "n_failed": 0,
    "failed_seeds": [],
    "train_rmse_worst_over_best": 4.1771394739986265
+  },
+  {
+   "family": "MLP Adam (Phase 3)",
+   "function": "product",
+   "config": "tanh D3 W50 lr=0.01",
+   "G": null,
+   "n_params": 2751,
+   "n_runs": 5,
+   "n_failed": 1,
+   "failed_seeds": [
+    1
+   ],
+   "train_rmse_worst_over_best": 24.905720283131703
   }
  ],
  "failure_summary": [
@@ -1953,9 +2463,9 @@
   {
    "family": "KAN LBFGS + grid ext. (Phase 2)",
    "function": "four_var",
-   "failed_runs": 41,
+   "failed_runs": 38,
    "total_runs": 90,
-   "rate": 0.45555555555555555,
+   "rate": 0.4222222222222222,
    "configs_with_a_failure": 17,
    "configs": 18
   },
@@ -2025,38 +2535,38 @@
   {
    "family": "KAN Adam, fixed G (Phase 3)",
    "function": "exp_sin",
-   "failed_runs": 10,
-   "total_runs": 30,
-   "rate": 0.3333333333333333,
-   "configs_with_a_failure": 4,
-   "configs": 6
+   "failed_runs": 18,
+   "total_runs": 90,
+   "rate": 0.2,
+   "configs_with_a_failure": 7,
+   "configs": 18
   },
   {
    "family": "KAN Adam, fixed G (Phase 3)",
    "function": "product",
-   "failed_runs": 1,
-   "total_runs": 30,
-   "rate": 0.03333333333333333,
-   "configs_with_a_failure": 1,
-   "configs": 6
+   "failed_runs": 8,
+   "total_runs": 90,
+   "rate": 0.08888888888888889,
+   "configs_with_a_failure": 4,
+   "configs": 18
   },
   {
    "family": "MLP Adam (Phase 3)",
    "function": "exp_sin",
-   "failed_runs": 0,
-   "total_runs": 25,
-   "rate": 0.0,
-   "configs_with_a_failure": 0,
-   "configs": 5
+   "failed_runs": 1,
+   "total_runs": 75,
+   "rate": 0.013333333333333334,
+   "configs_with_a_failure": 1,
+   "configs": 15
   },
   {
    "family": "MLP Adam (Phase 3)",
    "function": "product",
-   "failed_runs": 0,
-   "total_runs": 25,
-   "rate": 0.0,
-   "configs_with_a_failure": 0,
-   "configs": 5
+   "failed_runs": 3,
+   "total_runs": 75,
+   "rate": 0.04,
+   "configs_with_a_failure": 3,
+   "configs": 15
   }
  ],
  "restarts_matched_N": [
@@ -3513,10 +4023,10 @@
    ],
    "n_seeds": 5,
    "train_slope_all_seeds": {
-    "slope": -1.5779859835011412,
+    "slope": -1.86620273970039,
     "ci95": [
-     -2.6634356063096956,
-     -0.5869918117957531
+     -2.8584867082803345,
+     -0.8739187711204435
     ],
     "n_seeds": 5,
     "x_values": [
@@ -3528,13 +4038,13 @@
     ]
    },
    "train_slope_best_seed": {
-    "slope": -3.383580308356709
+    "slope": -3.3197286353664475
    },
    "test_slope_mean": {
-    "slope": -0.8725429505839685,
+    "slope": -1.3406527508014774,
     "ci95": [
-     -2.028669331416306,
-     0.19942038712715357
+     -2.427140976434401,
+     -0.2541645251685515
     ],
     "n_seeds": 5,
     "x_values": [
@@ -3546,10 +4056,10 @@
     ]
    },
    "test_slope_median": {
-    "slope": -1.1667891409156328,
+    "slope": -1.554462404713092,
     "ci95": [
-     -2.4730651713991882,
-     0.07700956128807353
+     -2.777997796179164,
+     -0.3309270132470192
     ],
     "n_seeds": 5,
     "x_values": [
@@ -3561,18 +4071,18 @@
     ]
    },
    "test_slope_best_of_3": {
-    "slope": -2.2939297023680534,
+    "slope": -2.586174555512868,
     "ci95": [
-     -2.789994619885846,
-     0.07446346647991929
+     -3.065893732357916,
+     -1.0779843009936545
     ],
     "n_seeds": 5
    },
-   "failed_share_in_fit_range": 0.6,
-   "edge_share_of_sq_error_at_Gmax": 0.6088583926043551,
+   "failed_share_in_fit_range": 0.4,
+   "edge_share_of_sq_error_at_Gmax": 0.5184770614803145,
    "edge_share_of_points": 0.323,
-   "test_over_train_at_Gmax": 4.294322974130648,
-   "mean_over_median_test_at_Gmax": 2.7316733123577253
+   "test_over_train_at_Gmax": 2.938688348794337,
+   "mean_over_median_test_at_Gmax": 2.2740004033553203
   },
   {
    "function": "four_var",
@@ -3585,10 +4095,10 @@
    ],
    "n_seeds": 5,
    "train_slope_all_seeds": {
-    "slope": -2.2990486550462714,
+    "slope": -2.58120695195881,
     "ci95": [
-     -2.7294159495370325,
-     -1.6290020991228078
+     -2.8554911069611117,
+     -2.3069227969565116
     ],
     "n_seeds": 5,
     "x_values": [
@@ -3599,13 +4109,13 @@
     ]
    },
    "train_slope_best_seed": {
-    "slope": -2.73783877233631
+    "slope": -2.9160864807798355
    },
    "test_slope_mean": {
-    "slope": -1.6226039165877277,
+    "slope": -1.50225304312575,
     "ci95": [
-     -2.336268513802952,
-     -0.6452852913178491
+     -2.0759755016800674,
+     -0.9437999198193698
     ],
     "n_seeds": 5,
     "x_values": [
@@ -3616,10 +4126,10 @@
     ]
    },
    "test_slope_median": {
-    "slope": -2.1602541570393754,
+    "slope": -2.590321986295282,
     "ci95": [
-     -2.8615158843952657,
-     -1.012816317283333
+     -3.028651135126184,
+     -2.156017439378454
     ],
     "n_seeds": 5,
     "x_values": [
@@ -3630,18 +4140,18 @@
     ]
    },
    "test_slope_best_of_3": {
-    "slope": -2.1130952080755954,
+    "slope": -1.9887295548781925,
     "ci95": [
-     -2.4873738907012872,
-     -1.371551734140446
+     -2.548406859387283,
+     -1.0258742680194477
     ],
     "n_seeds": 5
    },
    "failed_share_in_fit_range": 0.2,
-   "edge_share_of_sq_error_at_Gmax": 0.6483267140315493,
+   "edge_share_of_sq_error_at_Gmax": 0.8171255228435044,
    "edge_share_of_points": 0.323,
-   "test_over_train_at_Gmax": 2.4999393956679783,
-   "mean_over_median_test_at_Gmax": 2.7203418843044935
+   "test_over_train_at_Gmax": 4.21872416687015,
+   "mean_over_median_test_at_Gmax": 5.815657918678432
   }
  ]
 }

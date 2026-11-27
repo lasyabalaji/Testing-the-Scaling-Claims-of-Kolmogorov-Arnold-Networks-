@@ -1,104 +1,114 @@
 [
-  {
-    "mode": "full",
-    "phase": 0,
-    "label": "setup / feasibility",
-    "seconds": 30.9,
-    "ok": true,
-    "machine": "Windows AMD64",
-    "when": "2026-10-05 17:56:51"
-  },
-  {
-    "mode": "full",
-    "phase": 1,
-    "label": "KAN from scratch + hand-checks",
-    "seconds": 3373,
-    "ok": true,
-    "machine": "Windows AMD64",
-    "when": "2026-11-01",
-    "note": "parts run separately: hand-check 2 2369 s + ablation 350 s (2026-11-01) + hand-check 1 654 s (sum of its 6 measured training times, 2026-10-30); spline/unit tests take seconds"
-  },
-  {
-    "mode": "full",
-    "phase": 2,
-    "label": "scaling reproduction",
-    "seconds": 21280.9,
-    "ok": true,
-    "machine": "Windows AMD64",
-    "when": "2026-11-01",
-    "note": "two sittings after a memory stop: 4819 s for the first 17 runs + 16461.9 s for the other 383"
-  },
-  {
-    "mode": "full",
-    "phase": 3,
-    "label": "matched comparison + Adam stress",
-    "seconds": 7436.3,
-    "ok": true,
-    "machine": "Windows AMD64",
-    "when": "2026-11-01 19:40:46"
-  },
-  {
-    "mode": "full",
-    "phase": 4,
-    "label": "catastrophic forgetting",
-    "seconds": 1630.8,
-    "ok": true,
-    "machine": "Windows AMD64",
-    "when": "2026-11-01",
-    "note": "1548.6 s for 35 runs + 82.2 s for the 5 'scales frozen' diagnostic runs"
-  },
-  {
-    "mode": "full",
-    "phase": 6,
-    "label": "official pykan failure-rate check",
-    "seconds": 3504.7,
-    "ok": true,
-    "machine": "Windows AMD64",
-    "when": "2026-11-23 21:37:58"
-  },
-  {
-    "mode": "quick",
-    "phase": 0,
-    "label": "setup / feasibility",
-    "seconds": 26.9,
-    "ok": true,
-    "machine": "Windows AMD64",
-    "when": "2026-11-01 20:12:09"
-  },
-  {
-    "mode": "quick",
-    "phase": 1,
-    "label": "KAN from scratch + hand-checks",
-    "seconds": 86.1,
-    "ok": true,
-    "machine": "Windows AMD64",
-    "when": "2026-11-01 20:13:35"
-  },
-  {
-    "mode": "quick",
-    "phase": 2,
-    "label": "scaling reproduction",
-    "seconds": 137.2,
-    "ok": true,
-    "machine": "Windows AMD64",
-    "when": "2026-11-23 16:10:22"
-  },
-  {
-    "mode": "quick",
-    "phase": 3,
-    "label": "matched comparison + Adam stress",
-    "seconds": 92.0,
-    "ok": true,
-    "machine": "Windows AMD64",
-    "when": "2026-11-23 16:11:56"
-  },
-  {
-    "mode": "quick",
-    "phase": 4,
-    "label": "catastrophic forgetting",
-    "seconds": 28.1,
-    "ok": true,
-    "machine": "Windows AMD64",
-    "when": "2026-11-01 20:15:47"
-  }
+ {
+  "mode": "full",
+  "phase": 0,
+  "label": "setup / feasibility",
+  "seconds": 30.9,
+  "ok": true,
+  "machine": "Windows AMD64",
+  "when": "2026-10-05 17:56:51"
+ },
+ {
+  "mode": "full",
+  "phase": 1,
+  "label": "KAN from scratch + hand-checks",
+  "seconds": 3373,
+  "ok": true,
+  "machine": "Windows AMD64",
+  "when": "2026-11-01",
+  "note": "parts run separately: hand-check 2 2369 s + ablation 350 s (2026-11-01) + hand-check 1 654 s (sum of its 6 measured training times, 2026-10-30); spline/unit tests take seconds"
+ },
+ {
+  "mode": "full",
+  "phase": 2,
+  "label": "scaling reproduction",
+  "seconds": 7398.6,
+  "ok": true,
+  "machine": "Windows AMD64",
+  "when": "2026-11-26 19:00:08",
+  "note": "resumed run on 2026-11-26: only the 8 remaining four_var boundary-fix KAN runs (~2.1 h). A from-scratch phase 2 takes ~6 h (5.9 h measured on 2026-11-01, before the boundary fix)."
+ },
+ {
+  "mode": "full",
+  "phase": 3,
+  "label": "matched comparison + Adam stress",
+  "seconds": 15884.1,
+  "ok": true,
+  "machine": "Windows AMD64",
+  "when": "2026-11-26 23:24:54",
+  "note": "resumed run on 2026-11-26: the 280 Adam runs (3 lrs, ~4.4 h). A from-scratch phase 3 (420 runs) takes ~5.5 h: 2.1 h measured on 2026-11-01 for 200 runs, minus ~1.1 h of Adam KAN runs that were redone, plus 4.4 h."
+ },
+ {
+  "mode": "full",
+  "phase": 4,
+  "label": "catastrophic forgetting",
+  "seconds": 1630.8,
+  "ok": true,
+  "machine": "Windows AMD64",
+  "when": "2026-11-01",
+  "note": "1548.6 s for 35 runs + 82.2 s for the 5 'scales frozen' diagnostic runs"
+ },
+ {
+  "mode": "full",
+  "phase": 6,
+  "label": "official pykan failure-rate check",
+  "seconds": 3504.7,
+  "ok": true,
+  "machine": "Windows AMD64",
+  "when": "2026-11-23 21:37:58"
+ },
+ {
+  "mode": "full",
+  "phase": 7,
+  "label": "pykan with a uniform grid (product)",
+  "seconds": 1520.0,
+  "ok": true,
+  "machine": "Windows AMD64",
+  "when": "2026-11-26 23:52:22"
+ },
+ {
+  "mode": "quick",
+  "phase": 0,
+  "label": "setup / feasibility",
+  "seconds": 26.9,
+  "ok": true,
+  "machine": "Windows AMD64",
+  "when": "2026-11-01 20:12:09"
+ },
+ {
+  "mode": "quick",
+  "phase": 1,
+  "label": "KAN from scratch + hand-checks",
+  "seconds": 86.1,
+  "ok": true,
+  "machine": "Windows AMD64",
+  "when": "2026-11-01 20:13:35"
+ },
+ {
+  "mode": "quick",
+  "phase": 2,
+  "label": "scaling reproduction",
+  "seconds": 137.2,
+  "ok": true,
+  "machine": "Windows AMD64",
+  "when": "2026-11-23 16:10:22"
+ },
+ {
+  "mode": "quick",
+  "phase": 3,
+  "label": "matched comparison + Adam stress",
+  "seconds": 92.0,
+  "ok": true,
+  "machine": "Windows AMD64",
+  "when": "2026-11-23 16:11:56"
+ },
+ {
+  "mode": "quick",
+  "phase": 4,
+  "label": "catastrophic forgetting",
+  "seconds": 28.1,
+  "ok": true,
+  "machine": "Windows AMD64",
+  "when": "2026-11-01 20:15:47"
+ }
 ]

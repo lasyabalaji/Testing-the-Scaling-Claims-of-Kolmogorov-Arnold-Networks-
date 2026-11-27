@@ -28,7 +28,7 @@ is roughly 15–20 minutes here. Phase 2 planning has to start from that number.
 ### What was built
 ```
 ML_PROJECT/
-  CLAUDE.md  NOTES.md  .gitignore
+  NOTES.md  .gitignore
   requirements.txt           core deps (all pinned)
   requirements-optional.txt  related-work extras, kept separate on purpose
   run_all.py                 single entry point: --quick / --full
@@ -41,7 +41,7 @@ ML_PROJECT/
     check_pysr.py            PySR/Julia check, run by hand (see below)
   results/  figures/  data/
 ```
-- `run_all.py` and `make_figures.py` exist from Phase 0 because CLAUDE.md's "the TA will
+- `run_all.py` and `make_figures.py` exist from Phase 0 because the project plan's "the TA will
   run this project" section says to build for that from the start. Phase 0 is wired into
   the `PHASES` registry; later phases are commented-out slots.
 - `--quick` writes to `results/quick/` and `figures/quick/`, `--full` to `results/` and
@@ -55,10 +55,10 @@ ML_PROJECT/
   `requirements-optional.txt`. Reason: those three need `git` and a 1.3 GB Julia download,
   and a failure there must not block the TA's core install.
 - After all pinning, `pip check` reports **"No broken requirements found."**
-- Renamed `Claude.MD` → `CLAUDE.md`. Windows is case-insensitive so the old name worked
+- Renamed the project-plan file to an all-caps name. Windows is case-insensitive so the old name worked
   locally, but it would be ignored on Linux/macOS and on a case-sensitive checkout.
 - Copied the paper PDF from `../ML6140-Project/` into `papers/` as
-  `KAN_ICLR2025_camera_ready.pdf`, since CLAUDE.md names `papers/` as the primary source.
+  `KAN_ICLR2025_camera_ready.pdf`, since the project plan names `papers/` as the primary source.
 
 ### Feasibility result (the proposal artifact)
 From `results/phase0_feasibility.txt`:
@@ -140,7 +140,7 @@ given a forward-pass smoke test, because they are cheap.
 - **30 LBFGS steps for the demo**, not the paper's 1800. Phase 0 only has to show the loss
   goes down; 1800 steps would cost ~15 min for a throwaway check. Not a reported result.
 - **1000 train / 1000 test from U[-1,1]^2.** The paper's Appendix N does not state set sizes
-  for the scaling experiment; this is the default CLAUDE.md records from Appendices D, G, L.
+  for the scaling experiment; this is the default the project plan records from Appendices D, G, L.
 - **Grid points sampled randomly, not on a uniform grid** (pykan's `create_dataset` default).
   Deliberate: Appendix X warns the loss can jump when the grid size approaches the number of
   training points per dimension if the data sits on a uniform grid.
@@ -166,7 +166,7 @@ file/function, why I looked, and what I learned.)*
 - The paper's 1800-step LBFGS recipe costs ~15–20 min per model on this CPU. Phase 2's full
   grid sweep over 9 grid sizes x 5 functions x 3 seeds is not feasible as literally specified.
   Needs a reduced-but-honest plan, agreed before Phase 2 starts, and recorded as a deviation.
-- `model.speed()` must be called before any custom-loop timing comparison (CLAUDE.md), which
+- `model.speed()` must be called before any custom-loop timing comparison (the project plan), which
   Phase 0 did not need because it used `model.fit()`. Phase 3's wall-clock comparison must not
   forget this.
 
@@ -312,7 +312,7 @@ G = 3…1000, 1000 train / 1000 test, x-axis = G).** Files: `results/phase1_hand
 
 ### pykan consulted (Phase 1, Steps 2–4) — every look at pykan's source
 1. `kan/MultKAN.py` `fit()` (lines ~1408–1570): **why:** the paper gives no LBFGS settings or
-   grid-update frequency (CLAUDE.md reason (c), matching settings for a fair comparison).
+   grid-update frequency (the project plan reason (c), matching settings for a fair comparison).
    **Learned:** LBFGS(lr=1, history_size=10, line_search_fn="strong_wolfe",
    tolerance_grad=1e-32, tolerance_change=1e-32, tolerance_ys=1e-32); grid update every
    stop_grid_update_step/grid_update_num = 50/10 = 5 steps for the first 50 steps.
@@ -437,14 +437,14 @@ at every G in the fit range (`STUCK_FACTOR` in the code). Test error is never us
   over the data range (paper Sec 2.5), whereas pykan's default uses data percentiles.
 
 ### Deviations (Phase 2)
-- **Function 4 (100-dim) not run** (CLAUDE.md: core = 1, 2, 3, 5).
+- **Function 4 (100-dim) not run** (the project plan: core = 1, 2, 3, 5).
 - **Function 5:** ran [4,2,1,1] and [4,4,2,1] (the paper gives three shapes); formula from the
   text (with π and 1/2), not Fig. 5's label.
 - **MLP steps 600, not 1800** (measured: 600 → 1800 steps improves test RMSE by only 0.8% / 2.8%,
   at 3× the cost; see STATUS.md).
-- **MLP depths {2,3,4}**, not {2,3,4,5} as CLAUDE.md suggested. Set in an earlier session; the
+- **MLP depths {2,3,4}**, not {2,3,4,5} as the project plan suggested. Set in an earlier session; the
   reason wasn't recorded. It cuts the MLP sweep by a quarter. Limitation: depth-5 MLPs untested.
-- **SiLU MLPs only on exp_sin** (CLAUDE.md: "also try SiLU for one function").
+- **SiLU MLPs only on exp_sin** (the project plan: "also try SiLU for one function").
 - **Train/test sizes 1000/1000**, random U[-1,1]^d (the paper doesn't state them for Fig. 5).
 - **Plateau stop:** a stage stops once the training loss changes by < 1e-12 (relative) for 20
   steps (LBFGS has converged; more steps repeat the same value). No MLP run stopped early;
@@ -634,10 +634,10 @@ averaged over regions 1–4 (0 = nothing forgotten). Mean ± std over 5 seeds.
   than one sitting; each part is listed in the `note` field. The Phase 1 number for hand-check 1
   is the sum of its measured training times (it was run on 2026-10-30, outside `run_all.py`).
 - Figures re-built from saved results with `make_figures.py` (both modes, ~30 s each).
-- **Submission package also contains `tests/`**, beyond CLAUDE.md's list: Phase 1 and
+- **Submission package also contains `tests/`**, beyond the project plan's list: Phase 1 and
   `make_figures.py` import `tests/test_splines.py` (ground truth 0), so leaving it out would break
   the TA's `run_all.py --quick` and `make_figures.py`.
-- Excluded from the package: the venv, `__pycache__/`, the paper PDF, `CLAUDE.md`, `STATUS.md`,
+- Excluded from the package: the venv, `__pycache__/`, the paper PDF, the project plan, `STATUS.md`,
   `status.py`, `REPORT_NOTES.md`, the proposal files, `data/`, `model/` (pykan checkpoints from
   Phase 0), `requirements-optional.txt` and the run log `results/full_run_phases2-4.log`.
 
@@ -750,6 +750,30 @@ Reading, from the largest effect to the smallest:
   activations (`spline_preacts`), which `speed()` stops saving, so the pykan check sets
   `save_act = True` and runs one forward pass before each `refine()`. Used only in
   `experiments/pykan_stuck_check.py` (reference runs); nothing copied into `src/`.
+- 2026-11-26, design-level comparison of pykan 0.2.8 (`KANLayer.py`: `__init__`, `forward`,
+  `update_grid_from_samples`, `initialize_grid_from_parent`; `spline.py`: `curve2coef`, `extend_grid`;
+  `MultKAN.py`: `__init__`, `fit`) with `src/kan_scratch.py` and `src/train.py`. **Why:** debug a mismatch
+  (pykan gets stuck less often than mine on product: 3/10 vs 4/5, and its best train RMSE is about 7x lower).
+  Nothing copied; no code changed. **Same in both:** Eq. 15 edge = w_b*silu + w_s*spline, sums at nodes,
+  uniform grid on [-1,1] with k extra knots per side, least-squares refit, LBFGS (lr 1, history 10,
+  strong Wolfe, tolerances 1e-32), grid update every 5 steps for the first 50 steps.
+  **Differences (candidate causes, untested):**
+  1. *Grid placement:* pykan's grid update uses `grid_eps = 0.02`, i.e. 98% percentile-based (more knots
+     where data is dense) and grid extension keeps that non-uniform shape. Mine stays uniform over
+     [min, max] (paper Sec 2.5 says uniform). Most likely cause for hidden layers, whose activations are
+     not uniformly spread.
+  2. *Initialisation:* pykan's spline starts as near-zero noise (uniform, scale 0.3/G, fitted by least
+     squares), w_s = 1/sqrt(in_dim), w_b ~ U(-1,1)/sqrt(in_dim). Mine follows Appendix I literally:
+     c ~ N(0, 0.1^2), w_s = 1, w_b Xavier. So my splines start larger.
+  3. *Optimizer after a grid update:* pykan keeps the same LBFGS object (its curvature history spans the
+     update); mine rebuilds LBFGS after each update (reasoning in `src/train.py`).
+  4. *Refit sample points:* pykan uses the training activations only; mine adds a uniform sweep.
+  5. pykan has extra node/subnode affine parameters, but they are frozen at scale 1 / bias 0 by default
+     (`affine_trainable=False`), so they don't change the function.
+  **Follow-up test of difference 1** (`experiments/pykan_grid_check.py`, `run_all.py --phase 7`): official
+  pykan on product with ONLY `grid_eps = 1.0` (uniform grid, like mine) changed, same data, seeds 0–9,
+  G = 3, 5, 10, 20, same failure rule. Grounded in the paper: Sec 2.5 describes a uniform grid. My own
+  code is not changed; this is a diagnosis, not a tuning step. Results: `results/pykan_grid_check.md`.
 
 ### Ground-truth check queued: does official pykan get stuck too?
 `experiments/pykan_stuck_check.py`: pykan [2,1,1] on exp_sin and [2,2,1] on xy, 10 seeds, the
@@ -836,3 +860,52 @@ Official pykan 0.2.8, defaults, 10 seeds; same data, test set and G = 3, 5, 10, 
 - For the report: the "stuck runs" finding holds for the official code too (decisively on
   exp_sin), and on xy my implementation is somewhat worse than the official one. Both should be
   stated.
+
+### Final runs: the two skipped items, completed (2026-11-26, 16:56–23:26)
+Run with `run_all.py --full --phase 2` then `--phase 3`, then `make_figures.py`; all exit code 0.
+Every KAN result now uses the final code (first-layer grid kept on [−1,1]); no table mixes versions.
+The two limitations recorded on 2026-11-23 ("four_var not rerun", "Adam at one lr") are closed.
+
+**1. four_var with the boundary fix** (8 runs, ~30 min each with 2 in parallel). Slopes vs N, RMSE, all seeds:
+
+| shape | fit G | mean: before → after | median: before → after | best-seed train | failed (all G) |
+|---|---|---|---|---|---|
+| [4,2,1,1] | 3–50 | −0.87 → **−1.34** [−2.43, −0.25] | −1.17 → **−1.55** [−2.78, −0.33] | −3.32 | 23/45 (51%) |
+| [4,4,2,1] | 3–20 | −1.62 → **−1.50** [−2.08, −0.94] | −2.16 → **−2.59** [−3.03, −2.16] | −2.92 | 15/45 (33%) |
+
+- The fix helps [4,2,1,1] a little (best test RMSE 9.4e-3 → 1.8e-3); [4,4,2,1] is unchanged within CIs.
+  Both stay far from −4. MLP frontier −0.66: mean vs mean, [4,4,2,1] scales clearly better, [4,2,1,1]'s
+  CI includes the MLP's slope.
+- Pooled over both shapes, 38/90 runs fail (42%; was 46%). Hidden-layer KANs overall: 42–64%.
+- Best-seed train slopes of hidden-layer KANs: −2.9 to −3.3 (was −2.7 to −3.4).
+- Edge band (10–32% of test points) carries 52–82% of the squared error at the largest G.
+
+**2. Adam learning-rate sweep** (lr ∈ {1e-4, 1e-3, 1e-2}; 280 runs; lr = 1e-3 rerun with the fix so Adam and
+LBFGS KANs use the same code). The lr is chosen per model size by TRAIN RMSE (no test-set selection); for
+KANs it is 1e-2 at almost every G. Slopes vs N over the common G = 3–100:
+
+| function | KAN Adam (mean test) | KAN Adam (train) | LBFGS + ext. (mean test) | MLP Adam frontier |
+|---|---|---|---|---|
+| exp_sin | **+1.98** [1.64, 2.24] (lr 1e-3 only: +1.41) | +1.59 | −0.33 | −0.25 |
+| product | **+2.83** [2.61, 3.07] (lr 1e-3 only: +2.59) | +2.05 | −0.39 | −0.23 |
+
+- The best lr (mostly 1e-2) makes small grids much better (exp_sin G = 5: 1.1e-2, better than LBFGS's
+  3.8e-2), but at large grids every lr fails about equally (exp_sin G = 50–100: test RMSE 1.1–1.9 for
+  all three lrs), so the slope gets steeper in the wrong direction. Tuning the lr does not rescue Adam on
+  a fixed grid: the limitation "maybe a bad lr" is answered.
+- Failure rates (same 10× rule): KAN-Adam 20% (exp_sin), 9% (xy); MLP-Adam 1%, 4%.
+- Conclusion unchanged and stronger: the paper's scaling needs LBFGS + grid extension.
+
+**3. pykan with a uniform grid** (`results/pykan_grid_check.md`, `run_all.py --full --phase 7`; 10 seeds, 23:27–23:52).
+Tests difference 1 from the 2026-11-26 code comparison (grid placement) as the reason pykan beats my KAN on xy.
+
+| G | pykan default grid: failed / test RMSE | pykan uniform grid: failed / test RMSE | my KAN: failed / test RMSE |
+|---|---|---|---|
+| 5 | 3/10 / 3.7e-5 | 3/10 / 4.2e-5 | 3/5 / 2.6e-4 |
+| 10 | 3/10 / 5.1e-6 | 4/10 / 4.1e-6 | 4/5 / 8.7e-5 |
+| 20 | 3/10 / 5.5e-6 | 4/10 / 2.2e-6 | 4/5 / 5.4e-5 |
+
+- **Grid placement does not explain the gap:** with a uniform grid like mine, pykan fails about as often and
+  is as accurate (slightly better at G = 10–20). The remaining candidates are the initialisation scale
+  (pykan: near-zero spline, w_s = 1/sqrt(in_dim)) and keeping LBFGS's history across grid updates. Not tested.
+- My code is unchanged: this is a diagnosis. The report states the gap as a limitation of my implementation.

@@ -73,27 +73,27 @@ Common range = G values inside Phase 2's LBFGS regime that were also run with Ad
 
 | function | common G | Adam test (mean) | LBFGS+ext test (mean) | Adam test (median) | LBFGS+ext test (median) | Adam train | LBFGS+ext train | Adam's own regime (rule) | Adam slope in own regime | MLP Adam frontier |
 |---|---|---|---|---|---|---|---|---|---|---|
-| exp_sin | [3, 5, 10, 20, 50, 100] | 1.41 [0.97, 1.77] | -0.33 [-0.84, 0.25] | 1.57 [1.21, 1.90] | -2.09 [-3.32, -0.86] | 1.06 [0.62, 1.44] | -2.02 [-3.07, -0.96] | [3, 5] | n/a | -0.36 [-0.41, -0.31] |
-| product | [3, 5, 10, 20, 50, 100] | 2.59 [2.41, 2.78] | -0.39 [-0.82, 0.14] | 2.53 [2.38, 2.69] | -1.24 [-2.29, -0.42] | 1.81 [1.65, 1.97] | -1.38 [-2.35, -0.63] | [3, 5] | n/a | -0.21 [-0.26, -0.15] |
+| exp_sin | [3, 5, 10, 20, 50, 100] | 1.98 [1.64, 2.24] | -0.33 [-0.84, 0.25] | 1.98 [1.76, 2.18] | -2.09 [-3.32, -0.86] | 1.59 [1.26, 1.84] | -2.02 [-3.07, -0.96] | [3, 5] | n/a | -0.25 [-0.30, -0.21] |
+| product | [3, 5, 10, 20, 50, 100] | 2.83 [2.61, 3.07] | -0.39 [-0.82, 0.14] | 2.80 [2.55, 3.06] | -1.24 [-2.29, -0.42] | 2.05 [1.84, 2.30] | -1.38 [-2.35, -0.63] | [3] | n/a | -0.23 [-0.26, -0.19] |
 
-- exp_sin: Adam lr chosen for KAN (by G): {3: 0.001, 5: 0.001, 10: 0.001, 20: 0.001, 50: 0.001, 100: 0.001}; for MLP (by width): {5: 0.001, 10: 0.001, 20: 0.001, 50: 0.001, 100: 0.001}
-- product: Adam lr chosen for KAN (by G): {3: 0.001, 5: 0.001, 10: 0.001, 20: 0.001, 50: 0.001, 100: 0.001}; for MLP (by width): {5: 0.001, 10: 0.001, 20: 0.001, 50: 0.001, 100: 0.001}
+- exp_sin: Adam lr chosen for KAN (by G): {3: 0.01, 5: 0.01, 10: 0.01, 20: 0.01, 50: 0.01, 100: 0.01}; for MLP (by width): {5: 0.01, 10: 0.01, 20: 0.01, 50: 0.001, 100: 0.001}
+- product: Adam lr chosen for KAN (by G): {3: 0.01, 5: 0.001, 10: 0.01, 20: 0.01, 50: 0.01, 100: 0.01}; for MLP (by width): {5: 0.001, 10: 0.001, 20: 0.001, 50: 0.001, 100: 0.0001}
 
-KAN runs: Phase 2 = MIXED: first-layer grid kept on [-1,1] (boundary fix) for bessel [1, 1], exp_sin [2, 1, 1], product [2, 2, 1]; checkpoint grid (before fix) for four_var [4, 2, 1, 1], four_var [4, 4, 2, 1]; Adam = grid follows training-data range (checkpoint version, before boundary fix).
+KAN runs: Phase 2 = first-layer grid kept on [-1,1] (post-checkpoint boundary fix); Adam = first-layer grid kept on [-1,1] (post-checkpoint boundary fix).
 
 Per grid size (geo-mean over 5 seeds; Adam: each G trained from scratch, 10000 steps; LBFGS+ext: Phase 2 run at that G):
 
 | function | G | N | Adam train | Adam test | LBFGS+ext train | LBFGS+ext test |
 |---|---|---|---|---|---|---|
-| exp_sin | 3 | 24 | 9.00e-02 | 9.18e-02 | 6.69e-02 | 6.82e-02 |
-| exp_sin | 5 | 30 | 4.29e-02 | 5.10e-02 | 3.77e-02 | 3.84e-02 |
-| exp_sin | 10 | 45 | 8.98e-02 | 1.03e-01 | 5.87e-03 | 6.97e-03 |
-| exp_sin | 20 | 75 | 1.58e-01 | 2.20e-01 | 1.50e-03 | 3.61e-03 |
-| exp_sin | 50 | 165 | 6.48e-01 | 1.13e+00 | 6.88e-04 | 7.62e-03 |
-| exp_sin | 100 | 315 | 6.72e-01 | 1.89e+00 | 3.78e-04 | 3.13e-02 |
-| product | 3 | 48 | 2.04e-03 | 2.04e-03 | 6.07e-04 | 6.18e-04 |
-| product | 5 | 60 | 7.17e-04 | 7.41e-04 | 2.57e-04 | 2.62e-04 |
-| product | 10 | 90 | 2.08e-03 | 2.17e-03 | 8.21e-05 | 8.72e-05 |
-| product | 20 | 150 | 5.41e-02 | 8.40e-02 | 4.31e-05 | 5.37e-05 |
-| product | 50 | 330 | 7.83e-02 | 2.51e-01 | 2.19e-05 | 7.72e-05 |
-| product | 100 | 630 | 5.72e-02 | 4.33e-01 | 1.37e-05 | 1.96e-04 |
+| exp_sin | 3 | 24 | 3.69e-02 | 3.83e-02 | 6.69e-02 | 6.82e-02 |
+| exp_sin | 5 | 30 | 9.73e-03 | 1.10e-02 | 3.77e-02 | 3.84e-02 |
+| exp_sin | 10 | 45 | 2.03e-02 | 3.05e-02 | 5.87e-03 | 6.97e-03 |
+| exp_sin | 20 | 75 | 1.06e-01 | 2.15e-01 | 1.50e-03 | 3.61e-03 |
+| exp_sin | 50 | 165 | 5.99e-01 | 1.23e+00 | 6.88e-04 | 7.62e-03 |
+| exp_sin | 100 | 315 | 6.23e-01 | 1.92e+00 | 3.78e-04 | 3.13e-02 |
+| product | 3 | 48 | 7.77e-04 | 7.75e-04 | 6.07e-04 | 6.18e-04 |
+| product | 5 | 60 | 8.43e-04 | 8.68e-04 | 2.57e-04 | 2.62e-04 |
+| product | 10 | 90 | 5.00e-04 | 6.71e-04 | 8.21e-05 | 8.72e-05 |
+| product | 20 | 150 | 4.23e-02 | 6.98e-02 | 4.31e-05 | 5.37e-05 |
+| product | 50 | 330 | 6.68e-02 | 2.36e-01 | 2.19e-05 | 7.72e-05 |
+| product | 100 | 630 | 5.16e-02 | 3.85e-01 | 1.37e-05 | 1.96e-04 |

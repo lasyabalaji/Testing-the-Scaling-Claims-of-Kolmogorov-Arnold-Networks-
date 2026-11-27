@@ -2,7 +2,7 @@
 Phase 1, Step 1 - validate the B-spline building block BEFORE any network is trained.
 (Instructor feedback item 3.)
 
-Four checks, (a)-(d) as listed in CLAUDE.md:
+Four checks, (a)-(d) as listed in the project plan:
   (a) partition of unity      - the basis functions sum to 1 everywhere inside the grid
   (b) polynomial reproduction - every polynomial of degree <= k is represented exactly
   (c) convergence rate        - least-squares fits of smooth 1D functions have sup-norm

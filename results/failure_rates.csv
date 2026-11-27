@@ -17,24 +17,24 @@ KAN LBFGS + grid ext. (Phase 2),exp_sin,"[2, 1, 1]",100,315,5,3,1 3 4,52640.4068
 KAN LBFGS + grid ext. (Phase 2),exp_sin,"[2, 1, 1]",200,615,5,3,1 3 4,56822.08766474399
 KAN LBFGS + grid ext. (Phase 2),exp_sin,"[2, 1, 1]",500,1515,5,3,1 3 4,68565.3734344176
 KAN LBFGS + grid ext. (Phase 2),exp_sin,"[2, 1, 1]",1000,3015,5,3,1 3 4,85706.28254437799
-KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 2, 1, 1]",3,88,5,3,0 1 3,63.830442693868676
-KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 2, 1, 1]",5,110,5,3,0 1 3,152.55845275484145
-KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 2, 1, 1]",10,165,5,3,0 1 3,1175.8934419443206
-KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 2, 1, 1]",20,275,5,3,0 1 3,6027.7814828931205
-KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 2, 1, 1]",50,605,5,3,0 1 3,14393.615693649312
-KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 2, 1, 1]",100,1155,5,3,0 1 3,14222.71639103774
-KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 2, 1, 1]",200,2255,5,4,0 1 3 4,144305.91084322002
-KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 2, 1, 1]",500,5555,5,4,0 1 3 4,281477.500788617
-KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 2, 1, 1]",1000,11055,5,3,0 1 3,281385.3444785633
-KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 4, 2, 1]",3,208,5,1,4,47.74369344504815
-KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 4, 2, 1]",5,260,5,1,4,124.75927985439556
-KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 4, 2, 1]",10,390,5,1,4,322.3954478871623
-KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 4, 2, 1]",20,650,5,1,4,378.9967073970628
-KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 4, 2, 1]",50,1430,5,0,,4.440653038681567
-KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 4, 2, 1]",100,2730,5,1,4,19.07427606606345
-KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 4, 2, 1]",200,5330,5,3,2 3 4,438.02824703752765
-KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 4, 2, 1]",500,13130,5,2,2 4,11386.558650495052
-KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 4, 2, 1]",1000,26130,5,2,2 4,10543.741221495831
+KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 2, 1, 1]",3,88,5,2,0 3,80.7182933627202
+KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 2, 1, 1]",5,110,5,2,0 3,281.10887767209215
+KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 2, 1, 1]",10,165,5,2,0 3,1483.7000992937587
+KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 2, 1, 1]",20,275,5,2,0 3,7778.319786858081
+KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 2, 1, 1]",50,605,5,2,0 3,20477.37084120199
+KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 2, 1, 1]",100,1155,5,4,0 1 3 4,52252.136115796275
+KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 2, 1, 1]",200,2255,5,4,0 1 3 4,510415.2604381987
+KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 2, 1, 1]",500,5555,5,3,0 3 4,1863884.0489738435
+KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 2, 1, 1]",1000,11055,5,2,0 3,2866749.2629750627
+KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 4, 2, 1]",3,208,5,1,4,43.33780252060074
+KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 4, 2, 1]",5,260,5,1,4,36.19698389379059
+KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 4, 2, 1]",10,390,5,1,4,50.40744107767182
+KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 4, 2, 1]",20,650,5,1,4,40.65783955560919
+KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 4, 2, 1]",50,1430,5,0,,6.873764159996765
+KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 4, 2, 1]",100,2730,5,1,4,14.241486451438734
+KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 4, 2, 1]",200,5330,5,4,1 2 3 4,319.98608027966185
+KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 4, 2, 1]",500,13130,5,3,1 2 4,4384.04675289364
+KAN LBFGS + grid ext. (Phase 2),four_var,"[4, 4, 2, 1]",1000,26130,5,3,1 2 4,4426.199180984846
 KAN LBFGS + grid ext. (Phase 2),product,"[2, 2, 1]",3,48,5,0,,7.9626969897435345
 KAN LBFGS + grid ext. (Phase 2),product,"[2, 2, 1]",5,60,5,3,1 2 4,34.699375884931364
 KAN LBFGS + grid ext. (Phase 2),product,"[2, 2, 1]",10,90,5,4,1 2 3 4,222.97694806926881
@@ -137,25 +137,69 @@ MLP LBFGS (Phase 2 sweep),product,tanh D4 W50,,5301,5,0,,2.283524615597928
 "MLP LBFGS, matched N (Phase 3)",product,tanh D3 W6,5,67,5,0,,1.3240978677888908
 "MLP LBFGS, matched N (Phase 3)",product,tanh D3 W16,50,337,5,0,,1.746530231620322
 "MLP LBFGS, matched N (Phase 3)",product,tanh D3 W53,500,3075,5,0,,1.5405449163538125
-"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.001",10,45,5,3,1 2 4,211.2692734731158
-"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.001",100,315,5,0,,1.2656834425852268
-"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.001",20,75,5,4,0 1 2 4,365.5251112862948
-"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.001",3,24,5,1,2,34.87774795364077
-"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.001",5,30,5,2,2 3,73.93251290124823
-"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.001",50,165,5,0,,1.3558721478181637
-"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.001",10,90,5,1,0,178.05457473041977
-"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.001",100,630,5,0,,1.809298751310863
-"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.001",20,150,5,0,,7.838820243103791
-"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.001",3,48,5,0,,2.9787389577086283
-"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.001",5,60,5,0,,4.728278968483759
-"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.001",50,330,5,0,,1.441650320306728
+"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.0001",10,45,5,0,,3.4685452190861605
+"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.001",10,45,5,3,1 2 4,211.0815208094008
+"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.01",10,45,5,3,2 3 4,327.5184761449505
+"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.0001",100,315,5,0,,1.1027318324373885
+"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.001",100,315,5,0,,1.1305813409650396
+"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.01",100,315,5,0,,1.2104845904822497
+"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.0001",20,75,5,0,,1.4605491635264212
+"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.001",20,75,5,4,0 1 2 4,350.22384095120725
+"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.01",20,75,5,4,0 1 2 4,2091.0930046563744
+"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.0001",3,24,5,0,,2.2212698231435533
+"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.001",3,24,5,1,2,35.087574974417024
+"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.01",3,24,5,1,2,36.15309083629594
+"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.0001",5,30,5,0,,3.6382048066597243
+"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.001",5,30,5,2,2 3,73.52176777299653
+"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.01",5,30,5,0,,3.7292616097889755
+"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.0001",50,165,5,0,,1.109099740610994
+"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.001",50,165,5,0,,1.5093591120446805
+"KAN Adam, fixed G (Phase 3)",exp_sin,"[2, 1, 1] lr=0.01",50,165,5,0,,1.2331825592950836
+"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.0001",10,90,5,0,,1.6367079502401727
+"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.001",10,90,5,4,0 1 2 3,673.0236565260049
+"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.01",10,90,5,2,1 2,15.089708767096127
+"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.0001",100,630,5,0,,1.7154361863176095
+"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.001",100,630,5,0,,1.6389532322050369
+"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.01",100,630,5,0,,1.95486664575842
+"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.0001",20,150,5,0,,1.6090348611065703
+"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.001",20,150,5,0,,7.402582378672937
+"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.01",20,150,5,0,,9.476337853920755
+"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.0001",3,48,5,0,,1.809191772090695
+"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.001",3,48,5,0,,2.9748844533046204
+"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.01",3,48,5,0,,9.585342419040764
+"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.0001",5,60,5,1,4,38.1460465701952
+"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.001",5,60,5,0,,5.39622526250621
+"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.01",5,60,5,1,4,489.9011459636924
+"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.0001",50,330,5,0,,1.5325143774119598
+"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.001",50,330,5,0,,1.5313255709931053
+"KAN Adam, fixed G (Phase 3)",product,"[2, 2, 1] lr=0.01",50,330,5,0,,1.4044677488807313
+MLP Adam (Phase 3),exp_sin,tanh D3 W10 lr=0.0001,,151,5,0,,1.540164467406309
 MLP Adam (Phase 3),exp_sin,tanh D3 W10 lr=0.001,,151,5,0,,2.644930422737644
+MLP Adam (Phase 3),exp_sin,tanh D3 W10 lr=0.01,,151,5,0,,1.7506138626727075
+MLP Adam (Phase 3),exp_sin,tanh D3 W100 lr=0.0001,,10501,5,0,,1.3968113825110873
 MLP Adam (Phase 3),exp_sin,tanh D3 W100 lr=0.001,,10501,5,0,,1.100949326715219
+MLP Adam (Phase 3),exp_sin,tanh D3 W100 lr=0.01,,10501,5,0,,2.9619763082757977
+MLP Adam (Phase 3),exp_sin,tanh D3 W20 lr=0.0001,,501,5,0,,1.9953989430726629
 MLP Adam (Phase 3),exp_sin,tanh D3 W20 lr=0.001,,501,5,0,,1.6130433547689376
+MLP Adam (Phase 3),exp_sin,tanh D3 W20 lr=0.01,,501,5,0,,2.0042439439465194
+MLP Adam (Phase 3),exp_sin,tanh D3 W5 lr=0.0001,,51,5,0,,1.1216888764403883
 MLP Adam (Phase 3),exp_sin,tanh D3 W5 lr=0.001,,51,5,0,,2.106200567222592
+MLP Adam (Phase 3),exp_sin,tanh D3 W5 lr=0.01,,51,5,0,,2.5361681294713345
+MLP Adam (Phase 3),exp_sin,tanh D3 W50 lr=0.0001,,2751,5,0,,1.2547478163383177
 MLP Adam (Phase 3),exp_sin,tanh D3 W50 lr=0.001,,2751,5,0,,2.512805531376802
+MLP Adam (Phase 3),exp_sin,tanh D3 W50 lr=0.01,,2751,5,1,4,16.73662840691007
+MLP Adam (Phase 3),product,tanh D3 W10 lr=0.0001,,151,5,0,,3.7536425393343387
 MLP Adam (Phase 3),product,tanh D3 W10 lr=0.001,,151,5,0,,1.347082406363695
+MLP Adam (Phase 3),product,tanh D3 W10 lr=0.01,,151,5,1,3,15.263093963263744
+MLP Adam (Phase 3),product,tanh D3 W100 lr=0.0001,,10501,5,0,,1.2650398679868582
 MLP Adam (Phase 3),product,tanh D3 W100 lr=0.001,,10501,5,0,,2.1557053547336547
+MLP Adam (Phase 3),product,tanh D3 W100 lr=0.01,,10501,5,1,4,16.08931394095985
+MLP Adam (Phase 3),product,tanh D3 W20 lr=0.0001,,501,5,0,,2.2032553129068755
 MLP Adam (Phase 3),product,tanh D3 W20 lr=0.001,,501,5,0,,1.875581676686032
+MLP Adam (Phase 3),product,tanh D3 W20 lr=0.01,,501,5,0,,3.9191053148596287
+MLP Adam (Phase 3),product,tanh D3 W5 lr=0.0001,,51,5,0,,1.9575458445384142
 MLP Adam (Phase 3),product,tanh D3 W5 lr=0.001,,51,5,0,,1.4173469166280845
+MLP Adam (Phase 3),product,tanh D3 W5 lr=0.01,,51,5,0,,4.663683239310182
+MLP Adam (Phase 3),product,tanh D3 W50 lr=0.0001,,2751,5,0,,1.562193443719483
 MLP Adam (Phase 3),product,tanh D3 W50 lr=0.001,,2751,5,0,,4.1771394739986265
+MLP Adam (Phase 3),product,tanh D3 W50 lr=0.01,,2751,5,1,1,24.905720283131703

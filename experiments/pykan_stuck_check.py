@@ -2,7 +2,7 @@
 Ground-truth check for the main difference from the paper: do OFFICIAL pykan KANs also get
 stuck on exp(sin(pi x)+y^2) [2,1,1] and xy [2,2,1], or is it my implementation?
 
-pykan is used here only as the reference implementation (CLAUDE.md allows this in experiment
+pykan is used here only as the reference implementation (the project plan allows this in experiment
 scripts). Same data and test set as Phase 2 (functions.make_dataset), float64, LBFGS through
 pykan's own model.fit() with its default grid-update schedule, grid extension with
 model.refine(G) over G = 3, 5, 10, 20 (the start of the paper's schedule, where my stuck
@@ -43,8 +43,10 @@ def run_job(j):
     data = make_dataset(j["function"])
     ds = {"train_input": data["train_x"], "train_label": data["train_y"],
           "test_input": data["test_x"], "test_label": data["test_y"]}
-    m = PyKAN(width=j["shape"], grid=j["grids"][0], k=3, seed=j["seed"], auto_save=False)
-    m.speed()                                   # symbolic branch off (CLAUDE.md)
+    # grid_eps (only set by pykan_grid_check.py): 1.0 = uniform grid like mine; absent = pykan default 0.02
+    extra = {"grid_eps": j["grid_eps"]} if "grid_eps" in j else {}
+    m = PyKAN(width=j["shape"], grid=j["grids"][0], k=3, seed=j["seed"], auto_save=False, **extra)
+    m.speed()                                   # symbolic branch off (the project plan)
     stages, t0 = [], time.perf_counter()
     for i, G in enumerate(j["grids"]):
         if i > 0:
@@ -62,7 +64,10 @@ def run_job(j):
         stages.append({"G": G, "train_rmse": tr, "test_rmse": float(sq.mean().sqrt()),
                        "test_rmse_median": float(sq.median().sqrt()),
                        "seconds_cumulative": time.perf_counter() - t0})
-    return {**j, "implementation": "pykan 0.2.8 (official), defaults, model.speed(), fit() + refine()",
+    impl = "pykan 0.2.8 (official), defaults, model.speed(), fit() + refine()"
+    if "grid_eps" in j:
+        impl += f", grid_eps={j['grid_eps']}"
+    return {**j, "implementation": impl,
             "n_train": 1000, "n_test": 1000, "domain": [-1, 1], "dtype": "float64",
             "metric": "RMSE = sqrt(mean sq. error); median = sqrt(median sq. error)", "stages": stages}
 

@@ -1,0 +1,82 @@
+{
+ "what": "pykan with a uniform grid vs default pykan vs mine, product [2,2,1]",
+ "settings": {
+  "seeds": [
+   0
+  ],
+  "grids": [
+   3,
+   5
+  ],
+  "steps": 10,
+  "workers": 2,
+  "grid_eps": 1.0
+ },
+ "my_runs": "first-layer grid kept on [-1,1] (post-checkpoint boundary fix)",
+ "failure_rule": "train RMSE > 10.0x best seed at same G",
+ "results": {
+  "pykan, default grid (grid_eps=0.02)": {
+   "3": {
+    "failed": 0,
+    "runs": 1,
+    "train_rmse_min": 0.004011767373213803,
+    "train_rmse_max": 0.004011767373213803
+   },
+   "5": {
+    "failed": 0,
+    "runs": 1,
+    "train_rmse_min": 0.002480321398120968,
+    "train_rmse_max": 0.002480321398120968
+   }
+  },
+  "pykan, uniform grid (grid_eps=1.0)": {
+   "3": {
+    "failed": 0,
+    "runs": 1,
+    "train_rmse_min": 0.005248020723209578,
+    "train_rmse_max": 0.005248020723209578
+   },
+   "5": {
+    "failed": 0,
+    "runs": 1,
+    "train_rmse_min": 0.0029157317157119385,
+    "train_rmse_max": 0.0029157317157119385
+   }
+  },
+  "my KAN (uniform grid)": {
+   "3": {
+    "failed": 0,
+    "runs": 1,
+    "train_rmse_min": 0.0015794092399703137,
+    "train_rmse_max": 0.0015794092399703137
+   },
+   "5": {
+    "failed": 0,
+    "runs": 1,
+    "train_rmse_min": 0.00025173256024348134,
+    "train_rmse_max": 0.00025173256024348134
+   }
+  }
+ },
+ "uniform_per_seed": [
+  {
+   "seed": 0,
+   "stages": [
+    {
+     "G": 3,
+     "train_rmse": 0.005248020723209578,
+     "test_rmse": 0.005312769617356605,
+     "test_rmse_median": 0.00321668930119981,
+     "seconds_cumulative": 21.403227199974936
+    },
+    {
+     "G": 5,
+     "train_rmse": 0.0029157317157119385,
+     "test_rmse": 0.002873978744857811,
+     "test_rmse_median": 0.001586444995588042,
+     "seconds_cumulative": 37.954131499980576
+    }
+   ]
+  }
+ ]
+}

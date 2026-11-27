@@ -1,6 +1,6 @@
 # Failed fits and restart costs (no run is dropped)
 
-KAN runs used: MIXED: first-layer grid kept on [-1,1] (boundary fix) for bessel [1, 1], exp_sin [2, 1, 1], product [2, 2, 1]; checkpoint grid (before fix) for four_var [4, 2, 1, 1], four_var [4, 4, 2, 1]. Fixed setup: domain [-1,1]^d, 1000 train / 1000 test, seeds [0, 1, 2, 3, 4]. Metric: RMSE = sqrt(mean sq. error); x-axis N = parameter count.
+KAN runs used: first-layer grid kept on [-1,1] (post-checkpoint boundary fix). Fixed setup: domain [-1,1]^d, 1000 train / 1000 test, seeds [0, 1, 2, 3, 4]. Metric: RMSE = sqrt(mean sq. error); x-axis N = parameter count.
 
 Failure rule (fixed in advance, same for every model family): a run fails at a configuration if it diverged or its TRAIN RMSE > 10x the best seed's train RMSE at that configuration. Relative rule: it flags seeds stuck far above what the same model reached with another seed.
 
@@ -12,7 +12,7 @@ Best of R restarts = keep the lowest-TRAIN-RMSE run of R seeds. Expected value o
 |---|---|---|---|---|
 | KAN LBFGS + grid ext. (Phase 2) | bessel | 0 / 45 | 0% | 0 / 9 |
 | KAN LBFGS + grid ext. (Phase 2) | exp_sin | 23 / 45 | 51% | 9 / 9 |
-| KAN LBFGS + grid ext. (Phase 2) | four_var | 41 / 90 | 46% | 17 / 18 |
+| KAN LBFGS + grid ext. (Phase 2) | four_var | 38 / 90 | 42% | 17 / 18 |
 | KAN LBFGS + grid ext. (Phase 2) | product | 29 / 45 | 64% | 8 / 9 |
 | MLP LBFGS (Phase 2 sweep) | bessel | 2 / 75 | 3% | 2 / 15 |
 | MLP LBFGS (Phase 2 sweep) | exp_sin | 1 / 150 | 1% | 1 / 30 |
@@ -20,10 +20,10 @@ Best of R restarts = keep the lowest-TRAIN-RMSE run of R seeds. Expected value o
 | MLP LBFGS (Phase 2 sweep) | product | 0 / 75 | 0% | 0 / 15 |
 | MLP LBFGS, matched N (Phase 3) | exp_sin | 4 / 45 | 9% | 2 / 9 |
 | MLP LBFGS, matched N (Phase 3) | product | 0 / 45 | 0% | 0 / 9 |
-| KAN Adam, fixed G (Phase 3) | exp_sin | 10 / 30 | 33% | 4 / 6 |
-| KAN Adam, fixed G (Phase 3) | product | 1 / 30 | 3% | 1 / 6 |
-| MLP Adam (Phase 3) | exp_sin | 0 / 25 | 0% | 0 / 5 |
-| MLP Adam (Phase 3) | product | 0 / 25 | 0% | 0 / 5 |
+| KAN Adam, fixed G (Phase 3) | exp_sin | 18 / 90 | 20% | 7 / 18 |
+| KAN Adam, fixed G (Phase 3) | product | 8 / 90 | 9% | 4 / 18 |
+| MLP Adam (Phase 3) | exp_sin | 1 / 75 | 1% | 1 / 15 |
+| MLP Adam (Phase 3) | product | 3 / 75 | 4% | 3 / 15 |
 
 KAN failures per grid size (Phase 2, LBFGS + grid extension):
 
@@ -47,24 +47,24 @@ KAN failures per grid size (Phase 2, LBFGS + grid extension):
 | exp_sin | [2, 1, 1] | 200 | 615 | 3 / 5 | [1, 3, 4] | 56822.1 |
 | exp_sin | [2, 1, 1] | 500 | 1515 | 3 / 5 | [1, 3, 4] | 68565.4 |
 | exp_sin | [2, 1, 1] | 1000 | 3015 | 3 / 5 | [1, 3, 4] | 85706.3 |
-| four_var | [4, 2, 1, 1] | 3 | 88 | 3 / 5 | [0, 1, 3] | 63.8 |
-| four_var | [4, 2, 1, 1] | 5 | 110 | 3 / 5 | [0, 1, 3] | 152.6 |
-| four_var | [4, 2, 1, 1] | 10 | 165 | 3 / 5 | [0, 1, 3] | 1175.9 |
-| four_var | [4, 2, 1, 1] | 20 | 275 | 3 / 5 | [0, 1, 3] | 6027.8 |
-| four_var | [4, 2, 1, 1] | 50 | 605 | 3 / 5 | [0, 1, 3] | 14393.6 |
-| four_var | [4, 2, 1, 1] | 100 | 1155 | 3 / 5 | [0, 1, 3] | 14222.7 |
-| four_var | [4, 2, 1, 1] | 200 | 2255 | 4 / 5 | [0, 1, 3, 4] | 144305.9 |
-| four_var | [4, 2, 1, 1] | 500 | 5555 | 4 / 5 | [0, 1, 3, 4] | 281477.5 |
-| four_var | [4, 2, 1, 1] | 1000 | 11055 | 3 / 5 | [0, 1, 3] | 281385.3 |
-| four_var | [4, 4, 2, 1] | 3 | 208 | 1 / 5 | [4] | 47.7 |
-| four_var | [4, 4, 2, 1] | 5 | 260 | 1 / 5 | [4] | 124.8 |
-| four_var | [4, 4, 2, 1] | 10 | 390 | 1 / 5 | [4] | 322.4 |
-| four_var | [4, 4, 2, 1] | 20 | 650 | 1 / 5 | [4] | 379.0 |
-| four_var | [4, 4, 2, 1] | 50 | 1430 | 0 / 5 | [] | 4.4 |
-| four_var | [4, 4, 2, 1] | 100 | 2730 | 1 / 5 | [4] | 19.1 |
-| four_var | [4, 4, 2, 1] | 200 | 5330 | 3 / 5 | [2, 3, 4] | 438.0 |
-| four_var | [4, 4, 2, 1] | 500 | 13130 | 2 / 5 | [2, 4] | 11386.6 |
-| four_var | [4, 4, 2, 1] | 1000 | 26130 | 2 / 5 | [2, 4] | 10543.7 |
+| four_var | [4, 2, 1, 1] | 3 | 88 | 2 / 5 | [0, 3] | 80.7 |
+| four_var | [4, 2, 1, 1] | 5 | 110 | 2 / 5 | [0, 3] | 281.1 |
+| four_var | [4, 2, 1, 1] | 10 | 165 | 2 / 5 | [0, 3] | 1483.7 |
+| four_var | [4, 2, 1, 1] | 20 | 275 | 2 / 5 | [0, 3] | 7778.3 |
+| four_var | [4, 2, 1, 1] | 50 | 605 | 2 / 5 | [0, 3] | 20477.4 |
+| four_var | [4, 2, 1, 1] | 100 | 1155 | 4 / 5 | [0, 1, 3, 4] | 52252.1 |
+| four_var | [4, 2, 1, 1] | 200 | 2255 | 4 / 5 | [0, 1, 3, 4] | 510415.3 |
+| four_var | [4, 2, 1, 1] | 500 | 5555 | 3 / 5 | [0, 3, 4] | 1863884.0 |
+| four_var | [4, 2, 1, 1] | 1000 | 11055 | 2 / 5 | [0, 3] | 2866749.3 |
+| four_var | [4, 4, 2, 1] | 3 | 208 | 1 / 5 | [4] | 43.3 |
+| four_var | [4, 4, 2, 1] | 5 | 260 | 1 / 5 | [4] | 36.2 |
+| four_var | [4, 4, 2, 1] | 10 | 390 | 1 / 5 | [4] | 50.4 |
+| four_var | [4, 4, 2, 1] | 20 | 650 | 1 / 5 | [4] | 40.7 |
+| four_var | [4, 4, 2, 1] | 50 | 1430 | 0 / 5 | [] | 6.9 |
+| four_var | [4, 4, 2, 1] | 100 | 2730 | 1 / 5 | [4] | 14.2 |
+| four_var | [4, 4, 2, 1] | 200 | 5330 | 4 / 5 | [1, 2, 3, 4] | 320.0 |
+| four_var | [4, 4, 2, 1] | 500 | 13130 | 3 / 5 | [1, 2, 4] | 4384.0 |
+| four_var | [4, 4, 2, 1] | 1000 | 26130 | 3 / 5 | [1, 2, 4] | 4426.2 |
 | product | [2, 2, 1] | 3 | 48 | 0 / 5 | [] | 8.0 |
 | product | [2, 2, 1] | 5 | 60 | 3 / 5 | [1, 2, 4] | 34.7 |
 | product | [2, 2, 1] | 10 | 90 | 4 / 5 | [1, 2, 3, 4] | 223.0 |
@@ -194,5 +194,5 @@ Reference: 1D least-squares spline fits reach about -4 (Phase 1 unit tests), so 
 | bessel | [1, 1] | [20, 50, 100, 200, 500] | -4.27 [-4.30, -4.24] | -4.31 | -3.47 [-3.54, -3.39] | -4.41 [-4.44, -4.39] | -3.54 [-3.57, -3.39] | 0% | 23.0 | 74% (10%) |
 | exp_sin | [2, 1, 1] | [3, 5, 10, 20, 50, 100, 200] | -1.73 [-2.54, -0.92] | -2.94 | 0.17 [-0.13, 0.64] | -1.65 [-2.61, -0.69] | 0.62 [-0.19, 1.10] | 49% | 578.7 | 67% (18%) |
 | product | [2, 2, 1] | [3, 5, 10, 20, 50, 100] | -1.38 [-2.35, -0.63] | -3.13 | -0.39 [-0.82, 0.14] | -1.24 [-2.29, -0.42] | -0.86 [-0.97, -0.39] | 63% | 14.0 | 76% (18%) |
-| four_var | [4, 2, 1, 1] | [3, 5, 10, 20, 50] | -1.58 [-2.66, -0.59] | -3.38 | -0.87 [-2.03, 0.20] | -1.17 [-2.47, 0.08] | -2.29 [-2.79, 0.07] | 60% | 2.7 | 61% (32%) |
-| four_var | [4, 4, 2, 1] | [3, 5, 10, 20] | -2.30 [-2.73, -1.63] | -2.74 | -1.62 [-2.34, -0.65] | -2.16 [-2.86, -1.01] | -2.11 [-2.49, -1.37] | 20% | 2.7 | 65% (32%) |
+| four_var | [4, 2, 1, 1] | [3, 5, 10, 20, 50] | -1.87 [-2.86, -0.87] | -3.32 | -1.34 [-2.43, -0.25] | -1.55 [-2.78, -0.33] | -2.59 [-3.07, -1.08] | 40% | 2.3 | 52% (32%) |
+| four_var | [4, 4, 2, 1] | [3, 5, 10, 20] | -2.58 [-2.86, -2.31] | -2.92 | -1.50 [-2.08, -0.94] | -2.59 [-3.03, -2.16] | -1.99 [-2.55, -1.03] | 20% | 5.8 | 82% (32%) |

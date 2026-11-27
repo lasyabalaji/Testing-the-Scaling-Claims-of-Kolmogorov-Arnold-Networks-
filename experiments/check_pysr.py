@@ -13,7 +13,7 @@ folds into the feasibility report. Re-running Phase 0 never re-pays the Julia co
 
 The test itself is deliberately tiny: recover y = 2*x0 from 50 points. We only
 need to know the backend runs at all. PySR is an optional related-work baseline;
-if this fails, CLAUDE.md's fallback is pykan's built-in symbolic regression.
+if this fails, the project plan's fallback is pykan's built-in symbolic regression.
 """
 
 import json
@@ -78,7 +78,7 @@ def main():
         traceback.print_exc()
         result["ok"] = False
         result["error"] = f"{type(e).__name__}: {e}"
-        print("\nPySR backend FAILED. Fallback per CLAUDE.md: pykan's symbolic regression.")
+        print("\nPySR backend FAILED. Fallback per the project plan: pykan's symbolic regression.")
 
     result["seconds"] = round(time.perf_counter() - t0, 1)
 

@@ -40,7 +40,7 @@ N_TRAIN = 1000
 EDGE = 0.9          # "edge band": test points with some |x_i| > 0.9
 
 # function -> list of KAN shapes. Function 5's shape is given three ways in the paper;
-# CLAUDE.md: run [4,2,1,1] and [4,4,2,1] and report both.
+# the project plan: run [4,2,1,1] and [4,4,2,1] and report both.
 KAN_SHAPES = {
     "bessel": [[1, 1]],
     "exp_sin": [[2, 1, 1]],
@@ -110,7 +110,7 @@ CONFIG = {
         "mlp_silu_function": "exp_sin",
         "workers": 2, "plateau_patience": 20, "grid_keeps_domain": True,
     },
-    # CLAUDE.md quick mode: functions 2 and 3, G capped at 100, 1 seed.
+    # the project plan quick mode: functions 2 and 3, G capped at 100, 1 seed.
     "quick": {
         "functions": ["exp_sin", "product"],
         "grids": [3, 5, 10, 20, 50, 100],

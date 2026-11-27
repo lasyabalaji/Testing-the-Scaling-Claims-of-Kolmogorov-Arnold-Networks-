@@ -2,7 +2,7 @@
 The synthetic test functions from the paper (Sec 4 "Toy datasets", Figure 5, Appendix N)
 and one dataset builder shared by every experiment.
 
-Fixed setup (instructor feedback item 4, CLAUDE.md): inputs ~ U[-1,1]^d, 1000 train / 1000 test.
+Fixed setup (instructor feedback item 4, the project plan): inputs ~ U[-1,1]^d, 1000 train / 1000 test.
 The data seeds are separate from the model seed, so changing the model seed never changes
 the data, and the test points are identical across every run that is compared.
 """

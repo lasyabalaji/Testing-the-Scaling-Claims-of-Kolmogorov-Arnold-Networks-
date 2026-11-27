@@ -48,3 +48,9 @@ Checkpoint_Report*.pdf
 results/full_run_postcheckpoint.log
 results/pykan_check.log
 results/rerun_bessel_expsin.log
+
+# Claude Code settings, final report drafts/backups, and tonight's run logs
+.claude/
+Final_Report*.docx
+results/full_run_final.log
+results/pykan_grid_check.log

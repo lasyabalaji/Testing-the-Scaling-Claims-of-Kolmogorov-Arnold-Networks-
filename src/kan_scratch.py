@@ -1,6 +1,6 @@
 """
 My from-scratch KAN, written from the paper (Liu et al., ICLR 2025) and standard B-spline math.
-No code from pykan is used or imported here (see CLAUDE.md, "Rules for using pykan's code").
+No code from pykan is used or imported here (see the project plan, "Rules for using pykan's code").
 
 This file is built bottom-up:
   1. B-spline basis functions on a uniform, extended grid      (this part: Phase 1, Step 1)

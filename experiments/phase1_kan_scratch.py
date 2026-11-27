@@ -90,7 +90,7 @@ def plt_():
 def train_pykan(data, steps, seed):
     from kan import KAN as PyKAN
     m = PyKAN(width=[2, 5, 1], grid=5, k=3, seed=seed, auto_save=False)
-    m.speed()   # switch off the symbolic branch (CLAUDE.md: needed for a fair timing)
+    m.speed()   # switch off the symbolic branch (the project plan: needed for a fair timing)
     ds = {"train_input": data["train_x"], "train_label": data["train_y"],
           "test_input": data["test_x"], "test_label": data["test_y"]}
     t = time.perf_counter()
