@@ -909,3 +909,18 @@ Tests difference 1 from the 2026-11-26 code comparison (grid placement) as the r
   is as accurate (slightly better at G = 10–20). The remaining candidates are the initialisation scale
   (pykan: near-zero spline, w_s = 1/sqrt(in_dim)) and keeping LBFGS's history across grid updates. Not tested.
 - My code is unchanged: this is a diagnosis. The report states the gap as a limitation of my implementation.
+
+### pykan consulted (2026-11-27): does the official GitHub repo contain the Figure 5 / MLP experiments?
+- **Why:** to check whether the authors' MLP settings (depths, widths) for Fig. 5 are published, so depth-5
+  MLPs could be matched to them. Read only; nothing copied.
+- **What is there:** the `kan/` package (including a generic `MLP.py` class), `tutorials/`, `docs/` and
+  `hellokan.ipynb`. No scripts or results for Fig. 5, and no MLP sweep. The only scaling material is a
+  stale notebook copy, `docs/.ipynb_checkpoints/Example_8_scaling_-checkpoint.ipynb`: KAN [2,1,1] on
+  exp(sin πx + y²), ONE seed, G = 5…100 with grid extension, 50 LBFGS steps per grid, train sizes
+  100…3000; it says "roughly display N^-4 scaling", and its training-RMSE plot is shown first.
+- **Learned:** the MLP depths/widths for Fig. 5 are not available anywhere, so my sweep (depths 2–4) stays a
+  documented choice. The official scaling demo uses a single seed and no MLP baseline, which fits the
+  critique that Fig. 5 reflects best-case runs and that failure rates are not reported.
+- Same check for function 4 (100-dim): no file in the repo defines or runs it. `kan/experiment.py` only has a
+  generic prune/refine runner, and `kan/experiments/experiment1.ipynb` fits xy on [-10,10] (an unrelated
+  symbolic-activation demo). So function 4 has no official code or results to compare against.
