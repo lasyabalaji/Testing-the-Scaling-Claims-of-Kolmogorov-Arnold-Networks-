@@ -394,8 +394,13 @@ def plots(p2_runs, out, fig_dir):
     # Every seed, every G: failures drawn, not hidden.
     items = [(f, s) for f, shapes in p2.KAN_SHAPES.items() for s in shapes if kan_runs_for(p2_runs, f, s)]
     if items:
-        fig, axes = plt.subplots(1, len(items), figsize=(4.2 * len(items), 4.0), squeeze=False)
-        for ax, (f, shape) in zip(axes[0], items):
+        # Grid layout (up to 3 columns) so each panel stays readable at page width in the report.
+        ncol = min(3, len(items))
+        nrow = int(np.ceil(len(items) / ncol))
+        fig, axes = plt.subplots(nrow, ncol, figsize=(5.6 * ncol, 4.6 * nrow), squeeze=False)
+        for ax in axes.flat[len(items):]:
+            ax.set_visible(False)    # hide unused panels
+        for ax, (f, shape) in zip(axes.flat, items):
             kan = kan_runs_for(p2_runs, f, shape)
             Gs = [s["G"] for s in kan[0]["stages"]]
             for G in Gs:
@@ -418,12 +423,21 @@ def plots(p2_runs, out, fig_dir):
             ax.plot([], [], "o", color="C0", ms=3.5, label="seed OK")
             ax.plot([], [], "x", color="C3", label=f"seed failed (train > {FAIL_FACTOR:.0f}x best)")
             ax.axvline(p2.N_TRAIN, color="gray", ls=":", lw=1)
-            ax.set_xlabel("number of parameters N")
-            ax.set_ylabel("test RMSE (sqrt of mean sq.)")
-            ax.set_title(f"{f} {shape}", fontsize=9)
-            ax.legend(fontsize=6)
+            ax.set_xlabel("number of parameters N", fontsize=12)
+            ax.set_ylabel("test RMSE (sqrt of mean sq.)", fontsize=12)
+            ax.set_title(f"{f} {shape}", fontsize=12)
+            ax.tick_params(labelsize=11)
             ax.grid(True, which="both", alpha=0.25)
-        fig.suptitle("KAN (LBFGS + grid extension): every seed shown, failed fits marked", fontsize=10)
+        # One shared legend: in the empty panel if there is one (keeps data points uncovered).
+        handles, labels = axes.flat[0].get_legend_handles_labels()
+        spare = list(axes.flat[len(items):])
+        if spare:
+            spare[0].set_visible(True)
+            spare[0].axis("off")
+            spare[0].legend(handles, labels, loc="center", fontsize=12, frameon=False)
+        else:
+            axes.flat[0].legend(fontsize=9)
+        fig.suptitle("KAN (LBFGS + grid extension): every seed shown, failed fits marked", fontsize=13)
         fig.tight_layout()
         fig.savefig(os.path.join(fig_dir, "failures_every_seed.png"), dpi=140)
         plt.close(fig)

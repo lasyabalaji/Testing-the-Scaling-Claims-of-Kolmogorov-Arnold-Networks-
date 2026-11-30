@@ -52,7 +52,7 @@ All KAN runs use the final code (first-layer grid kept on [−1,1]).
 
 **Main findings**
 
-1. **The −4 rate is reached by the single-spline KAN**: J0(20x), median −4.41 and mean −3.47, once
+1. **The −4 rate is reached by the single-spline KAN with median RMSE, and nearly with mean RMSE**: J0(20x), median −4.41 and mean −3.47, once
    the first-layer grid is kept on the whole domain [−1,1]. Before that fix, its mean test error
    *rose* with G (+0.89), because test points just outside the training range were extrapolated.
 2. **KANs with a hidden layer don't reach −4.** They fail to train in 42–64% of runs (MLPs: 0–3%), the
@@ -65,8 +65,8 @@ All KAN runs use the final code (first-layer grid kept on [−1,1]).
 4. **Matched parameter count (failed runs included; restarts charged):** xy: the KAN beats a
    same-N MLP even as a single run (G=20: 5.4e-5 vs 6.8e-4). exp(sin πx + y²): a single run ties
    (3.6e-3 vs 3.2e-3); best of 3 restarts wins (2.1e-4) but costs ~8× the MLP's training time.
-   **Matched wall-clock (restarts paid from the same budget):** the MLP wins short budgets (≤ 30 s);
-   the KAN wins on xy from 100 s.
+   **Matched wall-clock (restarts paid from the same budget):** on exp(sin πx + y²) the MLP wins at
+   every budget (except best of 2 at 300 s); on xy the MLP wins up to 30 s and the KAN wins from 100 s.
 5. **Official pykan also fails to train:** on exp(sin πx + y²) 9 of 10 pykan runs get stuck (mine: 2
    of 5), so stuck runs belong to the method, not to my code. On xy pykan fails less than mine (3/10 vs
    4/5) and reaches ~10× lower error (`results/pykan_stuck_check.md`). It is not the grid placement: pykan with a
@@ -109,7 +109,7 @@ python -m venv .venv
 # .venv/bin/python -m pip install -r requirements.txt           # Linux/macOS
 
 python run_all.py --quick     # reduced version of every experiment -> results/quick/, figures/quick/
-python make_figures.py        # rebuild all report figures/tables from saved full results (seconds)
+python make_figures.py        # rebuild all report figures/tables from saved full results (~1 min)
 python run_all.py --full      # the complete experiments behind the report (many hours, see below)
 python -m pytest tests/       # spline + KAN unit tests (ground truth 0), a few seconds
 ```

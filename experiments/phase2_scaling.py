@@ -513,8 +513,13 @@ def make_plots(kan_runs, mlp_runs, slopes, fig_dir, cfg):
     funcs = cfg["functions"]
     titles = {"bessel": "J0(20x)", "exp_sin": "exp(sin(pi x)+y^2)", "product": "xy",
               "four_var": "exp(0.5(sin(pi(x1^2+x2^2))+sin(pi(x3^2+x4^2))))"}
-    fig, axes = plt.subplots(1, len(funcs), figsize=(4.6 * len(funcs), 4.4), squeeze=False)
-    for ax, f in zip(axes[0], funcs):
+    # Grid layout (2 columns) so each panel stays readable at page width in the report.
+    ncol = min(2, len(funcs))
+    nrow = int(np.ceil(len(funcs) / ncol))
+    fig, axes = plt.subplots(nrow, ncol, figsize=(6.2 * ncol, 4.8 * nrow), squeeze=False)
+    for ax in axes.flat[len(funcs):]:
+        ax.set_visible(False)        # hide unused panels (odd number of functions)
+    for ax, f in zip(axes.flat, funcs):
         for shape, col in zip(KAN_SHAPES[f], ("C0", "C2")):
             rs = [r for r in kan_runs if r["function"] == f and r["shape"] == shape]
             if not rs:
@@ -543,13 +548,14 @@ def make_plots(kan_runs, mlp_runs, slopes, fig_dir, cfg):
             Nr = np.array([N0, N0 * 30])
             ax.loglog(Nr, y0 * (Nr / N0) ** -4, "k--", lw=1, label="N^-4: theoretical upper-bound rate")
         ax.axvline(N_TRAIN, color="gray", ls=":", lw=1)
-        ax.set_xlabel("number of parameters N")
-        ax.set_ylabel("RMSE (sqrt of mean sq. error)")
-        ax.set_title(titles[f], fontsize=9)
-        ax.legend(fontsize=6)
+        ax.set_xlabel("number of parameters N", fontsize=12)
+        ax.set_ylabel("RMSE (sqrt of mean sq. error)", fontsize=12)
+        ax.set_title(titles[f], fontsize=12)
+        ax.tick_params(labelsize=11)
+        ax.legend(fontsize=9)
         ax.grid(True, which="both", alpha=0.25)
     fig.suptitle("Phase 2: test RMSE vs parameter count (geo-mean over seeds; shaded = slope-fit regime; "
-                 "dotted vertical = N = n_train)", fontsize=9)
+                 "dotted vertical = N = n_train)", fontsize=12)
     fig.tight_layout()
     fig.savefig(os.path.join(fig_dir, "phase2_scaling.png"), dpi=140)
     plt.close(fig)
