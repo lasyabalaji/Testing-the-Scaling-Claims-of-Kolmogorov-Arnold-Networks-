@@ -56,8 +56,8 @@ All KAN runs use the final code (first-layer grid kept on [−1,1]).
    the first-layer grid is kept on the whole domain [−1,1]. Before that fix, its mean test error
    *rose* with G (+0.89), because test points just outside the training range were extrapolated.
 2. **KANs with a hidden layer don't reach −4.** They fail to train in 42–64% of runs (MLPs: 0–3%), the
-   failure is mostly decided early (G=3 for exp_sin and four_var, G=5–10 for xy), and grid extension
-   never rescues it. Even the best seed reaches only −2.9 to −3.3 (train), close to the ~G^−3 the
+   failure is mostly decided early (G=3 for exp_sin and four_var, G=5–10 for xy), and within the fit range grid
+   extension never rescues it. Even the best seed reaches only −2.9 to −3.3 (train), close to the ~G^−3 the
    paper itself admits for [2,1,1] (Appendix L). The boundary fix helps four_var [4,2,1,1] a little
    (mean slope −0.87 → −1.34) and changes nothing beyond the CIs for the others.
 3. **Interpolation threshold:** for [2,5,1], median test error is best at G = 50, as in the paper
@@ -66,7 +66,7 @@ All KAN runs use the final code (first-layer grid kept on [−1,1]).
    same-N MLP even as a single run (G=20: 5.4e-5 vs 6.8e-4). exp(sin πx + y²): a single run ties
    (3.6e-3 vs 3.2e-3); best of 3 restarts wins (2.1e-4) but costs ~8× the MLP's training time.
    **Matched wall-clock (restarts paid from the same budget):** on exp(sin πx + y²) the MLP wins at
-   every budget (except best of 2 at 300 s); on xy the MLP wins up to 30 s and the KAN wins from 100 s.
+   every budget (except best of 2 at 300 s); on xy the MLP wins up to 30 s, the KAN wins at 100 to 300 s as a single run, and at 1000 s only with 3 restarts.
 5. **Official pykan also fails to train:** on exp(sin πx + y²) 9 of 10 pykan runs get stuck (mine: 2
    of 5), so stuck runs belong to the method, not to my code. On xy pykan fails less than mine (3/10 vs
    4/5) and reaches ~10× lower error (`results/pykan_stuck_check.md`). It is not the grid placement: pykan with a

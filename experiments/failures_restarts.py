@@ -4,7 +4,7 @@ Failed fits and the cost of restarts (response to the checkpoint feedback, Nov 2
 Feedback: "Don't drop the failed fits or hide the cost of restarts when comparing methods.
 Those failures seem part of the result here."  So this script never removes a run. It:
 
-  1. FAILURE RATES. Applies one rule, fixed in advance and used for KANs AND MLPs alike:
+  1. FAILURE RATES. Applies one rule (chosen after the first stuck KAN runs were seen), used for KANs AND MLPs alike:
        a run FAILS at a configuration (model + size [+ grid G]) if it diverged (non-finite
        error) or its TRAIN RMSE is more than FAIL_FACTOR x the best seed's train RMSE at that
        same configuration.
@@ -329,7 +329,7 @@ def write_md(out, path):
     L = ["# Failed fits and restart costs (no run is dropped)", "",
          f"KAN runs used: {out['grid_version']}. Fixed setup: domain [-1,1]^d, 1000 train / 1000 test, "
          f"seeds {out['seeds']}. Metric: RMSE = sqrt(mean sq. error); x-axis N = parameter count.", "",
-         f"Failure rule (fixed in advance, same for every model family): a run fails at a configuration if it "
+         f"Failure rule (chosen after the first stuck runs were seen; same for every model family): a run fails at a configuration if it "
          f"diverged or its TRAIN RMSE > {FAIL_FACTOR:.0f}x the best seed's train RMSE at that configuration. "
          "Relative rule: it flags seeds stuck far above what the same model reached with another seed.", "",
          "Best of R restarts = keep the lowest-TRAIN-RMSE run of R seeds. Expected value over all C(n, R) subsets "

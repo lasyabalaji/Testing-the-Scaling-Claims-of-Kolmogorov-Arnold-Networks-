@@ -2,7 +2,7 @@
 
 KAN runs used: first-layer grid kept on [-1,1] (post-checkpoint boundary fix). Fixed setup: domain [-1,1]^d, 1000 train / 1000 test, seeds [0]. Metric: RMSE = sqrt(mean sq. error); x-axis N = parameter count.
 
-Failure rule (fixed in advance, same for every model family): a run fails at a configuration if it diverged or its TRAIN RMSE > 10x the best seed's train RMSE at that configuration. Relative rule: it flags seeds stuck far above what the same model reached with another seed.
+Failure rule (chosen after the first stuck runs were seen; same for every model family): a run fails at a configuration if it diverged or its TRAIN RMSE > 10x the best seed's train RMSE at that configuration. Relative rule: it flags seeds stuck far above what the same model reached with another seed.
 
 Best of R restarts = keep the lowest-TRAIN-RMSE run of R seeds. Expected value over all C(n, R) subsets of the saved seeds (geo-mean test RMSE). Its COST is R x one run's training time.
 

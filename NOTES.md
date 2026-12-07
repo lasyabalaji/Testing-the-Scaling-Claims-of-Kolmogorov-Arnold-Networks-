@@ -184,7 +184,7 @@ Code: `src/kan_scratch.py` (spline part only: `make_grid`, `bspline_basis`, `spl
   Basis evaluated by the Cox–de Boor recursion (standard textbook B-spline math).
 - **(a) Partition of unity:** max |sum_i B_i(x) − 1| over 20001 points on [-1,1] is
   ≤ 4.4e-16 for every k ∈ {1,2,3}, G ∈ {3,5,10,50,100}, i.e. round-off.
-- **(b) Polynomial reproduction (G=5):** degrees 0..k reproduced to ≤ 2.4e-15. A negative
+- **(b) Polynomial reproduction (G=5):** degrees 0..k reproduced to ≤ 3.6e-15. A negative
   control, degree k+1, is **not** reproduced (k=3, x^4: error 9.0e-4), so the test can fail.
 - **(c) Convergence, sup-norm error of a least-squares cubic fit (10000 random fit points),
   x-axis = G:**
