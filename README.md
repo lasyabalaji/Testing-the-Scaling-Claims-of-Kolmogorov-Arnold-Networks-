@@ -1,8 +1,5 @@
 # KANs from scratch: when do the scaling laws hold?
 
-Replication and critique of Liu et al., *"KAN: Kolmogorov-Arnold Networks"*, ICLR 2025
-(arXiv:2404.19756). CS6140 Machine Learning course project (Track 1), Sree Lasya Balaji.
-
 ## Question
 
 Theorem 2.1 of the paper gives an **upper bound** on approximation error that falls as G^−4
