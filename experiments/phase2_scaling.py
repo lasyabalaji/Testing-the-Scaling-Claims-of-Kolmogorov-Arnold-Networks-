@@ -558,6 +558,7 @@ def make_plots(kan_runs, mlp_runs, slopes, fig_dir, cfg):
                  "dotted vertical = N = n_train)", fontsize=12)
     fig.tight_layout()
     fig.savefig(os.path.join(fig_dir, "phase2_scaling.png"), dpi=140)
+    fig.savefig(os.path.join(fig_dir, "phase2_scaling.svg"))  # vector copy: stays sharp in the report PDF
     plt.close(fig)
 
     # Mean- vs median-based RMSE vs G, and the share of squared error in the edge band.

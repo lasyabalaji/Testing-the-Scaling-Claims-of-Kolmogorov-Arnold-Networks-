@@ -440,6 +440,7 @@ def plots(p2_runs, out, fig_dir):
         fig.suptitle("KAN (LBFGS + grid extension): every seed shown, failed fits marked", fontsize=13)
         fig.tight_layout()
         fig.savefig(os.path.join(fig_dir, "failures_every_seed.png"), dpi=140)
+        fig.savefig(os.path.join(fig_dir, "failures_every_seed.svg"))  # vector copy: stays sharp in the report PDF
         plt.close(fig)
 
     # Matched wall-clock with restart cost charged.
